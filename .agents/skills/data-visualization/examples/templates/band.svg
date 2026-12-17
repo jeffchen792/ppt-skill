@@ -188,7 +188,7 @@ L 0 3.5
      </g>
     </g>
     <g id="text_8">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'Helvetica', 'Noto Sans CJK TC', 'Noto Sans TC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="283.583096" y="387.490729" transform="rotate(-0 283.583096 387.490729)">Capacity (mAh/g)</text>
+     <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'Helvetica', 'Noto Sans CJK TC', 'Noto Sans TC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="283.583096" y="387.490729" transform="rotate(-0 283.583096 387.490729)">Efficiency (%)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -268,7 +268,7 @@ L -3.5 0
      </g>
     </g>
     <g id="text_16">
-     <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'Helvetica', 'Noto Sans CJK TC', 'Noto Sans TC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="13.92065" y="203.063917" transform="rotate(-90 13.92065 203.063917)">Binding energy (eV)</text>
+     <text style="font-weight: 700; font-size: 15px; font-family: 'Arial', 'Helvetica', 'Noto Sans CJK TC', 'Noto Sans TC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #222222" x="13.92065" y="203.063917" transform="rotate(-90 13.92065 203.063917)">Thermal conductivity (W/m·K)</text>
     </g>
    </g>
    <g id="line2d_15">

@@ -456,10 +456,10 @@ def build_slide_1_cover(prs, key: str, t: dict):
         bar_col = c["accent"] if key == "T05_Glassmorphic_Teal" else c["primary"]
         add_rule(slide, MX, Inches(1.48), Inches(0.72), bar_col, Pt(3.0))
         add_text(slide, MX, Inches(1.85), Inches(10.8), Inches(1.95),
-                 "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
+                 "Porous Ceramic Aerogel\nThermal Insulation Design",
                  "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
         add_text(slide, MX, Inches(3.98), Inches(9.0), Inches(0.55),
-                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "以多尺度模擬解析孔隙結構對隔熱效率的影響（虛構範例）",
                  "Helvetica", 17, c["text_secondary"])
     elif key == "T02_Morandi_Editorial":
         # Case A (Claude / Sanzo Wada): Cream bg + Airy Sage Mint right panel + Warm Terracotta badge
@@ -472,7 +472,7 @@ def build_slide_1_cover(prs, key: str, t: dict):
         add_text(slide, Inches(9.20), Inches(1.26), Inches(2.95), Inches(0.32),
                  "CASE A · EDITORIAL", "Helvetica", 10.5, c["hero_block_text"], True)
         add_text(slide, Inches(9.20), Inches(1.68), Inches(2.95), Inches(0.95),
-                 "~230 mAh/g", "Palatino Linotype", 34, c["hero_block_text"], True)
+                 "86% 隔熱效率", "Palatino Linotype", 34, c["hero_block_text"], True)
         add_text(slide, Inches(8.98), Inches(3.15), Inches(3.37), Inches(2.20),
                  "清透鼠尾草底 × 焦糖赤陶色塊\n濃縮咖啡深黑文字\n\n適合故事敘事、動機與個人面試",
                  "Helvetica", 13.5, c["text_primary"], False, line_spacing=1.45)
@@ -481,12 +481,12 @@ def build_slide_1_cover(prs, key: str, t: dict):
                          c["hero_block"], border_hex=c.get("ink_hairline", c["border"]),
                          border_width=Pt(0.75), radius_cm=0.18)
         add_text(slide, MX + Inches(0.14), Inches(1.36), Inches(2.08), Inches(0.26),
-                 "ATOMISTIC STORAGE", "Helvetica", 10.5, c["hero_block_text"], True)
+                 "THERMAL DESIGN", "Helvetica", 10.5, c["hero_block_text"], True)
         add_text(slide, MX, Inches(1.92), Inches(7.7), Inches(2.15),
-                 "Halogenated Nanographene\nAnode Mechanisms",
+                 "Porous Ceramic Aerogel\nThermal Insulation",
                  "Palatino Linotype", 44, c["text_primary"], True, line_spacing=1.10)
         add_text(slide, MX, Inches(4.22), Inches(7.5), Inches(0.65),
-                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "以多尺度模擬解析孔隙結構對隔熱效率的影響（虛構範例）",
                  "Helvetica", 16.5, c["text_secondary"])
     elif key == "T04_Engineering_Slate":
         # Case B Light (Pauline Stein): Ice-Mist bg + Crisp Midnight Charcoal anchor card on right
@@ -495,9 +495,9 @@ def build_slide_1_cover(prs, key: str, t: dict):
         add_text(slide, Inches(9.08), Inches(1.30), Inches(3.30), Inches(0.30),
                  "SYSTEM TELEMETRY", "Menlo", 10.5, "#7EB2DD", True)
         add_text(slide, Inches(9.08), Inches(1.78), Inches(3.30), Inches(1.05),
-                 "1,920", "Palatino Linotype", 56, c["hero_block_text"], True, line_spacing=1.0)
+                 "4,096", "Palatino Linotype", 56, c["hero_block_text"], True, line_spacing=1.0)
         add_text(slide, Inches(9.08), Inches(2.85), Inches(3.30), Inches(0.35),
-                 "ATOMS · GCMC + NPT @ 300 K", "Menlo", 10.5, "#A8BCD2")
+                 "CELLS · FEM + CFD @ 600 K", "Menlo", 10.5, "#A8BCD2")
         add_rule(slide, Inches(9.08), Inches(3.48), Inches(3.25), "#2B4058", Pt(0.75))
         add_text(slide, Inches(9.08), Inches(3.74), Inches(3.30), Inches(1.50),
                  "冰霧灰白底 × 純白資訊卡\n× 唯一午夜炭黑重點卡\n與 T01 深色系同源雙生",
@@ -505,19 +505,19 @@ def build_slide_1_cover(prs, key: str, t: dict):
 
         add_rule(slide, MX, Inches(1.48), Inches(0.72), c["primary"], Pt(3.0))
         add_text(slide, MX, Inches(1.85), Inches(7.8), Inches(2.10),
-                 "Halogenated Nanographene\nAnode Mechanisms",
+                 "Porous Ceramic Aerogel\nThermal Insulation",
                  "Palatino Linotype", 44, c["text_primary"], True, line_spacing=1.10)
         add_text(slide, MX, Inches(4.12), Inches(7.6), Inches(0.65),
-                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "以多尺度模擬解析孔隙結構對隔熱效率的影響（虛構範例）",
                  "Helvetica", 16.5, c["text_secondary"])
     else:
         # Case D (T03 Swiss Academic): Pure crisp paper + Oxford Navy bar (zero dirty orbs)
         add_rule(slide, MX, Inches(1.48), Inches(0.78), c["primary"], Pt(3.5))
         add_text(slide, MX, Inches(1.85), Inches(11.0), Inches(1.95),
-                 "Halogenated Nanographene\nAnode Mechanisms in Na-Ion Storage",
+                 "Porous Ceramic Aerogel\nThermal Insulation Design",
                  "Palatino Linotype", 46, c["text_primary"], True, line_spacing=1.10)
         add_text(slide, MX, Inches(3.98), Inches(9.2), Inches(0.55),
-                 "以 MLIP 與 GCMC 模擬解析邊緣鹵素對儲鈉路徑的影響",
+                 "以多尺度模擬解析孔隙結構對隔熱效率的影響（虛構範例）",
                  "Helvetica", 17, c["text_secondary"])
 
     add_rule(slide, MX, Inches(6.05), CONTENT_W, c["border"], Pt(0.8))
@@ -535,7 +535,7 @@ def build_slide_1_cover(prs, key: str, t: dict):
 def build_slide_2_focal_statement(prs, key: str, t: dict):
     c = t["colors"]
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(slide, t, "邊緣氟化使高潛勢容量倍增，但伴隨 31% 垂直膨脹", "02")
+    add_header(slide, t, "孔隙梯度設計使隔熱效率升至 86%，但伴隨 18% 厚度增加", "02")
 
     # Signature small badge for block-driven light themes
     if key == "T02_Morandi_Editorial":
@@ -543,13 +543,13 @@ def build_slide_2_focal_statement(prs, key: str, t: dict):
                          c["hero_block"], border_hex=c.get("ink_hairline", c["border"]),
                          border_width=Pt(0.75), radius_cm=0.18)
         add_text(slide, MX + Inches(0.12), Inches(1.92), Inches(1.62), Inches(0.26),
-                 "PEAK · 6F-HBC", "Helvetica", 10.5, c["hero_block_text"], True)
+                 "PEAK · AX-2", "Helvetica", 10.5, c["hero_block_text"], True)
         num_col = c["accent"]
     elif key == "T04_Engineering_Slate":
         add_rounded_rect(slide, MX, Inches(1.86), Inches(1.85), Inches(0.36),
                          c["hero_block"], radius_cm=0.18)
         add_text(slide, MX + Inches(0.12), Inches(1.92), Inches(1.62), Inches(0.26),
-                 "PEAK · 6F-HBC", "Menlo", 10.0, c["hero_block_text"], True)
+                 "PEAK · AX-2", "Menlo", 10.0, c["hero_block_text"], True)
         num_col = c["text_primary"]
     elif key == "T05_Glassmorphic_Teal":
         num_col = c["accent"]
@@ -559,19 +559,19 @@ def build_slide_2_focal_statement(prs, key: str, t: dict):
         num_col = c["primary"]
 
     add_text(slide, MX, Inches(2.34), Inches(4.6), Inches(1.45),
-             "~230", "Palatino Linotype", 86, num_col, True, line_spacing=1.0)
+             "86%", "Palatino Linotype", 86, num_col, True, line_spacing=1.0)
     add_text(slide, MX, Inches(3.84), Inches(4.4), Inches(0.40),
-             "mAh g⁻¹（6F-HBC，μ = -0.18 eV）",
+             "隔熱效率（AX-2，ΔT = 420 K）",
              "Helvetica", 16, c["text_primary"], True)
     add_text(slide, MX, Inches(4.32), Inches(4.2), Inches(0.36),
-             "對照：6Cl-HBC 約 ~110 mAh g⁻¹",
+             "對照：AX-5 約 54%",
              "Helvetica", 13.5, c["text_muted"])
 
     rx, rw = Inches(5.75), Inches(6.93)
     points = [
-        ("01", "兩者皆由邊緣吸附主導", "層間嵌入占比僅 14–15%（6F）與 9–10%（6Cl）。"),
-        ("02", "結構響應路徑截然不同", "6F 沿 Lz 漸進膨脹 +31%；6Cl 於 ~75 mAh g⁻¹ 橫向重排收縮。"),
-        ("03", "脫鈉後僅 6F 近似完全復原", "6F 殘留 +1.8%；6Cl 殘留 +13.3% XY 平面擴張。"),
+        ("01", "兩者皆由固相傳導主導", "輻射熱傳占比僅 12–13%（AX-2）與 8–9%（AX-5）。"),
+        ("02", "高溫響應路徑截然不同", "AX-2 厚度漸進增加 +18%；AX-5 於 300 °C 孔壁塌陷收縮。"),
+        ("03", "冷卻後僅 AX-2 近似完全復原", "AX-2 殘留 +0.6%；AX-5 殘留 +4.2% 平面收縮。"),
     ]
     for idx, (num, head, detail) in enumerate(points):
         y = Inches(2.28) + idx * Inches(1.48)
@@ -605,26 +605,26 @@ def build_slide_3_asymmetric_workflow(prs, key: str, t: dict):
     add_page_number(slide, t, "03")
 
     add_text(slide, MX, MY + Inches(0.35), Inches(4.6), Inches(2.10),
-             "補入短程排斥，\n消除高載量下的\n非物理原子重疊",
+             "補入輻射熱傳，\n消除高溫下的\n隔熱效率低估",
              "Palatino Linotype", 34, c["text_primary"], True, line_spacing=1.15)
 
     metric_col = c["accent"] if key in ("T01_Cold_Dark_Tech", "T02_Morandi_Editorial", "T05_Glassmorphic_Teal") else c["primary"]
     add_vbar(slide, MX, Inches(4.55), Inches(1.45), metric_col, Pt(3.0))
     add_text(slide, MX + Inches(0.24), Inches(4.50), Inches(4.2), Inches(0.68),
-             "0.115 eV/Å", "Palatino Linotype", 36, metric_col, True)
+             "0.042 W/m·K", "Palatino Linotype", 36, metric_col, True)
     add_text(slide, MX + Inches(0.24), Inches(5.24), Inches(4.2), Inches(0.75),
-             "驗證集 Force RMSE（R² = 0.984）\n補入 1,200 筆近距排斥組態後達標",
+             "有效熱導率（R² = 0.987）\n補入 900 筆高溫輻射組態後達標",
              "Helvetica", 13.5, c["text_secondary"], line_spacing=1.35)
 
     rx, rw = Inches(5.75), Inches(6.93)
     ch, gap = Inches(1.66), Inches(0.28)
     steps = [
-        ("01  DFT 訓練資料集（關鍵突破）",
-         "6,112 筆組態：補入 1,200 筆近距排斥與高載量回饋，根除原子重疊", True),
-        ("02  機器學習勢能場（DeepMD）",
-         "Se_e2_a 描述子 · rcut = 8.0 Å · 能量 RMSE 3.77 meV/atom", False),
-        ("03  混合開放系統模擬（GCMC / NPT）",
-         "1,000 迴圈交替插鈉與 300 K 晶格弛豫，捕捉容量與膨脹", False),
+        ("01  孔隙幾何重建（關鍵突破）",
+         "8,400 筆組態：補入 900 筆高溫輻射與孔壁塌陷回饋，根除熱流低估", True),
+        ("02  多尺度熱傳求解器",
+         "孔徑分布描述子 · 元素尺寸 2 μm · 熱導率 RMSE 0.003 W/m·K", False),
+        ("03  耦合流熱模擬（FEM / CFD）",
+         "500 迴圈交替升溫與冷卻弛豫，捕捉效率與厚度變化", False),
     ]
     for idx, (head, spec, is_hero) in enumerate(steps):
         y = Inches(0.85) + idx * (ch + gap)
@@ -701,7 +701,7 @@ def build_slide_4_data_hero(prs, key: str, t: dict):
     base_muted = t.get("baseline_muted", "#9AA5B1")
     dark = is_dark_hex(c["bg"])
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_header(slide, t, "6F-HBC 漸進增容至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即停滯", "04")
+    add_header(slide, t, "AX-2 隔熱效率爬升至 86%；AX-5 於 200 迴圈即停滯", "04")
 
     lx, ly, lw, lh = MX, Inches(1.88), Inches(7.25), Inches(4.82)
 
@@ -718,9 +718,9 @@ def build_slide_4_data_hero(prs, key: str, t: dict):
 
     chart_data = CategoryChartData()
     chart_data.categories = ["0", "200", "400", "600", "800", "1000"]
-    chart_data.add_series("6F-HBC", (0, 88, 148, 212, 224, 232))
-    chart_data.add_series("6Cl-HBC", (0, 108, 114, 110, 113, 112))
-    chart_data.add_series("Pure HBC", (0, 26, 30, 31, 30, 32))
+    chart_data.add_series("AX-2", (0, 42, 63, 78, 84, 86))
+    chart_data.add_series("AX-5", (0, 48, 53, 54, 53, 52))
+    chart_data.add_series("Pure AX", (0, 18, 21, 22, 22, 23))
 
     chart_frame = slide.shapes.add_chart(
         XL_CHART_TYPE.LINE,
@@ -756,10 +756,10 @@ def build_slide_4_data_hero(prs, key: str, t: dict):
     # Right: Editorial Hairline Table harmonized with exact hero_col (dp[0])
     rx, rw = Inches(8.28), Inches(4.40)
     rows = [
-        ("指標", "6F-HBC", "6Cl-HBC"),
-        ("峰值容量", "232.5 mAh/g", "113.7 mAh/g"),
-        ("晶格響應", "+31.4% Lz", "重排收縮"),
-        ("脫鈉復原", "+1.8% 復原", "+13.3% 殘留"),
+        ("指標", "AX-2", "AX-5"),
+        ("峰值效率", "86.2%", "54.1%"),
+        ("厚度響應", "+18.2%", "孔壁塌陷"),
+        ("冷卻復原", "+0.6% 復原", "+4.2% 殘留"),
     ]
     add_editorial_table(
         slide, rx, ly + Inches(0.15), rw,
@@ -770,7 +770,7 @@ def build_slide_4_data_hero(prs, key: str, t: dict):
 
     add_vbar(slide, rx, ly + Inches(3.18), Inches(1.28), hero_col, Pt(3.2))
     add_text(slide, rx + Inches(0.22), ly + Inches(3.14), rw - Inches(0.22), Inches(1.38),
-             "6F-HBC 以垂直撐開換取雙倍容量；\n6Cl-HBC 則較早鎖定於重排平台。",
+             "AX-2 以孔隙梯度換取更高效率；\nAX-5 則較早鎖定於塌陷平台。",
              "Palatino Linotype", 18.5, c["text_primary"], True, line_spacing=1.32)
 
 
@@ -822,7 +822,7 @@ def build_slide_5_assets_kit(prs, key: str, t: dict):
                          c.get("surface_tint", c["surface"]), border_hex=c["border"],
                          border_width=Pt(0.75), radius_cm=R_CARD_CM)
         add_text(slide, MX + Inches(4.08), Inches(2.30), Inches(1.50), Inches(0.70),
-                 "+31%", "Palatino Linotype", 36, c["primary"], True)
+                 "+18%", "Palatino Linotype", 36, c["primary"], True)
         add_text(slide, MX + Inches(4.08), Inches(3.12), Inches(1.50), Inches(0.80),
                  "次級柔底塊\n退後承載輔助指標", "Helvetica", 11.5, c["text_secondary"], line_spacing=1.35)
 
@@ -854,10 +854,10 @@ def build_slide_5_assets_kit(prs, key: str, t: dict):
 
     kit_rows = [
         ("比較項目", "方案 A（主角）", "方案 B", "基準組"),
-        ("核心指標", "232.5 mAh/g", "113.7 mAh/g", "31.0 mAh/g"),
-        ("能量誤差", "2.84 meV", "3.77 meV", "—"),
-        ("體積變化", "+31.4%", "-7.7%", "+0.4%"),
-        ("綜合評估", "高容量首選", "低電位穩定", "容量不足"),
+        ("核心指標", "86.2%", "54.1%", "23.0%"),
+        ("熱導率誤差", "0.003", "0.005", "—"),
+        ("厚度變化", "+18.2%", "-6.4%", "+0.3%"),
+        ("綜合評估", "高效率首選", "低溫穩定", "效率不足"),
     ]
     add_editorial_table(
         slide, rx, Inches(2.42), rw,
@@ -991,21 +991,21 @@ def build_t06_deck(prs, t: dict):
 
     add_rule(s1, MX, Inches(1.38), Inches(0.65), c["primary"], Pt(2.5))
     add_text(s1, MX, Inches(1.56), Inches(9.0), Inches(0.30),
-             "TECHNICAL BRIEFING  //  ATOMISTIC STORAGE ARCHITECTURE",
+             "TECHNICAL BRIEFING  //  THERMAL INSULATION DESIGN",
              MONO, 11, c["primary"], True)
     add_text(s1, MX, Inches(2.02), Inches(11.0), Inches(1.90),
-             "Halogenated Nanographene\nAnode Mechanisms",
+             "Porous Ceramic Aerogel\nThermal Insulation",
              SANS, 48, c["text_primary"], True, line_spacing=1.08)
     add_text(s1, MX, Inches(4.08), Inches(9.0), Inches(0.55),
-             "以機器學習勢能場與開放系統模擬解析高載量儲鈉機制",
+             "以多尺度熱傳模擬解析孔隙結構的隔熱機制（虛構範例）",
              SANS, 17, c["text_secondary"])
 
     add_rule(s1, MX, Inches(5.96), CONTENT_W, c["border"], Pt(0.75))
     add_text(s1, MX, Inches(6.14), Inches(5.5), Inches(0.45),
-             "JEFF CHEN  ·  NTU IAM / ACADEMIA SINICA",
+             "WANG XIAOMING  ·  EXAMPLE UNIVERSITY",
              MONO, 11, c["text_muted"])
     add_text(s1, Inches(6.8), Inches(6.14), Inches(5.88), Inches(0.45),
-             "N = 1,920 ATOMS   |   T = 300 K   |   μ = -0.18 eV",
+             "CELLS = 4,096   |   HOT SIDE = 600 K   |   ΔT = 420 K",
              MONO, 11, c["text_secondary"], False, PP_ALIGN.RIGHT)
 
     # ── Slide 2: NVIDIA Asymmetric Bento Grid (5 varied-size tiles) ──
@@ -1013,7 +1013,7 @@ def build_t06_deck(prs, t: dict):
     _t06_hud_header(
         s2, t,
         "01 // PERFORMANCE TELEMETRY  ·  BENTO GRID",
-        "邊緣氟化帶來 2× 高潛勢容量，同時維持近乎完全的脫鈉復原",
+        "孔隙梯度帶來 1.6× 隔熱效率，同時維持近乎完全的冷卻復原",
         "02",
     )
     g = Inches(0.22)
@@ -1024,14 +1024,14 @@ def build_t06_deck(prs, t: dict):
                      border_width=Pt(1.0), radius_cm=R_CARD_CM)
     add_feathered_orb(s2, MX + Inches(1.5), y0 + Inches(1.2), Inches(3.8), c["primary"], peak_alpha=0.16)
     add_text(s2, MX + Inches(0.32), y0 + Inches(0.30), hw - Inches(0.64), Inches(0.28),
-             "PEAK CAPACITY  //  6F-HBC", MONO, 11, c["primary"], True)
+             "PEAK EFFICIENCY  //  AX-2", MONO, 11, c["primary"], True)
     add_text(s2, MX + Inches(0.32), y0 + Inches(1.15), hw - Inches(0.64), Inches(1.65),
-             "~230", SANS, 92, c["text_primary"], True, line_spacing=1.0)
+             "86%", SANS, 92, c["text_primary"], True, line_spacing=1.0)
     add_text(s2, MX + Inches(0.32), y0 + Inches(2.90), hw - Inches(0.64), Inches(0.38),
-             "mAh g⁻¹   (2.1× vs. 6Cl-HBC)", MONO, 15, c["primary"], True)
+             "隔熱效率   (1.6× vs. AX-5)", MONO, 15, c["primary"], True)
     add_rule(s2, MX + Inches(0.32), y0 + Inches(3.75), hw - Inches(0.64), c["border"], Pt(0.75))
     add_text(s2, MX + Inches(0.32), y0 + Inches(3.96), hw - Inches(0.64), Inches(0.65),
-             "μ = -0.18 eV · 1,000 GCMC loops\n6Cl-HBC plateau = ~110 mAh g⁻¹",
+             "ΔT = 420 K · 500 thermal cycles\nAX-5 plateau = ~54%",
              MONO, 11.5, c["text_secondary"], line_spacing=1.35)
 
     rx = MX + hw + g
@@ -1044,10 +1044,10 @@ def build_t06_deck(prs, t: dict):
     w_b2 = rw_total - w_b1 - g
 
     bento_tiles = [
-        (rx, y0, w_r1, top_h, "FORCE ACCURACY", "0.115", "eV/Å  (R² = 0.984)", c["text_primary"]),
-        (rx + w_r1 + g, y0, w_r2, top_h, "MAX EXPANSION", "+31.4%", "Lz axis · 6F-HBC", c["primary"]),
-        (rx, y0 + top_h + g, w_b1, bot_h, "DFT DATASET", "6,112", "frames trained", c["text_primary"]),
-        (rx + w_b1 + g, y0 + top_h + g, w_b2, bot_h, "AFTER NA REMOVAL", "+1.8%", "6F-HBC residual  (vs. +13.3% 6Cl)", c["text_primary"]),
+        (rx, y0, w_r1, top_h, "THERMAL ACCURACY", "0.042", "W/m·K  (R² = 0.987)", c["text_primary"]),
+        (rx + w_r1 + g, y0, w_r2, top_h, "MAX THICKNESS", "+18.2%", "gradient · AX-2", c["primary"]),
+        (rx, y0 + top_h + g, w_b1, bot_h, "PORE DATASET", "8,400", "samples rebuilt", c["text_primary"]),
+        (rx + w_b1 + g, y0 + top_h + g, w_b2, bot_h, "AFTER COOLING", "+0.6%", "AX-2 residual  (vs. +4.2% AX-5)", c["text_primary"]),
     ]
     for tx, ty, tw, th, lbl, val, sub, val_col in bento_tiles:
         add_rounded_rect(s2, tx, ty, tw, th, c["surface"], border_hex=c["border"],
@@ -1069,23 +1069,23 @@ def build_t06_deck(prs, t: dict):
     add_text(s3, MX, MY + Inches(0.20), Inches(4.5), Inches(0.28),
              "02 // ARCHITECTURE PIPELINE", MONO, 11, c["primary"], True)
     add_text(s3, MX, MY + Inches(0.60), Inches(4.6), Inches(2.05),
-             "補入短程排斥，\n確保高載量模擬\n零非物理重疊",
+             "補入輻射熱傳，\n確保高溫模擬\n不低估熱流",
              SANS, 34, c["text_primary"], True, line_spacing=1.16)
     add_rule(s3, MX, Inches(4.30), Inches(4.2), c["border"], Pt(0.75))
     add_text(s3, MX, Inches(4.52), Inches(4.4), Inches(0.68),
-             "1,200+", SANS, 42, c["primary"], True)
+             "900+", SANS, 42, c["primary"], True)
     add_text(s3, MX, Inches(5.26), Inches(4.4), Inches(0.85),
-             "SHORT-RANGE REPULSION FRAMES ADDED\n消除 Na–Na 近距崩潰，達成千原子穩定 GCMC",
+             "HIGH-TEMPERATURE RADIATION SAMPLES ADDED\n消除高溫熱流低估，達成穩定耦合模擬",
              MONO, 11, c["text_secondary"], line_spacing=1.45)
 
     rx3, rw3, ch3, gap3 = Inches(5.75), Inches(6.93), Inches(1.72), Inches(0.26)
     stages = [
-        ("STAGE_01  //  VASP DFT", "第一原理能量與受力訓練集",
-         "6,112 configurations · lattice scaling 0.9–1.1 · close-contact scan", True),
-        ("STAGE_02  //  DEEPMD-KIT", "Se_e2_a 機器學習勢能場",
-         "rcut = 8.0 Å · 3M steps · Energy RMSE = 3.77 meV/atom", False),
-        ("STAGE_03  //  LAMMPS HYBRID", "開放系統 GCMC + NPT 弛豫",
-         "1,000 cycles @ 300 K · tracks capacity, energy & Lz strain", False),
+        ("STAGE_01  //  PORE RECONSTRUCTION", "孔隙幾何與熱性質資料集",
+         "8,400 configurations · pore scaling 0.9–1.1 · collapse scan", True),
+        ("STAGE_02  //  THERMAL SOLVER", "多尺度熱傳求解器",
+         "element = 2 μm · 3M steps · Conductivity RMSE = 0.003 W/m·K", False),
+        ("STAGE_03  //  FEM + CFD COUPLING", "耦合流熱與冷卻弛豫",
+         "500 cycles @ 600 K · tracks efficiency, flux & thickness", False),
     ]
     for idx, (tag, head, spec, is_hi) in enumerate(stages):
         y = Inches(0.82) + idx * (ch3 + gap3)
@@ -1104,16 +1104,16 @@ def build_t06_deck(prs, t: dict):
     s4 = prs.slides.add_slide(prs.slide_layouts[6])
     _t06_hud_header(
         s4, t,
-        "03 // CAPACITY EVOLUTION  ·  μ = -0.18 eV",
-        "6F-HBC 持續爬升至 ~230 mAh g⁻¹；6Cl-HBC 於 200 迴圈即鎖定",
+        "03 // EFFICIENCY EVOLUTION  ·  ΔT = 420 K",
+        "AX-2 持續爬升至 86%；AX-5 於 200 迴圈即鎖定",
         "04",
     )
     lx, ly, lw, lh = MX, Inches(1.88), Inches(7.30), Inches(4.85)
     chart_data = CategoryChartData()
     chart_data.categories = ["0", "200", "400", "600", "800", "1000"]
-    chart_data.add_series("6F-HBC", (0, 88, 148, 212, 224, 232))
-    chart_data.add_series("6Cl-HBC", (0, 108, 114, 110, 113, 112))
-    chart_data.add_series("Pure HBC", (0, 26, 30, 31, 30, 32))
+    chart_data.add_series("AX-2", (0, 42, 63, 78, 84, 86))
+    chart_data.add_series("AX-5", (0, 48, 53, 54, 53, 52))
+    chart_data.add_series("Pure AX", (0, 18, 21, 22, 22, 23))
 
     cf = s4.shapes.add_chart(XL_CHART_TYPE.LINE, lx, ly, lw, lh, chart_data)
     ch = cf.chart
@@ -1146,10 +1146,10 @@ def build_t06_deck(prs, t: dict):
         s4, rx4, ly + Inches(0.25), rw4,
         [Inches(1.23), Inches(1.55), Inches(1.55)],
         [
-            ("METRIC", "6F-HBC", "6Cl-HBC"),
-            ("Peak Cap.", "232 mAh/g", "114 mAh/g"),
-            ("Lz Strain", "+31.4%", "Contract"),
-            ("Recovery", "+1.8%", "+13.3% XY"),
+            ("METRIC", "AX-2", "AX-5"),
+            ("Peak Eff.", "86.2%", "54.1%"),
+            ("Thickness", "+18.2%", "Collapse"),
+            ("Recovery", "+0.6%", "+4.2%"),
         ],
         t, hero_col_idx=1, row_h=Inches(0.58), font_pt=12.5,
         hero_tint_hex=c["primary"],
@@ -1239,7 +1239,7 @@ def build_t06_deck(prs, t: dict):
              "SINGLE-ACCENT OPTIONS（整份簡報只挑其中一個高明度亮色，絕不混用成電競風）",
              MONO, 11, c["text_muted"], True)
     swaps = [
-        ("#00D2FF", "TECH CYAN  //  科技藍（本範本預設）", "適用：AI / 模擬 / 系統架構 / 計算材料"),
+        ("#00D2FF", "TECH CYAN  //  科技藍（本範本預設）", "適用：AI / 模擬 / 系統架構 / 工程設計"),
         ("#76B900", "COMPUTE GREEN  //  運算綠", "適用：GPU / 效能倍數 / 硬體晶片發表"),
         ("#FF5500", "AEROSPACE ORANGE  //  航太推進橘", "適用：熱流 / 機構工程 / 航太與物理突破"),
     ]
@@ -1261,7 +1261,7 @@ def build_t06_deck(prs, t: dict):
     add_text(s6, MX, Inches(5.54), Inches(5.8), Inches(0.45),
              "Helvetica Neue  +  PingFang TC", SANS, 22, c["text_primary"], True)
     add_text(s6, MX, Inches(6.08), Inches(5.8), Inches(0.45),
-             "Menlo / JetBrains Mono  —  0123456789  mAh g⁻¹  eV/Å", MONO, 13.5, c["primary"])
+             "Menlo / JetBrains Mono  —  0123456789  W/m·K  ΔT", MONO, 13.5, c["primary"])
     add_text(s6, Inches(6.85), Inches(5.58), Inches(5.8), Inches(0.90),
              "SpaceX：純黑＋極細線＋HUD 等寬標註\nNVIDIA：#0B0D10＋Bento Grid＋單一 10% 強調色",
              SANS, 13.5, c["text_secondary"], line_spacing=1.45)

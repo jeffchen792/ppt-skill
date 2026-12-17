@@ -21,7 +21,7 @@ description: >-
 ## 2. 主角配色與既有色繼承
 
 - **單主角 vs. 基準**：主角用主題或 Okabe-Ito 首位亮色，輔助基準降為 `baseline_muted` 灰虛線。
-- **雙主角對決（Dual-Protagonist）**：兩組同等重要主角（如 6F vs. 6Cl）**皆保持彩度**（`data_palette[0]` + `[1]`），絕不把第二主角壓灰；僅未修飾基準組退灰虛線。
+- **雙主角對決（Dual-Protagonist）**：兩組同等重要主角（如 AX-2 vs. AX-5，虛構範例）**皆保持彩度**（`data_palette[0]` + `[1]`），絕不把第二主角壓灰；僅未修飾基準組退灰虛線。
 - **既有不可重繪實驗圖**：簡報同頁與後續表格、標籤**直接繼承原圖材料色碼**，不強行重塗。
 
 ## 3. 四條科學嚴謹守則
@@ -43,7 +43,7 @@ PLOT=.agents/skills/data-visualization/scripts/plot_template.py
 python3 "$PLOT" --help
 python3 "$PLOT" band .agents/skills/data-visualization/examples/templates/band.csv \
   --width-in 6.0 --profile slides --colors '#0072B2' '#D55E00' \
-  --x-label "Capacity (mAh/g)" --y-label "Binding energy (eV)" \
+  --x-label "Efficiency (%)" --y-label "Thermal conductivity (W/m·K)" \
   --layer-label "Bands: ±1 SD about mean." --out output/fig_band
 ```
 預設輸出 300 dpi PNG、可編輯 SVG 與 `.caption.txt`（需 PDF 加 `--formats png svg pdf`）。

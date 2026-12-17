@@ -27,7 +27,7 @@
 - `scripts/generate_templates.py` 第 525 行：真實姓名＋學校研究所 → 「王小明 · 範例大學 範例研究所」
 - `templates/T01–T05` PPTX 封面署名列：同上替換；PDF 由匿名化後的 PPTX 重新產生（LibreOffice 轉檔）
 - `AGENTS.md`、`.agents/skills/ppt-design/SKILL.md`、`references/layout.md`：移除指向 `references/source/`、`references/style_images/` 的引用，改為通用敘述
-- 注意：模板示範內容仍使用你的研究主題（鹵化奈米石墨烯/儲鈉）作為範例題材。無姓名學校，但熟悉你研究的人可能認出；要不要換成虛構題材由你決定。
+- 模板示範題材已換成虛構題材：多孔陶瓷氣凝膠隔熱（AX-2 / AX-5 / Pure AX，數字與結論全虛構，封面副標已標明「虛構範例」）。T01–T06、OKLCH 示範冊、diagram 範例、skill 文件範例句、README 範例句均已同步更換並重新產生 PPTX/PDF/SVG。另修正 T06 封面殘留的英文姓名/學校署名，換成範例署名。
 
 ## 個資掃描結果（commit 前）
 掃描範圍：本資料夾全部檔案。關鍵字：真實姓名、學校全稱/簡稱、研究所名、Gmail、`/Users/` 本機路徑、email 樣式字串；PPTX 另以 python-pptx 抽全文檢查。
@@ -36,7 +36,7 @@
 ## 待你決定 / 待確認
 1. **LICENSE**：暫用 MIT、著作權人寫 `jeffchen792`（未寫真實姓名）。確認授權方式後可改。
 2. **git commit author**：暫用 `jeffchen792 <jeffchen792@users.noreply.github.com>` 佔位。請換成你的 GitHub noreply 信箱（Settings → Emails 查看）再 push，或用 `git commit --amend --reset-author` 改寫。
-3. **模板範例題材**：是否保留研究主題示範（見上）。
+3. ~~模板範例題材~~：已換成虛構題材（見上），無需再決定。
 4. **本 HANDOFF.md**：發布前刪除。
 
 ## 你要在 GitHub 上自己做的事

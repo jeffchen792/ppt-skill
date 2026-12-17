@@ -716,23 +716,23 @@ def build_demo_type_a_pipeline(out_stem: Path, *, themes_path: Path | None = Non
     d = DiagramCanvas(1120, 680, themes_path=themes_path)
     d.title_banner(
         28, 30,
-        "Atomistic workflow for sodium storage in nanographene",
+        "Multiscale workflow for aerogel thermal insulation (fictional example)",
         "Illustrative materials workflow. Labels and branches are examples.",
     )
 
     # Top-Left: Step 1 (x=28, y=68, w=510, h=152)
-    d.phase_box(28, 68, 510, 152, "Step 1: DFT Dataset Construction (VASP)")
-    d.node(48, 86, 146, 86, "Initial Structures", "Fluorinated, chlorinated\nand pristine models", role="backbone")
-    d.node(214, 86, 150, 86, "Close-Contact Scan", "Sample short Na–Na\nseparations", role="hero_tunable", strong=True, badge="KEY")
-    d.node(384, 86, 134, 86, "DFT Reference Set", "Energy and force\nlabels", role="feature_mint")
+    d.phase_box(28, 68, 510, 152, "Step 1: Pore Geometry Reconstruction")
+    d.node(48, 86, 146, 86, "Initial Structures", "Gradient, uniform\nand dense models", role="backbone")
+    d.node(214, 86, 150, 86, "Close-Contact Scan", "Sample narrow\npore throats", role="hero_tunable", strong=True, badge="KEY")
+    d.node(384, 86, 134, 86, "Thermal Reference Set", "Conductivity and flux\nlabels", role="feature_mint")
     d.ortho_arrow([(194, 129), (214, 129)], role="backbone")
     d.ortho_arrow([(364, 129), (384, 129)], role="hero_tunable")
 
     # Mid-Left: Step 2 (x=28, y=236, w=510, h=188)
     d.phase_box(28, 236, 510, 188, "Step 2: Local Environment & Descriptor")
-    d.node(48, 256, 142, 118, "Atomic Positions", "C, H, F/Cl, Na\nLocal neighborhood", role="backbone")
+    d.node(48, 256, 142, 118, "Pore Geometry", "Solid, gas, pore\nLocal neighborhood", role="backbone")
     d.block_arrow(200, 301, 28, 28, direction="right")
-    d.node(238, 256, 134, 118, "Se_e2_a Graph", "2-body Smooth\nEmbedding Net", role="transform_lilac")
+    d.node(238, 256, 134, 118, "Pore Graph", "Size-distribution\nEmbedding Net", role="transform_lilac")
     d.block_arrow(382, 301, 28, 28, direction="right")
     d.node(420, 256, 98, 118, "Descriptor\nMatrix D", "Symmetry\nInvariant", role="feature_mint")
 
@@ -740,15 +740,15 @@ def build_demo_type_a_pipeline(out_stem: Path, *, themes_path: Path | None = Non
     d.ortho_arrow([(451, 220), (451, 236)], role="backbone")
 
     # Right Column: Step 3 (x=558, y=68, w=534, h=356)
-    d.phase_box(558, 68, 534, 356, "Step 3: DeepMD Training & Active Feedback")
-    d.node(584, 92, 270, 56, "Descriptor Embedding Network", "Encode local atomic environments", role="transform_lilac")
-    d.node(584, 168, 270, 56, "Fitting Network (Energy & Force)", "Fit reference energies and forces", role="backbone", strong=True)
-    d.node(584, 244, 270, 56, "Model Validation Gate", "Check held-out energies and forces", role="compute_amber")
-    d.node(584, 320, 270, 54, "Frozen DeepMD Potential (.pb)", "Export for atomistic simulation", role="feature_mint")
+    d.phase_box(558, 68, 534, 356, "Step 3: Surrogate Training & Active Feedback")
+    d.node(584, 92, 270, 56, "Descriptor Embedding Network", "Encode local pore environments", role="transform_lilac")
+    d.node(584, 168, 270, 56, "Fitting Network (Flux & Efficiency)", "Fit reference flux and efficiency", role="backbone", strong=True)
+    d.node(584, 244, 270, 56, "Model Validation Gate", "Check held-out flux and efficiency", role="compute_amber")
+    d.node(584, 320, 270, 54, "Frozen Surrogate Model", "Export for coupled simulation", role="feature_mint")
 
     # Feedback loop on right of Step 3 (like IMG_5316 Explanation Network Update/Compare loop!)
-    d.node(916, 136, 152, 62, "VASP Relabel", "Label high-uncertainty\nstructures", role="hero_tunable")
-    d.node(916, 236, 152, 62, "Active Sampling", "Select MD structures\nfor additional labels", role="hero_tunable", strong=True)
+    d.node(916, 136, 152, 62, "High-Fidelity Relabel", "Label high-uncertainty\nsamples", role="hero_tunable")
+    d.node(916, 236, 152, 62, "Active Sampling", "Select MD samples\nfor additional labels", role="hero_tunable", strong=True)
 
     d.ortho_arrow([(719, 148), (719, 168)], role="backbone")
     d.ortho_arrow([(719, 224), (719, 244)], role="backbone")
@@ -761,12 +761,12 @@ def build_demo_type_a_pipeline(out_stem: Path, *, themes_path: Path | None = Non
     d.block_arrow(535, 300, 28, 28, direction="right", role="backbone")
 
     # Bottom Full-Width: Step 4 (x=28, y=444, w=1064, h=212)
-    d.phase_box(28, 444, 1064, 212, "Step 4: Open-System GCMC + NPT Screening & Mechanism Analysis")
-    d.node(52, 474, 200, 128, "Hybrid GCMC + NPT", "Set temperature and\nchemical potential\nMonitor equilibration", role="backbone")
-    d.trapezoid(284, 492, 150, 92, "Capacity &\nStrain Filter", role="feature_mint", direction="down", inset=16)
-    d.node(470, 470, 265, 62, "Fluorinated Candidate", "Compare uptake and vertical strain", role="hero_tunable", strong=True)
-    d.node(470, 546, 265, 62, "Chlorinated Candidate", "Compare uptake and in-plane strain", role="backbone")
-    d.node(786, 474, 280, 128, "Mechanism Assessment", "Compare edge and interlayer sites\nCheck strain and reversibility", role="compute_amber")
+    d.phase_box(28, 444, 1064, 212, "Step 4: Coupled FEM + CFD Screening & Mechanism Analysis")
+    d.node(52, 474, 200, 128, "Coupled FEM + CFD", "Set hot-side temperature\nand heat flux\nMonitor convergence", role="backbone")
+    d.trapezoid(284, 492, 150, 92, "Efficiency &\nThickness Filter", role="feature_mint", direction="down", inset=16)
+    d.node(470, 470, 265, 62, "AX-2 Gradient Candidate", "Compare efficiency and thickness", role="hero_tunable", strong=True)
+    d.node(470, 546, 265, 62, "AX-5 Uniform Candidate", "Compare efficiency and collapse", role="backbone")
+    d.node(786, 474, 280, 128, "Mechanism Assessment", "Compare pore-wall and gas paths\nCheck thickness and reversibility", role="compute_amber")
 
     d.ortho_arrow([(719, 424), (719, 444)], role="feature_mint")
     d.ortho_arrow([(252, 538), (291, 538)], role="backbone")
@@ -783,17 +783,17 @@ def build_demo_type_b_zoomin(out_stem: Path, *, themes_path: Path | None = None)
     d = DiagramCanvas(1120, 620, themes_path=themes_path)
     d.title_banner(
         28, 30,
-        "Hybrid GCMC–MLIP simulation architecture",
-        "Illustrative architecture with expanded insertion and strain-analysis modules.",
+        "Coupled FEM–CFD simulation architecture (fictional example)",
+        "Illustrative architecture with expanded radiation and thickness-analysis modules.",
     )
 
     # Outer Cool Dashed Container
     d.dashed_container(28, 70, 1064, 524, style="outer_cool", label="Hybrid Simulation Block", label_pos="left_vertical")
 
     # Left Warm Zoom-in Panel (Input/Sampling Detail)
-    d.dashed_container(68, 96, 214, 308, style="zoom_warm", label="Repulsion Filter", label_pos="bottom_center")
-    d.trapezoid(100, 120, 150, 44, "Pair Dist d(Na–Na)", role="hero_tunable", direction="down", inset=14)
-    d.node(100, 188, 150, 44, "ZBL / DFT Guard", role="hero_tunable")
+    d.dashed_container(68, 96, 214, 308, style="zoom_warm", label="Radiation Filter", label_pos="bottom_center")
+    d.trapezoid(100, 120, 150, 44, "Pore Throat d", role="hero_tunable", direction="down", inset=14)
+    d.node(100, 188, 150, 44, "Radiation Guard", role="hero_tunable")
     d.trapezoid(100, 256, 150, 44, "Distance Gate", role="hero_tunable", direction="up", inset=14)
     d.node(100, 322, 150, 44, "Safe Insert", role="hero_tunable", strong=True)
     d.ortho_arrow([(175, 164), (175, 188)], role="hero_tunable")
@@ -814,9 +814,9 @@ def build_demo_type_b_zoomin(out_stem: Path, *, themes_path: Path | None = None)
 
     # Center Vertical Backbone
     bx, bw = 342, 260
-    d.node(bx, 106, bw, 46, "GCMC Insertion Adapter", role="hero_tunable", badge="KEY")
+    d.node(bx, 106, bw, 46, "Radiation Coupling Adapter", role="hero_tunable", badge="KEY")
     d.op_circle(bx + bw / 2.0, 184, 13, "+")
-    d.node(bx, 222, bw, 46, "DeepMD Force Evaluator", role="backbone", strong=True, badge="FIX")
+    d.node(bx, 222, bw, 46, "Surrogate Flux Evaluator", role="backbone", strong=True, badge="FIX")
     d.node(bx, 290, bw, 46, "NPT Barostat", role="backbone", strong=True, badge="FIX")
     d.node(bx, 358, bw, 46, "Bottleneck Strain Module", role="hero_tunable", badge="KEY")
     d.op_circle(bx + bw / 2.0, 434, 13, "S")
@@ -833,9 +833,9 @@ def build_demo_type_b_zoomin(out_stem: Path, *, themes_path: Path | None = None)
     d.ortho_arrow([(cx, 404), (cx, 421)], role="backbone")
     d.ortho_arrow([(cx, 447), (cx, 469)], role="backbone")
     d.ortho_arrow([(cx, 495), (cx, 520)], role="backbone")
-    # Skip connection 1 (around GCMC Adapter)
+    # Skip connection 1 (around Radiation Coupling Adapter)
     d.ortho_arrow([(cx, 88), (bx + bw + 26, 88), (bx + bw + 26, 184), (cx + 13, 184)], role="backbone", label="×N", label_pos=(bx + bw + 40, 104))
-    # Skip connection 2 (around DeepMD + NPT + Bottleneck)
+    # Skip connection 2 (around Surrogate + Coupling + Bottleneck)
     d.ortho_arrow([(cx, 208), (bx - 10, 208), (bx - 10, 482), (cx - 13, 482)], role="backbone")
 
     # Right Warm Zoom-in Panel (Multi-Scale Strain Decomposition Detail)

@@ -64,5 +64,5 @@ photo_theme = derive_from_image("cover_photo.jpg")
 
 ## 既有資料的例外
 
-- 先保留原圖、曲線與固定材料色碼。例如 6F-HBC 藍色在左、6Cl-HBC 橘色在右，之後的表格與標註照用。可傳入 `derive_palette(primary_hue="#...")` 讓其他元素呼應原圖，推導後的色票不覆蓋原始編碼。
+- 先保留原圖、曲線與固定材料色碼。例如 AX-2 藍色在左、AX-5 橘色在右（虛構範例），之後的表格與標註照用。可傳入 `derive_palette(primary_hue="#...")` 讓其他元素呼應原圖，推導後的色票不覆蓋原始編碼。
 - 雙機制對照優先試 `complement` 或 `split_triad`，主角取 `data_palette[0]` 和 `data_palette[1]`，基準組用 `baseline_muted`。連續或發散量尺見[依資料尺度選色](color-study.md)。
