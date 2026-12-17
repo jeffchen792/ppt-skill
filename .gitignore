@@ -1,0 +1,33 @@
+# Generated output (personal decks, renders) — never commit
+output/
+*.notes.md
+
+# Personal / private material
+references/source/
+references/style_images/
+*.key
+*.numbers
+
+# Local environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# macOS and editor state
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/
+~$*
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*

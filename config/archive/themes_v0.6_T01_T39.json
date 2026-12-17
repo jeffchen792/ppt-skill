@@ -1,0 +1,1613 @@
+{
+  "schema_version": "0.6.0",
+  "status": "calibrated_art_directed",
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "width_cm": 33.87,
+    "height_cm": 19.05
+  },
+  "layout_grid": {
+    "margin_x_in": 0.65,
+    "margin_top_in": 0.45,
+    "header_bottom_in": 1.49,
+    "content_top_in": 1.76,
+    "safe_bottom_in": 6.88,
+    "footer_zone_y_in": 7.08,
+    "gutter_min_in": 0.22,
+    "gutter_default_in": 0.28,
+    "card_padding_x_in": 0.26,
+    "card_padding_y_in": 0.22,
+    "min_rule_pt": 1.0,
+    "whitespace_target_pct": {
+      "cover_or_focal_min": 40,
+      "structured_or_data_min": 25
+    },
+    "standard_splits": {
+      "asymmetric_38_62": [38, 62],
+      "data_hero_60_36": [60, 36],
+      "bento_hero_44_56": [44, 56]
+    },
+    "rule": "Never guess raw coordinates. Import Rect, content_rect, VStack, and estimate_text_height from scripts/layout_engine.py to split zones and stack text dynamically without overlap or overflow."
+  },
+  "typography": {
+    "title": {
+      "latin": "Palatino Linotype",
+      "latin_fallback": ["Palatino", "Georgia", "Times New Roman"],
+      "cjk": "PingFang TC",
+      "cjk_fallback": ["Noto Sans TC", "Microsoft JhengHei"]
+    },
+    "body": {
+      "latin": "Helvetica",
+      "latin_fallback": ["Helvetica Neue", "Arial"],
+      "cjk": "PingFang TC",
+      "cjk_fallback": ["Noto Sans TC", "Microsoft JhengHei"]
+    },
+    "monospace": {
+      "latin": "Menlo",
+      "latin_fallback": ["JetBrains Mono", "IBM Plex Mono", "Consolas"]
+    }
+  },
+  "corner_radius_cm": {
+    "badge_sm": 0.18,
+    "card_default": 0.30,
+    "panel_lg": 0.55,
+    "rule": "Fixed physical radius per slide (default 0.30 cm for cards/images). When outer frame wraps an inner image with padding P, R_outer = R_inner + P."
+  },
+  "color_methodology": {
+    "color_space": "OKLCH perceptual calibration + multi-surface WCAG AA (>=4.5:1) verification",
+    "area_proportion": {
+      "structured_slides": "60% base canvas / 30% neutral or tonal structural blocks & ink / <=10% hero chromatic focus",
+      "high_whitespace_slides": "80% base canvas / 15% structural ink & hairlines / <=5% hero chromatic focus"
+    },
+    "art_direction_rules": [
+      "1. Block Colors vs. Ink Colors Separation: Keep airy pastels and warm editorial hues clean as BLOCK FILLS (hero_block / surface_tint) with crisp dark/light ink on top; never muddy a color with black just to use it as small body text.",
+      "2. No Traffic-Light Triads: Never place 3 unrelated chromatic hues at equal weight on one slide. Use tonal depth (same hue family) or ONE intentional warm-cool / light-dark block contrast.",
+      "3. One Color Soul per Deck: Lock 1 master theme per presentation. If mixing dark cover/section slides with light data slides, ONLY pair matched siblings (e.g., T01 <-> T04).",
+      "4. Chart-to-Layout Harmony: Chart Hero series MUST match the slide's hero hue; introduce a 2nd chromatic color ONLY when comparing two equal protagonists; push baselines to muted dashed gray.",
+      "5. Light Slides Stay Crisp: Reserve feathered glow orbs for dark atmospheric slides (T01/T05/T06); light slides (T02/T03/T04) rely on clean paper/mist blocks and hairline borders, never smeared colored blurs."
+    ]
+  },
+  "muted_palette_rules": {
+    "description": "T15–T20 use low-chroma fills and adjacent surface values. These limits are design choices for this collection.",
+    "max_oklch_chroma_fill": 0.055,
+    "max_oklch_chroma_pair": 0.09,
+    "max_fill_contrast": 1.55,
+    "min_projected_text_contrast": 7,
+    "min_label_contrast": 4.5,
+    "min_baseline_contrast": 3
+  },
+  "scientific_palettes": {
+    "okabe_ito_full": ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"],
+    "okabe_ito_light_safe": {
+      "description": "Priority order for white/light backgrounds; omits #F0E442 yellow (1.32:1 on white) for thin lines.",
+      "colors": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"],
+      "muted_baseline": "#9AA5B1"
+    },
+    "okabe_ito_dark_safe": {
+      "description": "High-OKLCH-lightness priority order (L >= 0.62) for dark backgrounds.",
+      "colors": ["#7EB2DD", "#E69F00", "#88BFC0", "#CC79A7", "#EFE6CC", "#D55E00"],
+      "muted_baseline": "#5E7288"
+    },
+    "paul_tol_muted": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"],
+    "continuous_colormaps": {
+      "sequential_recommended": ["viridis", "cividis", "crameri:batlow", "crameri:oslo"],
+      "diverging_recommended": ["crameri:vik", "crameri:berlin", "colorbrewer:RdBu"],
+      "forbidden": ["jet", "rainbow", "hsv"]
+    }
+  },
+  "diagram_palettes": {
+    "journal_pastel_blocks": {
+      "description": "Top-journal scientific architecture & pipeline diagram palette (Small / Nature / CVPR style): high-lightness pastel fills + crisp same-hue dark strokes + pure ink text.",
+      "canvas_bg": "#FFFFFF",
+      "ink": "#181C22",
+      "ink_muted": "#4F5864",
+      "phase_bar": { "fill": "#C8DDEA", "stroke": "#33475B", "text": "#14202E" },
+      "containers": {
+        "outer_cool": { "fill": "#EEF5FA", "stroke": "#8BA6BF", "dash": "6,4" },
+        "zoom_warm": { "fill": "#FCEEEB", "stroke": "#D68973", "dash": "6,4" },
+        "phase_frame": { "fill": "#FFFFFF", "stroke": "#2E3A47", "dash": "" }
+      },
+      "roles": {
+        "backbone": { "fill": "#DDEBF3", "fill_strong": "#96B2CA", "stroke": "#3B5E7D", "arrow": "#29557A" },
+        "hero_tunable": { "fill": "#F4D5D0", "fill_strong": "#E4A993", "stroke": "#B85C3C", "arrow": "#C85A32" },
+        "feature_mint": { "fill": "#C6F0EC", "fill_strong": "#DFF5DE", "stroke": "#387D73", "arrow": "#2E6E65" },
+        "transform_lilac": { "fill": "#F1CFED", "fill_strong": "#D7E1F1", "stroke": "#7A4F8A", "arrow": "#683F78" },
+        "compute_amber": { "fill": "#FAF0B6", "fill_strong": "#F5E273", "stroke": "#9E8022", "arrow": "#8F7118" },
+        "neutral_white": { "fill": "#FFFFFF", "fill_strong": "#F4F6F8", "stroke": "#2C3540", "arrow": "#2C3540" }
+      }
+    },
+    "biorender_pastel": {
+      "description": "Soft creamy BioRender-inspired scientific diagram palette for slides & PPT Bridge: low-saturation pastel fills + gentle medium borders + crisp slate ink.",
+      "ink": "#1E2D3D",
+      "slate_anchor": { "fill": "#426384", "text": "#FFFFFF", "arrow": "#5C7894" },
+      "containers": {
+        "dashed_cycle": { "fill": "#FFFFFF", "alpha_pct": 66, "stroke": "#8BA6BF", "label_fill": "#EFF5FA", "label_ink": "#2E587D" },
+        "mist_card": { "fill": "#F3F7FB", "stroke": "#94AFC7" }
+      },
+      "roles": {
+        "sky_process": { "fill": "#EAF3FA", "stroke": "#78A5C8", "ink": "#35688F", "arrow": "#647F99" },
+        "apricot_energy": { "fill": "#FCF1E8", "stroke": "#D49A73", "ink": "#995831", "arrow": "#C4845B" },
+        "sage_accept": { "fill": "#E8F4EE", "stroke": "#6CAD92", "badge": "#55967B", "ink": "#235C46", "arrow": "#6CAD92" },
+        "rose_reject": { "fill": "#FCEEED", "stroke": "#D48B8E", "badge": "#BF6F74", "ink": "#8F3F45", "arrow": "#C4777B" },
+        "lavender_ion": { "hi": "#DFC7FD", "mid": "#A472EA", "lo": "#7845BD", "stroke": "#6B3CB0" }
+      }
+    },
+    "biorender_molecular": {
+      "description": "Soft BioRender-style materials, catalysis & molecular-pathway diagram palette: airy translucent-feel fills + clean medium strokes + crisp slate ink.",
+      "ink": "#1E2D3D",
+      "slate_anchor": { "fill": "#1D5668", "text": "#FFFFFF", "arrow": "#4A7787" },
+      "containers": {
+        "dashed_cycle": { "fill": "#FFFFFF", "alpha_pct": 72, "stroke": "#7BA8B5", "label_fill": "#EBF6F8", "label_ink": "#1D5668" },
+        "mist_card": { "fill": "#F5FAFB", "stroke": "#9AC0CA" }
+      },
+      "roles": {
+        "aqua_host": { "fill": "#E5F3F5", "stroke": "#5B9AA8", "ink": "#195C70", "arrow": "#3F7F90" },
+        "coral_active": { "fill": "#FCECEB", "stroke": "#CF7873", "ink": "#9A332D", "arrow": "#AE433C" },
+        "mint_pathway": { "fill": "#E7F4EE", "stroke": "#5B9E83", "ink": "#205B45", "arrow": "#2A735C" },
+        "gold_energy": { "fill": "#FAF2E2", "stroke": "#C6954B", "ink": "#7A5212", "arrow": "#9E6414" },
+        "lilac_ion": { "fill": "#F1EDF8", "stroke": "#8E78B8", "ink": "#4E3875", "arrow": "#6B5296" },
+        "slate_frame": { "fill": "#F2F5F8", "stroke": "#7B8E9E", "ink": "#2C3E4F", "arrow": "#426384" }
+      }
+    }
+  },
+  "themes": {
+    "T01_Cold_Dark_Tech": {
+      "case_id": "Case_B_Dark",
+      "name_zh": "冷冽深色科技風",
+      "name_en": "Midnight Steel-Ice Tech",
+      "pairing_formula": "同色系深淺光影：午夜深墨藍底 × 煙燻毛玻璃 × 清冽冰川鋼藍（零雜色干擾）",
+      "inspiration": "Pauline Stein Dark Keynote — Midnight Ink + Misty Steel-Ice Tonal Ramp",
+      "sibling_theme": "T04_Engineering_Slate",
+      "recommended_pages": ["科技／AI 簡報封面", "章節過場", "系統與模擬架構", "暗場演講主軸頁", "與 T04 搭配之深色呼吸頁"],
+      "colors": {
+        "bg": "#0B121C",
+        "surface": "#121E2D",
+        "surface_elevated": "#1A2B40",
+        "hero_block": "#243B56",
+        "hero_block_text": "#F4F7FB",
+        "hero_block_text_secondary": "#B8CCE0",
+        "sub_block": "#162436",
+        "border": "#2B4058",
+        "text_primary": "#F4F7FB",
+        "text_secondary": "#A8BCD2",
+        "text_muted": "#829BB6",
+        "primary": "#7EB2DD",
+        "secondary": "#9BC3E6",
+        "accent": "#C8E1F7",
+        "white_figure_plate": "#EFF3F8"
+      },
+      "data_palette": ["#7EB2DD", "#E6A145", "#5EC4B6", "#CC79A7", "#C8E1F7", "#D55E00"],
+      "baseline_muted": "#55697E"
+    },
+    "T02_Morandi_Editorial": {
+      "case_id": "Case_A_Editorial",
+      "name_zh": "清新文青莫蘭迪風",
+      "name_en": "Sage & Terracotta Editorial",
+      "pairing_formula": "冷暖色塊互襯：奶油燕麥與清透鼠尾草薄荷色塊 × 溫潤焦糖赤陶主角塊 ＋ 濃縮咖啡深黑字",
+      "inspiration": "Anthropic / Sanzo Wada Editorial — Clean Pastel Sage Mint + Warm Terracotta Block + Crisp Espresso Ink",
+      "sibling_theme": null,
+      "recommended_pages": ["研究動機與故事線", "個人特質與面試自我介紹", "新創／產品概念提案", "跨領域科普分享", "反思與結語"],
+      "colors": {
+        "bg": "#F4F1EA",
+        "surface": "#FCFBF7",
+        "surface_tint": "#DCE6E0",
+        "hero_block": "#D28560",
+        "hero_block_text": "#1E1B18",
+        "hero_block_text_secondary": "#2F2721",
+        "sub_block": "#E2E1EC",
+        "border": "#C9C4B8",
+        "ink_hairline": "#2B2723",
+        "text_primary": "#1E1B18",
+        "text_secondary": "#49443E",
+        "text_muted": "#5C564F",
+        "primary": "#3D5A52",
+        "secondary": "#4A665E",
+        "accent": "#A14A28",
+        "white_figure_plate": "#FCFBF7"
+      },
+      "data_palette": ["#B85630", "#3D665C", "#5B6B82", "#C48B3F", "#846A8A", "#7A746B"],
+      "baseline_muted": "#9C968C"
+    },
+    "T03_Swiss_Academic": {
+      "case_id": "Case_D_Academic",
+      "name_zh": "學術極簡純白風",
+      "name_en": "Swiss Academic Pure",
+      "pairing_formula": "版面退讓法：零補丁純白紙感 × 單一學院深海藍錨點，將鮮明冷暖對決色 100% 留給實驗數據曲線",
+      "inspiration": "Swiss Typographic Grid + Nature Methods Okabe-Ito Dual-Protagonist Data Focus",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": ["碩博口試與研討會主體", "大量白底期刊圖結果頁", "公式與理論推導", "多組機制權衡對照", "明亮會議室投影"],
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F8FA",
+        "surface_tint": "#EDF1F6",
+        "hero_block": "#163A5F",
+        "hero_block_text": "#FFFFFF",
+        "hero_block_text_secondary": "#C4D6E8",
+        "sub_block": "#EEF3F8",
+        "border": "#D0DAE5",
+        "text_primary": "#14202E",
+        "text_secondary": "#445568",
+        "text_muted": "#56687A",
+        "primary": "#163A5F",
+        "secondary": "#00669E",
+        "accent": "#B34116",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"],
+      "baseline_muted": "#9AA5B1"
+    },
+    "T04_Engineering_Slate": {
+      "case_id": "Case_B_Light",
+      "name_zh": "工程結構冷灰風",
+      "name_en": "Ice-Mist & Charcoal Engineering",
+      "pairing_formula": "同色系極限明暗對撞：冰霧灰白底 × 純白資訊卡 × 唯一午夜炭黑重點卡（無生鏽暗濁色）",
+      "inspiration": "Pauline Stein Light Bento — Ice-Mist #EAEEF4 + Crisp White Cards + Deep Charcoal Anchor Block",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": ["CAE／熱流／半導體工程彙報", "系統規格與參數對照", "研發面試技術拆解", "與 T01 搭配之淺底內容頁"],
+      "colors": {
+        "bg": "#EAEEF4",
+        "surface": "#FFFFFF",
+        "surface_tint": "#DCE3EE",
+        "hero_block": "#0E1622",
+        "hero_block_text": "#F4F7FB",
+        "hero_block_text_secondary": "#B6C8DC",
+        "sub_block": "#E1E8F2",
+        "border": "#C6D1DF",
+        "text_primary": "#0F1722",
+        "text_secondary": "#3F4E60",
+        "text_muted": "#526275",
+        "primary": "#244E73",
+        "secondary": "#38678F",
+        "accent": "#1B3F60",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#244E73", "#C85220", "#2A8578", "#6B5B95", "#D9822B", "#4F6378"],
+      "baseline_muted": "#94A3B4"
+    },
+    "T05_Glassmorphic_Teal": {
+      "case_id": "Case_C_Atmospheric",
+      "name_zh": "深海毛玻璃風",
+      "name_en": "Misty Pine-Teal & Champagne",
+      "pairing_formula": "自然暗調微光法：深邃墨松青底 × 冰川薄霧青毛玻璃 × 發光奶油香檳白提亮（取代俗氣正黃）",
+      "inspiration": "BLXR Editorial Luxury — Abyssal Pine-Teal + Misty Seafoam + Luminous Champagne Cream",
+      "sibling_theme": "T03_Swiss_Academic",
+      "recommended_pages": ["前沿能源／電池／材料科學主視覺", "品牌願景開場", "高質感毛玻璃步驟頁", "大型演講廳主題報告"],
+      "colors": {
+        "bg": "#0D1E23",
+        "surface": "#152D34",
+        "surface_elevated": "#1C3A42",
+        "hero_block": "#2B5660",
+        "hero_block_text": "#F4F6F1",
+        "hero_block_text_secondary": "#C8DDDC",
+        "sub_block": "#18333B",
+        "border": "#335963",
+        "text_primary": "#F4F6F1",
+        "text_secondary": "#B2C8C9",
+        "text_muted": "#8FACAF",
+        "primary": "#88BFC0",
+        "secondary": "#A7D0CF",
+        "accent": "#EFE6CC",
+        "white_figure_plate": "#EFF4F4"
+      },
+      "data_palette": ["#88BFC0", "#EFE6CC", "#E08B6B", "#9AD1B3", "#C5A8D4", "#56B4E9"],
+      "baseline_muted": "#52727A"
+    },
+    "T06_Hardcore_Tech": {
+      "case_id": "Case_E_Hardcore",
+      "name_zh": "硬核科技風",
+      "name_en": "Hardcore Tech Keynote",
+      "pairing_formula": "消光控場＋單一電光點睛：90% 消光深炭黑灰階 × 10% 唯一高明度電光色（嚴禁三亮色混用）",
+      "inspiration": "SpaceX Dark Focus Control + NVIDIA Asymmetric Bento Grid",
+      "sibling_theme": null,
+      "recommended_pages": ["硬體／晶片／HPC 效能發表", "非等分 Bento Grid 規格總覽", "演算法管線 HUD 架構", "關鍵倍數突破展示"],
+      "colors": {
+        "bg": "#0B0D10",
+        "surface": "#14171C",
+        "surface_elevated": "#1C2028",
+        "hero_block": "#16232E",
+        "hero_block_text": "#F5F7FA",
+        "hero_block_text_secondary": "#B0BAC8",
+        "sub_block": "#181C23",
+        "border": "#2A303B",
+        "text_primary": "#F5F7FA",
+        "text_secondary": "#A2ABB8",
+        "text_muted": "#7F8996",
+        "primary": "#00D2FF",
+        "secondary": "#E5E7EB",
+        "accent": "#00D2FF",
+        "alt_accents": ["#00D2FF", "#76B900", "#FF5500"],
+        "white_figure_plate": "#F2F5F8"
+      },
+      "data_palette": ["#00D2FF", "#F59E0B", "#E5E7EB", "#38BDF8", "#A2ABB8", "#5A6370"],
+      "baseline_muted": "#525B68"
+    },
+    "T07_Claret_Jade": {
+      "case_id": "Case_F_Claret_Jade",
+      "name_zh": "酒紅與青瓷",
+      "name_en": "Claret & Celadon",
+      "pairing_formula": "酒紅標出會員數據，青瓷綠留給非會員。",
+      "sibling_theme": null,
+      "recommended_pages": ["品牌策略", "會員經營", "年度回顧", "精品提案"],
+      "complementary_pair": {
+        "names": ["酒紅", "青瓷"],
+        "oklch_hue_deg": [15, 195]
+      },
+      "colors": {
+        "bg": "#FAF4EA",
+        "surface": "#FFFDF8",
+        "surface_tint": "#F1E7DB",
+        "text_primary": "#261A1B",
+        "text_secondary": "#53403B",
+        "text_muted": "#695853",
+        "border": "#D8CCBC",
+        "hero_block": "#792039",
+        "hero_block_text": "#FFF9EE",
+        "hero_block_text_secondary": "#F7DCDD",
+        "sub_block": "#EEE0DB",
+        "secondary": "#5F535D",
+        "primary": "#812635",
+        "accent": "#056C6D",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#812635", "#056C6D", "#465F87", "#846227", "#78578D", "#55624C"],
+      "baseline_muted": "#897A72"
+    },
+    "T08_Iris_Lime": {
+      "case_id": "Case_G_Iris_Lime",
+      "name_zh": "鳶尾紫與青檸",
+      "name_en": "Iris & Lime",
+      "pairing_formula": "鳶尾紫代表光影展區，青檸黃代表聲音展區。",
+      "sibling_theme": null,
+      "recommended_pages": ["互動展演", "創意科技", "數位藝術", "夜間發表"],
+      "complementary_pair": {
+        "names": ["鳶尾紫", "青檸"],
+        "oklch_hue_deg": [301, 121]
+      },
+      "colors": {
+        "bg": "#1B1528",
+        "surface": "#261E37",
+        "surface_elevated": "#312744",
+        "text_primary": "#F8F3FF",
+        "text_secondary": "#D9D0EB",
+        "text_muted": "#BDB1D1",
+        "border": "#514365",
+        "hero_block": "#D9F581",
+        "hero_block_text": "#202411",
+        "hero_block_text_secondary": "#384022",
+        "sub_block": "#2D243B",
+        "secondary": "#D4C0F6",
+        "primary": "#C39FFD",
+        "accent": "#D0F069",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#C39FFD", "#D0F069", "#F5B5A7", "#92DACA", "#F2CC90", "#94B9EC"],
+      "baseline_muted": "#8B7F9D"
+    },
+    "T09_Cobalt_Ochre": {
+      "case_id": "Case_H_Cobalt_Ochre",
+      "name_zh": "鈷藍與赭橙",
+      "name_en": "Cobalt & Ochre",
+      "pairing_formula": "鈷藍追蹤新版表現，赭橙標出舊版，保留相同的比較順序。",
+      "sibling_theme": null,
+      "recommended_pages": ["產品測試", "服務設計", "商業提案", "使用者研究"],
+      "complementary_pair": {
+        "names": ["鈷藍", "赭橙"],
+        "oklch_hue_deg": [245, 65]
+      },
+      "colors": {
+        "bg": "#F6F8FE",
+        "surface": "#FFFFFF",
+        "surface_tint": "#E2ECFD",
+        "text_primary": "#101E37",
+        "text_secondary": "#354764",
+        "text_muted": "#4B5D79",
+        "border": "#C6D3E6",
+        "hero_block": "#164984",
+        "hero_block_text": "#F8FBFF",
+        "hero_block_text_secondary": "#D8EBFF",
+        "sub_block": "#E6EBF4",
+        "secondary": "#315789",
+        "primary": "#065A8F",
+        "accent": "#975A06",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#065A8F", "#975A06", "#09675B", "#8F466F", "#565699", "#654934"],
+      "baseline_muted": "#72819A"
+    },
+    "T10_Umber_Sky": {
+      "case_id": "Case_I_Umber_Sky",
+      "name_zh": "暖銅與天青",
+      "name_en": "Copper & Sky",
+      "pairing_formula": "深棕底襯托暖銅色的材質感，天青色標出另一種設計。",
+      "sibling_theme": null,
+      "recommended_pages": ["空間設計", "建築材料", "工藝提案", "旅宿品牌"],
+      "complementary_pair": {
+        "names": ["暖銅", "天青"],
+        "oklch_hue_deg": [55, 235]
+      },
+      "colors": {
+        "bg": "#251B17",
+        "surface": "#302420",
+        "surface_elevated": "#3B2E28",
+        "text_primary": "#FFF5EA",
+        "text_secondary": "#E2CFC2",
+        "text_muted": "#C9B5A8",
+        "border": "#5E493D",
+        "hero_block": "#E9B17C",
+        "hero_block_text": "#2D180D",
+        "hero_block_text_secondary": "#4B2D18",
+        "sub_block": "#382820",
+        "secondary": "#E5C6AE",
+        "primary": "#F8A265",
+        "accent": "#88D3FF",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#F8A265", "#88D3FF", "#CDA8E8", "#A4D7AC", "#E997AA", "#CECB88"],
+      "baseline_muted": "#A08A7A"
+    },
+    "T11_Pine_Berry": {
+      "case_id": "Case_J_Pine_Berry",
+      "name_zh": "松綠與莓果",
+      "name_en": "Pine & Berry",
+      "pairing_formula": "松綠標記觀察對象，莓果色標記對照區。兩組都直接標名。",
+      "sibling_theme": null,
+      "recommended_pages": ["生態調查", "永續報告", "公共政策", "社會影響"],
+      "complementary_pair": {
+        "names": ["松綠", "莓果"],
+        "oklch_hue_deg": [159, 339]
+      },
+      "colors": {
+        "bg": "#EEF6F0",
+        "surface": "#FBFEFB",
+        "surface_tint": "#DCECE3",
+        "text_primary": "#122B23",
+        "text_secondary": "#29493C",
+        "text_muted": "#415D50",
+        "border": "#BDD7C9",
+        "hero_block": "#0F5141",
+        "hero_block_text": "#F3FFF8",
+        "hero_block_text_secondary": "#CDEDE1",
+        "sub_block": "#DFEAE4",
+        "secondary": "#356352",
+        "primary": "#045A38",
+        "accent": "#9A3781",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#045A38", "#9A3781", "#375983", "#80582B", "#5E5282", "#874531"],
+      "baseline_muted": "#688579"
+    },
+    "T12_Citron_Indigo": {
+      "case_id": "Case_K_Citron_Indigo",
+      "name_zh": "金盞黃與長春花藍",
+      "name_en": "Marigold & Periwinkle",
+      "pairing_formula": "金盞黃標示雙日票，長春花藍標示單日票。",
+      "sibling_theme": null,
+      "recommended_pages": ["音樂節", "票務分析", "舞台視覺", "社群活動"],
+      "complementary_pair": {
+        "names": ["金盞黃", "長春花藍"],
+        "oklch_hue_deg": [96, 276]
+      },
+      "colors": {
+        "bg": "#1B1D13",
+        "surface": "#26291D",
+        "surface_elevated": "#333625",
+        "text_primary": "#F9F8E9",
+        "text_secondary": "#DDDFC8",
+        "text_muted": "#BDC1A6",
+        "border": "#52563D",
+        "hero_block": "#F0D35D",
+        "hero_block_text": "#1D210F",
+        "hero_block_text_secondary": "#403817",
+        "sub_block": "#303220",
+        "secondary": "#D8D5A2",
+        "primary": "#F7D53E",
+        "accent": "#9BA9FE",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#F7D53E", "#9BA9FE", "#94D7C1", "#F0AE8E", "#DEA2CA", "#8CC6EA"],
+      "baseline_muted": "#909477"
+    },
+    "T13_Mulberry_Moss": {
+      "case_id": "Case_L_Mulberry_Moss",
+      "name_zh": "桑紫與苔綠",
+      "name_en": "Mulberry & Moss",
+      "pairing_formula": "桑紫標出間隔練習組，苔綠標出集中練習組。",
+      "sibling_theme": null,
+      "recommended_pages": ["教學研究", "工作坊", "課程設計", "文化策展"],
+      "complementary_pair": {
+        "names": ["桑紫", "苔綠"],
+        "oklch_hue_deg": [316, 136]
+      },
+      "colors": {
+        "bg": "#F6F1FA",
+        "surface": "#FFFBFF",
+        "surface_tint": "#EBE2F2",
+        "text_primary": "#25182D",
+        "text_secondary": "#493B54",
+        "text_muted": "#63536D",
+        "border": "#DBCCE5",
+        "hero_block": "#613674",
+        "hero_block_text": "#FFF9FF",
+        "hero_block_text_secondary": "#EFE1FA",
+        "sub_block": "#EAE4F2",
+        "secondary": "#6B4B79",
+        "primary": "#703785",
+        "accent": "#3E6E22",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#703785", "#3E6E22", "#275887", "#9D4836", "#156160", "#79551E"],
+      "baseline_muted": "#8B7897"
+    },
+    "T14_Vermilion_Ice": {
+      "case_id": "Case_M_Vermilion_Ice",
+      "name_zh": "朱紅與冰湖藍",
+      "name_en": "Vermilion & Ice",
+      "pairing_formula": "暗紅底用朱紅凸顯主隊，冰湖藍追蹤客隊，比分旁保留隊名。",
+      "sibling_theme": null,
+      "recommended_pages": ["賽事分析", "現場轉播", "運動品牌", "賽後回顧"],
+      "complementary_pair": {
+        "names": ["朱紅", "冰湖藍"],
+        "oklch_hue_deg": [31, 211]
+      },
+      "colors": {
+        "bg": "#29151A",
+        "surface": "#351F24",
+        "surface_elevated": "#42282F",
+        "text_primary": "#FFF3F1",
+        "text_secondary": "#EAD1CE",
+        "text_muted": "#D3B3B5",
+        "border": "#674047",
+        "hero_block": "#FB896F",
+        "hero_block_text": "#270F11",
+        "hero_block_text_secondary": "#401C19",
+        "sub_block": "#392127",
+        "secondary": "#F1BCB2",
+        "primary": "#FE7761",
+        "accent": "#72E6FB",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#FE7761", "#72E6FB", "#EDCE89", "#C6AEFF", "#A0D79D", "#F4A4D0"],
+      "baseline_muted": "#AB8489"
+    },
+    "T15_Chalk_Clay": {
+      "case_id": "Case_N_Chalk_Clay",
+      "name_zh": "白堊與陶土",
+      "name_en": "Chalk & Clay",
+      "pairing_formula": "米色鋪底，灰褐寫正文，陶紅標出對照組。",
+      "sibling_theme": null,
+      "recommended_pages": ["品牌提案", "作品集", "工藝設計", "個人介紹"],
+      "art_reference": {
+        "artist": "莫蘭迪",
+        "work": "靜物",
+        "title": "Still Life",
+        "source": "美國國家藝廊",
+        "url": "https://www.nga.gov/artworks/136022-still-life",
+        "observation": "暖白、灰褐和米色連成一片，紅盒子只占一角。",
+        "ink_pair": "暖灰與陶紅"
+      },
+      "colors": {
+        "bg": "#F4EFE7",
+        "surface": "#F8F5EE",
+        "surface_tint": "#ECE5DB",
+        "hero_block": "#E6DCD0",
+        "sub_block": "#E9E2D8",
+        "border": "#CFC3B6",
+        "text_primary": "#39312C",
+        "text_secondary": "#554942",
+        "text_muted": "#65594F",
+        "primary": "#605049",
+        "secondary": "#5A5954",
+        "accent": "#884F42",
+        "hero_block_text": "#39312C",
+        "hero_block_text_secondary": "#554942",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#605049", "#884F42", "#485E61", "#665268", "#726036", "#40504E"],
+      "baseline_muted": "#86786E"
+    },
+    "T16_Window_Olive": {
+      "case_id": "Case_O_Window_Olive",
+      "name_zh": "窗光與橄欖灰",
+      "name_en": "Window Light & Olive",
+      "pairing_formula": "讓暖灰和綠灰相鄰，靠字級拉開主次。",
+      "sibling_theme": null,
+      "recommended_pages": ["建築設計", "空間提案", "作品集", "年度回顧"],
+      "art_reference": {
+        "artist": "哈默修伊",
+        "work": "室內",
+        "title": "Interior, 1898",
+        "source": "丹麥國立美術館數位檔案",
+        "url": "https://hammershoi.smk.dk/artwork/interior/",
+        "observation": "深褐、橄欖綠和灰黃藏在一室灰階裡。",
+        "ink_pair": "橄欖灰與灰褐"
+      },
+      "colors": {
+        "bg": "#EFEEE9",
+        "surface": "#F6F5F1",
+        "surface_tint": "#E7E7E0",
+        "hero_block": "#DADCD3",
+        "sub_block": "#E6E5DE",
+        "border": "#C5C6BD",
+        "text_primary": "#333733",
+        "text_secondary": "#464C45",
+        "text_muted": "#565E54",
+        "primary": "#424F46",
+        "secondary": "#555A4F",
+        "accent": "#735B45",
+        "hero_block_text": "#333733",
+        "hero_block_text_secondary": "#464C45",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#424F46", "#735B45", "#44586B", "#694858", "#475D58", "#514D66"],
+      "baseline_muted": "#787C71"
+    },
+    "T17_Thames_Mist": {
+      "case_id": "Case_P_Thames_Mist",
+      "name_zh": "霧藍與水綠",
+      "name_en": "Thames Mist",
+      "pairing_formula": "藍綠線條明度接近，用圓點和菱形區分。",
+      "sibling_theme": null,
+      "recommended_pages": ["研究進度", "數據簡報", "方法比較", "技術報告"],
+      "art_reference": {
+        "artist": "莫內",
+        "work": "灰天下的滑鐵盧橋",
+        "title": "Waterloo Bridge, Gray Weather, 1900",
+        "source": "芝加哥藝術博物館",
+        "url": "https://publications.artic.edu/node/135615",
+        "observation": "橋與遠景融入藍灰色的霧，前景幾筆藍綠勾出水紋。",
+        "ink_pair": "靛灰與水綠"
+      },
+      "colors": {
+        "bg": "#EBF0F2",
+        "surface": "#F3F6F7",
+        "surface_tint": "#E2EAEE",
+        "hero_block": "#D5E1E5",
+        "sub_block": "#DBE5E9",
+        "border": "#B9C9CD",
+        "text_primary": "#263740",
+        "text_secondary": "#3D5059",
+        "text_muted": "#4E5E67",
+        "primary": "#394D69",
+        "secondary": "#445769",
+        "accent": "#2E615E",
+        "hero_block_text": "#263740",
+        "hero_block_text_secondary": "#3D5059",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#394D69", "#2E615E", "#775844", "#695477", "#6B4A57", "#596239"],
+      "baseline_muted": "#71818B"
+    },
+    "T18_Nocturne_Gold": {
+      "case_id": "Case_Q_Nocturne_Gold",
+      "name_zh": "夜藍與舊金",
+      "name_en": "Nocturne & Gold",
+      "pairing_formula": "夜藍鋪底，舊金只留給一條對照線。",
+      "sibling_theme": null,
+      "recommended_pages": ["暗場演講", "技術發表", "研究成果", "產品發表"],
+      "art_reference": {
+        "artist": "惠斯勒",
+        "work": "藍與金的夜曲：老巴特西橋",
+        "title": "Nocturne: Blue and Gold – Old Battersea Bridge",
+        "source": "格拉斯哥大學",
+        "url": "https://www.whistlerpaintings.gla.ac.uk/catalogue/display/?mid=y140",
+        "observation": "藍色水面與橋影佔了大半畫面，金色只在水上閃動。",
+        "ink_pair": "月光藍與舊金"
+      },
+      "colors": {
+        "bg": "#202D39",
+        "surface": "#273542",
+        "surface_elevated": "#2A3A48",
+        "hero_block": "#304455",
+        "sub_block": "#2B3D4A",
+        "border": "#506373",
+        "text_primary": "#E8EBE9",
+        "text_secondary": "#C8D1D5",
+        "text_muted": "#A5B7C0",
+        "primary": "#AEC8D7",
+        "secondary": "#B7C6CD",
+        "accent": "#D9C49B",
+        "hero_block_text": "#E8EBE9",
+        "hero_block_text_secondary": "#C8D1D5",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#AEC8D7", "#D9C49B", "#C6B6D0", "#A3C7BA", "#D8ADA7", "#BBC2A2"],
+      "baseline_muted": "#81909A"
+    },
+    "T19_Azurite_Ochre": {
+      "case_id": "Case_R_Azurite_Ochre",
+      "name_zh": "花青與赭石",
+      "name_en": "Blue Peaks & Ochre",
+      "pairing_formula": "紙色留白，花青畫主線，赭石畫對照線。",
+      "sibling_theme": null,
+      "recommended_pages": ["人文研究", "策展", "文化提案", "地方創生"],
+      "art_reference": {
+        "artist": "趙孟頫",
+        "work": "鵲華秋色",
+        "title": "Autumn Colors on the Que and Hua Mountains",
+        "source": "國立故宮博物院",
+        "url": "https://south.npm.gov.tw/ExhibitionsDetailC003110.aspx?Cond=6c5707f0-dc24-4ad2-afbf-88548d1e8dad",
+        "observation": "兩座山峰的青色深淺有別，近水的坡岸染上赭色。",
+        "ink_pair": "花青與赭石"
+      },
+      "colors": {
+        "bg": "#F3EDDF",
+        "surface": "#FAF6EB",
+        "surface_tint": "#E9E5D6",
+        "hero_block": "#DFE1D2",
+        "sub_block": "#EAE4D8",
+        "border": "#C9C3AC",
+        "text_primary": "#303A36",
+        "text_secondary": "#404E47",
+        "text_muted": "#535E54",
+        "primary": "#305461",
+        "secondary": "#3E5B51",
+        "accent": "#80502E",
+        "hero_block_text": "#303A36",
+        "hero_block_text_secondary": "#404E47",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#305461", "#80502E", "#4C6445", "#6A4C59", "#594D68", "#4D5253"],
+      "baseline_muted": "#837862"
+    },
+    "T20_Maroon_Shadow": {
+      "case_id": "Case_S_Maroon_Shadow",
+      "name_zh": "烏梅與棗紅",
+      "name_en": "Maroon & Shadow",
+      "pairing_formula": "象牙白寫正文，灰粉色標出關鍵數字。",
+      "sibling_theme": null,
+      "recommended_pages": ["藝術策展", "時尚提案", "品牌故事", "影展開場"],
+      "art_reference": {
+        "artist": "羅斯科",
+        "work": "栗色上的黑色",
+        "title": "Black on Maroon, 1958",
+        "source": "泰特美術館",
+        "url": "https://shop.tate.org.uk/mark-rothko-black-on-maroon-1958/marrot159.html?cgid=mark-rothko-prints",
+        "observation": "黑與栗紅相鄰，深色之間的細微差異撐起整個畫面。",
+        "ink_pair": "灰粉與亞麻"
+      },
+      "colors": {
+        "bg": "#2D2025",
+        "surface": "#37272C",
+        "surface_elevated": "#3D2A30",
+        "hero_block": "#4A3036",
+        "sub_block": "#402B31",
+        "border": "#684C53",
+        "text_primary": "#F2E7DA",
+        "text_secondary": "#DACAC4",
+        "text_muted": "#BFA9A7",
+        "primary": "#DBA9A7",
+        "secondary": "#D0BFB9",
+        "accent": "#E2CDAF",
+        "hero_block_text": "#F2E7DA",
+        "hero_block_text_secondary": "#DACAC4",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#DBA9A7", "#E2CDAF", "#B9C5CD", "#CEBAD9", "#AEC8B9", "#D2BD98"],
+      "baseline_muted": "#9F888B"
+    },
+    "T21_Mint_Leaf": {
+      "case_id": "Case_T_Mint_Leaf",
+      "name_zh": "薄荷綠與松針",
+      "name_en": "Mint and pine",
+      "pairing_formula": "薄荷綠鋪底，松針綠寫標題。比較兩組資料時，給第二組深紫色和虛線。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "健康教育",
+        "環境監測",
+        "服務設計"
+      ],
+      "family": "綠",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 73973,
+        "mean": 4.1212,
+        "original": [
+          "#AEEAC8",
+          "#D1FFE5",
+          "#B4E6CB",
+          "#77CFA6",
+          "#3C8268"
+        ]
+      },
+      "colors": {
+        "bg": "#D1FFE5",
+        "surface": "#E7FFF0",
+        "surface_tint": "#B4E6CB",
+        "hero_block": "#205042",
+        "sub_block": "#B4E6CB",
+        "border": "#94C1AA",
+        "text_primary": "#123D2C",
+        "text_secondary": "#2D5946",
+        "text_muted": "#497461",
+        "primary": "#205042",
+        "secondary": "#436F5C",
+        "accent": "#593E77",
+        "hero_block_text": "#FFFCED",
+        "hero_block_text_secondary": "#ACBCAD",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#205042",
+        "#593E77",
+        "#265776",
+        "#70355C",
+        "#5A5012",
+        "#424141"
+      ],
+      "baseline_muted": "#699681"
+    },
+    "T22_Fern_Green": {
+      "case_id": "Case_U_Fern_Green",
+      "name_zh": "蕨綠與月白",
+      "name_en": "Fern and moonlight",
+      "pairing_formula": "深綠底搭淺蕨綠標題，淡黃綠留給關鍵值。用文字標出組別。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "生態調查",
+        "夜間展演",
+        "自然攝影"
+      ],
+      "family": "綠",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 48856,
+        "mean": 3.8857,
+        "original": [
+          "#293333",
+          "#52665F",
+          "#7A9985",
+          "#A3CCA3",
+          "#DDFFCC"
+        ]
+      },
+      "colors": {
+        "bg": "#20342E",
+        "surface": "#293F37",
+        "surface_elevated": "#334A40",
+        "hero_block": "#A3CCA3",
+        "sub_block": "#334A40",
+        "border": "#64756C",
+        "text_primary": "#F4FFEF",
+        "text_secondary": "#C4D1C3",
+        "text_muted": "#99A89C",
+        "primary": "#DDFFCC",
+        "secondary": "#A5B4A7",
+        "accent": "#FBD597",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#425142",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#DDFFCC",
+        "#FBD597",
+        "#ADD7FF",
+        "#FFC6DF",
+        "#D5C4FF",
+        "#F4F4F4"
+      ],
+      "baseline_muted": "#7B8B81"
+    },
+    "T23_Wheat_Olive": {
+      "case_id": "Case_V_Wheat_Olive",
+      "name_zh": "麥黃與橄欖綠",
+      "name_en": "Wheat and olive",
+      "pairing_formula": "用麥黃襯托深綠關鍵值。淺黃底配深色字，赭紅只標出差距。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "農業研究",
+        "飲食品牌",
+        "季節企劃"
+      ],
+      "family": "黃",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 757730,
+        "mean": 3.8519,
+        "original": [
+          "#D9C568",
+          "#B5B062",
+          "#86965B",
+          "#5B734D",
+          "#37473C"
+        ]
+      },
+      "colors": {
+        "bg": "#FFF2BA",
+        "surface": "#FFF9DF",
+        "surface_tint": "#ECDD99",
+        "hero_block": "#D9C568",
+        "sub_block": "#ECDD99",
+        "border": "#BAB68D",
+        "text_primary": "#27362C",
+        "text_secondary": "#465140",
+        "text_muted": "#6B7159",
+        "primary": "#37473C",
+        "secondary": "#5F6651",
+        "accent": "#802E23",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#514F31",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#37473C",
+        "#802E23",
+        "#265776",
+        "#70355C",
+        "#5A5012",
+        "#424141"
+      ],
+      "baseline_muted": "#8A8C6D"
+    },
+    "T24_Amber_Honey": {
+      "case_id": "Case_W_Amber_Honey",
+      "name_zh": "蜜黃與焦糖",
+      "name_en": "Honey and caramel",
+      "pairing_formula": "焦糖深底讓蜜黃色成為亮部。淺杏色適合標題，表格說明改用米白。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "茶飲提案",
+        "餐飲菜單",
+        "工藝展覽"
+      ],
+      "family": "黃",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 784729,
+        "mean": 3.8824,
+        "original": [
+          "#A66E18",
+          "#CCA164",
+          "#FFD599",
+          "#B25C2A",
+          "#5E190B"
+        ]
+      },
+      "colors": {
+        "bg": "#411E13",
+        "surface": "#4C291B",
+        "surface_elevated": "#5D3422",
+        "hero_block": "#FFD599",
+        "sub_block": "#5D3422",
+        "border": "#7E6252",
+        "text_primary": "#FFF4D8",
+        "text_secondary": "#D4C3AB",
+        "text_muted": "#AE9884",
+        "primary": "#FFD599",
+        "secondary": "#B8A58F",
+        "accent": "#AADDCF",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#695E46",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#FFD599",
+        "#AADDCF",
+        "#ADD7FF",
+        "#FFC6DF",
+        "#D5C4FF",
+        "#F4F4F4"
+      ],
+      "baseline_muted": "#927A67"
+    },
+    "T25_Rose_Garnet": {
+      "case_id": "Case_X_Rose_Garnet",
+      "name_zh": "石榴紅與薔薇粉",
+      "name_en": "Garnet and rose",
+      "pairing_formula": "淺粉色做底，石榴紅寫標題，深灰紫寫正文。避免讓紅字同時代表錯誤。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "美妝企劃",
+        "品牌訪談",
+        "設計出版"
+      ],
+      "family": "紅",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 45716,
+        "mean": 3.7742,
+        "original": [
+          "#9D253C",
+          "#9B906D",
+          "#EBE9ED",
+          "#A18D8F",
+          "#EFBEC8"
+        ]
+      },
+      "colors": {
+        "bg": "#FFE9EF",
+        "surface": "#FFF5F7",
+        "surface_tint": "#EFBEC8",
+        "hero_block": "#832037",
+        "sub_block": "#EFBEC8",
+        "border": "#BEAAB3",
+        "text_primary": "#352532",
+        "text_secondary": "#584752",
+        "text_muted": "#74636D",
+        "primary": "#9D253C",
+        "secondary": "#6F5D68",
+        "accent": "#304960",
+        "hero_block_text": "#FFFCED",
+        "hero_block_text_secondary": "#D1AAA9",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#9D253C",
+        "#304960",
+        "#265776",
+        "#70355C",
+        "#5A5012",
+        "#424141"
+      ],
+      "baseline_muted": "#97848E"
+    },
+    "T26_Lacquer_Red": {
+      "case_id": "Case_Y_Lacquer_Red",
+      "name_zh": "漆紅與杏金",
+      "name_en": "Lacquer and apricot",
+      "pairing_formula": "漆紅鋪滿背景，杏金留給關鍵值。用米白字保留大段文字的清晰度。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "節慶發表",
+        "劇場",
+        "餐旅品牌"
+      ],
+      "family": "紅",
+      "palette_source": {
+        "kind": "rating",
+        "label": "MTurk 五色評分",
+        "source": "O’Donovan、Agarwala、Hertzmann（2011）",
+        "url": "https://dgp.toronto.edu/~donovan/color/",
+        "theme_id": 154095,
+        "mean": 3.6912,
+        "original": [
+          "#651014",
+          "#BF634E",
+          "#733426",
+          "#D99559",
+          "#F2E4C9"
+        ]
+      },
+      "colors": {
+        "bg": "#651014",
+        "surface": "#71221F",
+        "surface_elevated": "#7D302A",
+        "hero_block": "#F2E4C9",
+        "sub_block": "#7D302A",
+        "border": "#965955",
+        "text_primary": "#FFF3DF",
+        "text_secondary": "#E5CCBC",
+        "text_muted": "#C69F94",
+        "primary": "#F2E4C9",
+        "secondary": "#CFAC9F",
+        "accent": "#FFC18F",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#656357",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#F2E4C9",
+        "#FFC18F",
+        "#ADD7FF",
+        "#FFC6DF",
+        "#D5C4FF",
+        "#F4F4F4"
+      ],
+      "baseline_muted": "#B07E77"
+    },
+    "T27_Green_Glaze": {
+      "case_id": "Case_Z_Green_Glaze",
+      "name_zh": "釉綠與琥珀",
+      "name_en": "Green glaze and amber",
+      "pairing_formula": "乳白底留白，主圖與章名用釉綠，代表年代的數字用深琥珀色。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "博物館",
+        "文物導覽",
+        "地方工藝"
+      ],
+      "family": "綠",
+      "palette_source": {
+        "kind": "history",
+        "label": "唐三彩",
+        "source": "大英博物館",
+        "url": "https://www.britishmuseum.org/sites/default/files/2019-10/Chinese-Art-Teachers-guide.pdf#page=13",
+        "observation": "唐代三彩器常在乳白底上搭配綠釉與琥珀釉。"
+      },
+      "colors": {
+        "bg": "#FAF2D9",
+        "surface": "#FFF9E9",
+        "surface_tint": "#E9E4C4",
+        "hero_block": "#205539",
+        "sub_block": "#E9E4C4",
+        "border": "#B6B6A1",
+        "text_primary": "#243829",
+        "text_secondary": "#435342",
+        "text_muted": "#677260",
+        "primary": "#205539",
+        "secondary": "#5B6856",
+        "accent": "#874213",
+        "hero_block_text": "#FFFCED",
+        "hero_block_text_secondary": "#B3C3AF",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#205539",
+        "#874213",
+        "#265776",
+        "#70355C",
+        "#5A5012",
+        "#424141"
+      ],
+      "baseline_muted": "#868D79"
+    },
+    "T28_Sunflower": {
+      "case_id": "Case_AA_Sunflower",
+      "name_zh": "葵黃與赭褐",
+      "name_en": "Sunflower and ochre",
+      "pairing_formula": "淺黃底配金黃重點區，深褐文字區分層次。需要對照時再加墨綠。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "藝術教育",
+        "花藝",
+        "工作坊"
+      ],
+      "family": "黃",
+      "palette_source": {
+        "kind": "history",
+        "label": "梵谷《向日葵》",
+        "source": "梵谷博物館",
+        "url": "https://www.vangoghmuseum.nl/en/prints/collection/s0031V1962",
+        "observation": "梵谷在 1889 年的作品中運用多種黃色，靠深淺區分花朵、花瓶和背景。"
+      },
+      "colors": {
+        "bg": "#FFF0A5",
+        "surface": "#FFF7CB",
+        "surface_tint": "#F5D86F",
+        "hero_block": "#F2C456",
+        "sub_block": "#F5D86F",
+        "border": "#C0B178",
+        "text_primary": "#392C17",
+        "text_secondary": "#5B4E2F",
+        "text_muted": "#776A44",
+        "primary": "#623611",
+        "secondary": "#726440",
+        "accent": "#204D39",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#5F542E",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#623611",
+        "#204D39",
+        "#265776",
+        "#70355C",
+        "#5A5012",
+        "#424141"
+      ],
+      "baseline_muted": "#948658"
+    },
+    "T29_Studio_Red": {
+      "case_id": "Case_AB_Studio_Red",
+      "name_zh": "畫室紅與象牙白",
+      "name_en": "Studio red and ivory",
+      "pairing_formula": "整頁朱紅底配象牙白字。小面積用淡金，層次用字級與間距區分。",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "策展開場",
+        "藝文講座",
+        "作品發表"
+      ],
+      "family": "紅",
+      "palette_source": {
+        "kind": "history",
+        "label": "馬諦斯《紅色畫室》",
+        "source": "紐約現代藝術博物館",
+        "url": "https://www.moma.org/collection/works/78389",
+        "observation": "馬諦斯在 1911 年用大片紅色把畫室裡的物件連在一起。"
+      },
+      "colors": {
+        "bg": "#942E24",
+        "surface": "#892B23",
+        "surface_elevated": "#7E261E",
+        "hero_block": "#F9E9CA",
+        "sub_block": "#7E261E",
+        "border": "#B67067",
+        "text_primary": "#FFFCF5",
+        "text_secondary": "#FCF6EF",
+        "text_muted": "#E0C1B9",
+        "primary": "#FFE9BF",
+        "secondary": "#E7CDC5",
+        "accent": "#C6FFE5",
+        "hero_block_text": "#1B201B",
+        "hero_block_text_secondary": "#676557",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#FFE9BF",
+        "#C6FFE5",
+        "#ADD7FF",
+        "#FFC6DF",
+        "#D5C4FF",
+        "#F4F4F4"
+      ],
+      "baseline_muted": "#CB988F"
+    },
+    "T30_Vermeer_Pearl": {
+      "case_id": "Case_AC_Vermeer_Pearl",
+      "name_zh": "群青與珍珠光",
+      "name_en": "Vermeer Ultramarine & Pearl",
+      "pairing_formula": "珍珠暖白紙底搭配深邃群青主色塊，單一琥珀赭金留給關鍵對比或例外數據。",
+      "sibling_theme": null,
+      "recommended_pages": ["雙機制對照", "計算材料", "學術研討", "經典結構敘事"],
+      "family": "藍",
+      "palette_source": {
+        "kind": "history",
+        "group": "master",
+        "label": "維梅爾《戴珍珠耳環的少女》",
+        "source": "莫瑞泰斯皇家美術館",
+        "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+        "observation": "群青頭巾與檸檬赭黃衣領在珍珠暖光與深色背景間形成厚實而清晰的冷暖對照。"
+      },
+      "colors": {
+        "bg": "#F7F5EF",
+        "surface": "#FDFCF9",
+        "surface_tint": "#ECE8DC",
+        "hero_block": "#1D3C6E",
+        "sub_block": "#EDEAE0",
+        "border": "#CFC9BA",
+        "text_primary": "#1A202B",
+        "text_secondary": "#3B4454",
+        "text_muted": "#515B6C",
+        "primary": "#1D4278",
+        "secondary": "#2E5186",
+        "accent": "#8A6010",
+        "hero_block_text": "#FBF9F3",
+        "hero_block_text_secondary": "#D6E1F2",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#1D4278", "#8A6010", "#2E6A60", "#7B3C52", "#4D5C82", "#645A4A"],
+      "baseline_muted": "#818894"
+    },
+    "T31_Hokusai_Prussian": {
+      "case_id": "Case_AD_Hokusai_Prussian",
+      "name_zh": "普魯士藍與朱印",
+      "name_en": "Hokusai Prussian & Vermilion Seal",
+      "pairing_formula": "和紙胡粉暖底襯托普魯士藍摺主線，朱印紅只標註突破數據或關鍵結論。",
+      "sibling_theme": null,
+      "recommended_pages": ["流體／材料物理", "工程數據簡報", "學術海報", "冷暖趨勢比較"],
+      "family": "藍",
+      "palette_source": {
+        "kind": "history",
+        "group": "master",
+        "label": "葛飾北齋《神奈川沖浪裏》",
+        "source": "大都會藝術博物館",
+        "url": "https://www.metmuseum.org/art/collection/search/45434",
+        "observation": "浮世繪藍摺版畫以深淺普魯士藍鋪陳動態，對比和紙留白與小面積落款朱印。"
+      },
+      "colors": {
+        "bg": "#F5F2E9",
+        "surface": "#FCFBF7",
+        "surface_tint": "#E8E3D5",
+        "hero_block": "#1B3B5F",
+        "sub_block": "#EAE5D8",
+        "border": "#CCC5B3",
+        "text_primary": "#1B222C",
+        "text_secondary": "#3C4754",
+        "text_muted": "#525E6B",
+        "primary": "#1E4670",
+        "secondary": "#2F5780",
+        "accent": "#A63224",
+        "hero_block_text": "#F7F4EC",
+        "hero_block_text_secondary": "#D3DFEC",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#1E4670", "#A63224", "#2F685E", "#845E1A", "#56557E", "#625C52"],
+      "baseline_muted": "#81858C"
+    },
+    "T32_Corbusier_Mineral": {
+      "case_id": "Case_AE_Corbusier_Mineral",
+      "name_zh": "建築灰泥與磚鈷",
+      "name_en": "Corbusier Mineral & Brick",
+      "pairing_formula": "礦物灰泥鋪底與消光深鐵主卡建立結構秩序，以節制的鈷藍與磚紅區分兩組實驗條件。",
+      "sibling_theme": null,
+      "recommended_pages": ["建築／空間工程", "系統架構", "工業設計評審", "機構分析"],
+      "family": "灰",
+      "palette_source": {
+        "kind": "history",
+        "group": "master",
+        "label": "柯比意《建築色彩學》",
+        "source": "Fondation Le Corbusier",
+        "url": "https://www.fondationlecorbusier.fr/",
+        "observation": "建築礦物灰泥與深鐵結構為基底，將幾何化的普魯士藍與磚紅保留給機能焦點。"
+      },
+      "colors": {
+        "bg": "#EFECE6",
+        "surface": "#F9F7F3",
+        "surface_tint": "#E3DFD6",
+        "hero_block": "#25292E",
+        "sub_block": "#E6E2D9",
+        "border": "#C8C3B8",
+        "text_primary": "#1F2328",
+        "text_secondary": "#42474E",
+        "text_muted": "#585E66",
+        "primary": "#224A78",
+        "secondary": "#385C84",
+        "accent": "#9C3A2B",
+        "hero_block_text": "#F6F4EF",
+        "hero_block_text_secondary": "#CED3D8",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#224A78", "#9C3A2B", "#7B5E1E", "#3A6256", "#5F4E73", "#525860"],
+      "baseline_muted": "#7C8085"
+    },
+    "T33_Ru_Celadon": {
+      "case_id": "Case_AF_Ru_Celadon",
+      "name_zh": "汝窯天青與松煙",
+      "name_en": "Song Ru Celadon & Ink",
+      "pairing_formula": "天青素絹底配深青黛主卡，點綴些許溫潤硃砂，展現克制內斂的東方學術感。",
+      "sibling_theme": null,
+      "recommended_pages": ["人文與工藝研究", "材料美學", "長篇演講", "典藏報告"],
+      "family": "青",
+      "palette_source": {
+        "kind": "history",
+        "group": "master",
+        "label": "北宋汝窯天青釉瓷",
+        "source": "國立故宮博物院",
+        "url": "https://theme.npm.gov.tw/opendata/",
+        "observation": "雨過天青的淡雅青灰釉面與深沉松煙墨形成高雅對比，僅以微暖支釘與朱款點題。"
+      },
+      "colors": {
+        "bg": "#EEF2F0",
+        "surface": "#F8FAF9",
+        "surface_tint": "#E0E8E5",
+        "hero_block": "#223A3F",
+        "sub_block": "#E3EAE7",
+        "border": "#C0CDC9",
+        "text_primary": "#1C2A2D",
+        "text_secondary": "#3D4F52",
+        "text_muted": "#526568",
+        "primary": "#24575C",
+        "secondary": "#386A6E",
+        "accent": "#8C3D36",
+        "hero_block_text": "#F4F7F5",
+        "hero_block_text_secondary": "#C9D9DC",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#24575C", "#8C3D36", "#6F5B28", "#3F5878", "#6B4E64", "#505B5D"],
+      "baseline_muted": "#778587"
+    },
+    "T34_Split_Teal_Coral": {
+      "case_id": "Case_AG_Split_Teal_Coral",
+      "name_zh": "分裂互補：松青珊瑚琥珀",
+      "name_en": "Split-Complementary Teal-Coral-Amber",
+      "pairing_formula": "195° 松青為主軸，搭配分裂互補的 355° 珊瑚與 45° 琥珀，專解三組材料或三階段比較。",
+      "sibling_theme": null,
+      "recommended_pages": ["三組材料對決", "三階段消融實驗", "多指標評測", "工程方案比較"],
+      "family": "青",
+      "palette_source": {
+        "kind": "harmony",
+        "group": "triad",
+        "label": "OKLCH 分裂互補 195° / 355° / 45°",
+        "source": "Presentation Design System",
+        "url": "https://www.w3.org/TR/css-color-4/#ok-lab",
+        "observation": "單一主色搭配對側兩翼分裂互補色，讓三個並列數據系列維持等距視覺分辨力。"
+      },
+      "colors": {
+        "bg": "#F4F7F7",
+        "surface": "#FFFFFF",
+        "surface_tint": "#E4ECEC",
+        "hero_block": "#144A52",
+        "sub_block": "#E8EFEF",
+        "border": "#C2D2D3",
+        "text_primary": "#152528",
+        "text_secondary": "#394D50",
+        "text_muted": "#506568",
+        "primary": "#145760",
+        "secondary": "#286C74",
+        "accent": "#A63B32",
+        "hero_block_text": "#F6FAFA",
+        "hero_block_text_secondary": "#CCE2E5",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#145760", "#A63B32", "#8A5A12", "#4D5C8A", "#734A70", "#4A6266"],
+      "baseline_muted": "#7A8B8E"
+    },
+    "T35_Triad_Night_Prism": {
+      "case_id": "Case_AH_Triad_Night_Prism",
+      "name_zh": "暗場三角：夜靛金松",
+      "name_en": "Triadic Night Indigo-Gold-Mint",
+      "pairing_formula": "暗場等距三角色（250° 冰藍 / 75° 金琥珀 / 165° 松石綠），深底三曲線並列清晰不撞色。",
+      "sibling_theme": null,
+      "recommended_pages": ["暗場三組曲線", "多模型效能比較", "前沿研究發表", "夜間主題簡報"],
+      "family": "藍",
+      "palette_source": {
+        "kind": "harmony",
+        "group": "triad",
+        "label": "OKLCH 暗場三角色 250° / 75° / 165°",
+        "source": "Presentation Design System",
+        "url": "https://www.w3.org/TR/css-color-4/#ok-lab",
+        "observation": "三個在色相環相距約 120° 的高明度亮色（L ≥ 0.72），在深靛夜底上維持均衡對比。"
+      },
+      "colors": {
+        "bg": "#111726",
+        "surface": "#192236",
+        "surface_elevated": "#212D47",
+        "hero_block": "#233354",
+        "sub_block": "#1C273D",
+        "border": "#324264",
+        "text_primary": "#F2F6FC",
+        "text_secondary": "#BCCAE0",
+        "text_muted": "#96A9C4",
+        "primary": "#7BB3F0",
+        "secondary": "#94C3F5",
+        "accent": "#E6B655",
+        "hero_block_text": "#F5F8FC",
+        "hero_block_text_secondary": "#C2D1E8",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#7BB3F0", "#E6B655", "#63C7A8", "#DF8CA8", "#B8A8F5", "#EC966C"],
+      "baseline_muted": "#6C7D99"
+    },
+    "T36_FT_Salmon_Ink": {
+      "case_id": "Case_AI_FT_Salmon_Ink",
+      "name_zh": "財經誌：鮭魚粉與墨紅",
+      "name_en": "FT Editorial Salmon & Claret",
+      "pairing_formula": "經典財經報刊淡鮭魚粉紙感鋪底，搭純炭黑主卡、深酒紅主線與深水鴨藍對照。",
+      "sibling_theme": null,
+      "recommended_pages": ["商業分析", "產業趨勢簡報", "策略評論", "研究經濟評估"],
+      "family": "紅",
+      "palette_source": {
+        "kind": "editorial",
+        "group": "editorial",
+        "label": "Financial Times 報刊紙感配色",
+        "source": "FT Visual Vocabulary",
+        "url": "https://ft.com/",
+        "observation": "極低飽和度的暖粉紙底讓高對比炭黑正文、深酒紅與深水鴨藍數據極具編輯權威感。"
+      },
+      "colors": {
+        "bg": "#FBF0E6",
+        "surface": "#FFF8F2",
+        "surface_tint": "#F2E2D4",
+        "hero_block": "#1F242B",
+        "sub_block": "#F5E8DC",
+        "border": "#DBC7B6",
+        "text_primary": "#1E1D1C",
+        "text_secondary": "#474340",
+        "text_muted": "#605A55",
+        "primary": "#8A1D3B",
+        "secondary": "#A0324E",
+        "accent": "#125A6A",
+        "hero_block_text": "#FCF5EE",
+        "hero_block_text_secondary": "#D6CDC4",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#8A1D3B", "#125A6A", "#7D5818", "#3E4C7A", "#586442", "#5A4D49"],
+      "baseline_muted": "#877C74"
+    },
+    "T37_Aesop_Linen": {
+      "case_id": "Case_AJ_Aesop_Linen",
+      "name_zh": "亞麻琥珀大地",
+      "name_en": "Kinfolk Linen & Amber",
+      "pairing_formula": "原色亞麻底搭濃縮咖啡深棕主卡，主色取溫潤焦糖琥珀，輔助數據用橄欖松綠。",
+      "sibling_theme": null,
+      "recommended_pages": ["品牌生活提案", "個人作品集", "設計評圖", "質感敘事"],
+      "family": "棕",
+      "palette_source": {
+        "kind": "editorial",
+        "group": "editorial",
+        "label": "Aesop / Kinfolk 亞麻精品大地色",
+        "source": "Editorial Reference",
+        "url": "https://kinfolk.com/",
+        "observation": "以未漂白亞麻紙色與深褐墨線構成安靜基底，靠溫潤琥珀與深松綠建立溫度。"
+      },
+      "colors": {
+        "bg": "#F3EFE6",
+        "surface": "#FAF8F3",
+        "surface_tint": "#E6E0D3",
+        "hero_block": "#2A231E",
+        "sub_block": "#EAE4D8",
+        "border": "#CEC6B6",
+        "text_primary": "#231E1A",
+        "text_secondary": "#4A413A",
+        "text_muted": "#61564E",
+        "primary": "#7A4822",
+        "secondary": "#8C5B35",
+        "accent": "#3A5739",
+        "hero_block_text": "#F6F2EA",
+        "hero_block_text_secondary": "#D7CEC3",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#7A4822", "#3A5739", "#38516B", "#7B4657", "#6B5B28", "#59534E"],
+      "baseline_muted": "#847B72"
+    },
+    "T38_Braun_Signal": {
+      "case_id": "Case_AK_Braun_Signal",
+      "name_zh": "百靈銀灰與信號橘",
+      "name_en": "Braun Anodized Gray & Signal Orange",
+      "pairing_formula": "陽極銀灰機身底色配純白表面與消光炭黑主卡，全頁只留一抹克制的工業信號橘。",
+      "sibling_theme": null,
+      "recommended_pages": ["硬體與機構簡報", "半導體／感測器", "研發面試", "產品工程發表"],
+      "family": "灰",
+      "palette_source": {
+        "kind": "editorial",
+        "group": "editorial",
+        "label": "Dieter Rams / Braun 工業設計色系",
+        "source": "Industrial Design Reference",
+        "url": "https://www.vitsoe.com/gb/about/good-design",
+        "observation": "90% 以上為冷靜陽極銀灰、純白與炭黑，僅在核心開關與關鍵曲線使用信號橘。"
+      },
+      "colors": {
+        "bg": "#ECEEF0",
+        "surface": "#FFFFFF",
+        "surface_tint": "#DFE3E7",
+        "hero_block": "#1E2226",
+        "sub_block": "#E4E7EA",
+        "border": "#C4CAD0",
+        "text_primary": "#1A1E22",
+        "text_secondary": "#414850",
+        "text_muted": "#575F68",
+        "primary": "#2C3742",
+        "secondary": "#43505E",
+        "accent": "#AE3E0C",
+        "hero_block_text": "#F7F8FA",
+        "hero_block_text_secondary": "#C9D0D6",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#2C3742", "#AE3E0C", "#1F635B", "#5A5282", "#7E5E12", "#525960"],
+      "baseline_muted": "#79818A"
+    },
+    "T39_BioRender_Clinical": {
+      "case_id": "Case_AL_BioRender_Clinical",
+      "name_zh": "生醫圖解：青藍與珊瑚",
+      "name_en": "BioRender Scientific Teal & Coral",
+      "pairing_formula": "純白圖解底搭配清透冰青卡片與深海松青主卡，並完整沿用 BioRender 六色研究圖表系列。",
+      "sibling_theme": null,
+      "recommended_pages": ["生醫／材料機制圖解", "Graphical Abstract", "跨組數據圖表", "學術海報與口試"],
+      "family": "青",
+      "palette_source": {
+        "kind": "editorial",
+        "group": "editorial",
+        "label": "BioRender 科研圖解整頁延伸配色",
+        "source": "Presentation Design System",
+        "url": "https://www.biorender.com/",
+        "observation": "將 diagram_palettes 的柔粉生醫圖解色系延伸為整份簡報與海報的高對比可讀版本。"
+      },
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#F5FAFB",
+        "surface_tint": "#E5F3F5",
+        "hero_block": "#1D5668",
+        "sub_block": "#EBF6F8",
+        "border": "#C5DCE0",
+        "text_primary": "#16262E",
+        "text_secondary": "#3B515C",
+        "text_muted": "#516873",
+        "primary": "#195C70",
+        "secondary": "#2D7084",
+        "accent": "#AE433C",
+        "hero_block_text": "#FFFFFF",
+        "hero_block_text_secondary": "#CEE6EC",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": ["#195C70", "#AE433C", "#2A735C", "#6B5296", "#9E6414", "#426384"],
+      "baseline_muted": "#7B8E96"
+    }
+  }
+}

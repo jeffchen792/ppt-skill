@@ -1,0 +1,644 @@
+{
+  "schema_version": "1.0.0",
+  "status": "oklch_pairing_grammar",
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "width_cm": 33.87,
+    "height_cm": 19.05
+  },
+  "layout_grid": {
+    "margin_x_in": 0.65,
+    "margin_top_in": 0.45,
+    "header_bottom_in": 1.49,
+    "content_top_in": 1.76,
+    "safe_bottom_in": 6.88,
+    "footer_zone_y_in": 7.08,
+    "gutter_min_in": 0.22,
+    "gutter_default_in": 0.28,
+    "card_padding_x_in": 0.26,
+    "card_padding_y_in": 0.22,
+    "min_rule_pt": 1.0,
+    "whitespace_target_pct": {
+      "cover_or_focal_min": 40,
+      "structured_or_data_min": 25
+    },
+    "standard_splits": {
+      "asymmetric_38_62": [
+        38,
+        62
+      ],
+      "data_hero_60_36": [
+        60,
+        36
+      ],
+      "bento_hero_44_56": [
+        44,
+        56
+      ]
+    },
+    "rule": "Never guess raw coordinates. Import Rect, content_rect, VStack, and estimate_text_height from scripts/layout_engine.py to split zones and stack text dynamically without overlap or overflow."
+  },
+  "typography": {
+    "title": {
+      "latin": "Palatino Linotype",
+      "latin_fallback": [
+        "Palatino",
+        "Georgia",
+        "Times New Roman"
+      ],
+      "cjk": "PingFang TC",
+      "cjk_fallback": [
+        "Noto Sans TC",
+        "Microsoft JhengHei"
+      ]
+    },
+    "body": {
+      "latin": "Helvetica",
+      "latin_fallback": [
+        "Helvetica Neue",
+        "Arial"
+      ],
+      "cjk": "PingFang TC",
+      "cjk_fallback": [
+        "Noto Sans TC",
+        "Microsoft JhengHei"
+      ]
+    },
+    "monospace": {
+      "latin": "Menlo",
+      "latin_fallback": [
+        "JetBrains Mono",
+        "IBM Plex Mono",
+        "Consolas"
+      ]
+    }
+  },
+  "corner_radius_cm": {
+    "badge_sm": 0.18,
+    "card_default": 0.3,
+    "panel_lg": 0.55,
+    "rule": "Fixed physical radius per slide (default 0.30 cm for cards/images). When outer frame wraps an inner image with padding P, R_outer = R_inner + P."
+  },
+  "color_methodology": {
+    "color_space": "OKLCH perceptual calibration + multi-surface WCAG AA (>=4.5:1) verification",
+    "area_proportion": {
+      "structured_slides": "60% base canvas / 30% neutral or tonal structural blocks & ink / <=10% hero chromatic focus",
+      "high_whitespace_slides": "80% base canvas / 15% structural ink & hairlines / <=5% hero chromatic focus"
+    },
+    "art_direction_rules": [
+      "1. Block Colors vs. Ink Colors Separation: Keep airy pastels and warm editorial hues clean as BLOCK FILLS (hero_block / surface_tint) with crisp dark/light ink on top; never muddy a color with black just to use it as small body text.",
+      "2. No Traffic-Light Triads: Never place 3 unrelated chromatic hues at equal weight on one slide. Use tonal depth (same hue family) or ONE intentional warm-cool / light-dark block contrast.",
+      "3. One Color Soul per Deck: Lock 1 master theme per presentation. If mixing dark cover/section slides with light data slides, ONLY pair matched siblings (e.g., T01 <-> T04).",
+      "4. Chart-to-Layout Harmony: Chart Hero series MUST match the slide's hero hue; introduce a 2nd chromatic color ONLY when comparing two equal protagonists; push baselines to muted dashed gray.",
+      "5. Light Slides Stay Crisp: Reserve feathered glow orbs for dark atmospheric slides (T01/T05/T06); light slides (T02/T03/T04) rely on clean paper/mist blocks and hairline borders, never smeared colored blurs."
+    ]
+  },
+  "pairing_grammar": {
+    "generator": "scripts/palette_engine.py",
+    "principle": "Derive palettes from 4 functional slots x 4 OKLCH hue relations x 3 perceptual guardrails rather than memorizing static Txx IDs.",
+    "slots": {
+      "canvas": "75–85% area: bg + subtle surface/tint (delta L ~ 3–5%, C <= 0.015 on light, <= 0.030 on dark)",
+      "ink": "10–15% area: text_primary (>= 7.0:1) + text_secondary/muted (>= 4.5:1) carrying subtle ground undertone",
+      "primary": "5–10% area: calm structural hue (mineral C ~ 0.055–0.090, crisp C ~ 0.085–0.130, >= 4.5:1)",
+      "accent": "2–5% area: single focal anchor hue (mineral C ~ 0.095–0.130, crisp C ~ 0.125–0.160, >= 4.5:1)"
+    },
+    "grounds": {
+      "pure": "純白退場底 (#FFFFFF) — 白底論文圖 >= 30% 或明亮教室投影",
+      "paper": "暖紙人文底 (L~0.968, C~0.011, H~82°) — 人文敘事、空間生活、溫暖閱讀感",
+      "washi": "冷和紙／霧灰底 (L~0.956, C~0.007, H~116°/235°) — 建築工藝、工程拆解、冷靜俐落襯底",
+      "dark": "暗場深墨底 (L~0.185, C~0.022, H=primary) — 大型演講廳、暗場發表、封面與章節呼吸頁"
+    },
+    "relations": {
+      "complement": {
+        "delta_h_deg": "150–180",
+        "when_to_use": "單一明確結論或雙極對比（如冷藍／松青 ↔ 赭石／赤陶，或苔綠 ↔ 酒紅）"
+      },
+      "adjacent": {
+        "delta_h_deg": "35–55",
+        "when_to_use": "自然材質與空間連貫感，靠同象限冷暖微差拉出層次（如和室鶯茶黃綠 98° × 飴色漆木 50°）"
+      },
+      "split_triad": {
+        "delta_h_deg": "+150 / +210",
+        "when_to_use": "兩組機制對決加一組基準，或三個並列類別同時上場"
+      },
+      "tonal_signal": {
+        "delta_h_deg": "monochrome + 1 signal",
+        "when_to_use": "極簡工程與工藝肌理：主結構鎖同色深淺或無彩色，僅留 3% 單一信號色定錨"
+      }
+    },
+    "guardrails": {
+      "chroma_asymmetry": "Never pit two high-chroma colors at large equal area; keep Canvas ultra-low C, Primary restrained, and Accent punchiest at smallest area.",
+      "min_projected_text_contrast": 7.0,
+      "min_ui_and_series_contrast": 4.5,
+      "min_baseline_contrast": 3.0
+    }
+  },
+  "scientific_palettes": {
+    "okabe_ito_full": [
+      "#0072B2",
+      "#E69F00",
+      "#009E73",
+      "#D55E00",
+      "#CC79A7",
+      "#56B4E9",
+      "#F0E442",
+      "#000000"
+    ],
+    "okabe_ito_light_safe": {
+      "description": "Priority order for white/light backgrounds; omits #F0E442 yellow (1.32:1 on white) for thin lines.",
+      "colors": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73",
+        "#E69F00",
+        "#CC79A7",
+        "#56B4E9"
+      ],
+      "muted_baseline": "#9AA5B1"
+    },
+    "okabe_ito_dark_safe": {
+      "description": "High-OKLCH-lightness priority order (L >= 0.62) for dark backgrounds.",
+      "colors": [
+        "#7EB2DD",
+        "#E69F00",
+        "#88BFC0",
+        "#CC79A7",
+        "#EFE6CC",
+        "#D55E00"
+      ],
+      "muted_baseline": "#5E7288"
+    },
+    "paul_tol_muted": [
+      "#332288",
+      "#88CCEE",
+      "#44AA99",
+      "#117733",
+      "#999933",
+      "#DDCC77",
+      "#CC6677",
+      "#882255",
+      "#AA4499"
+    ],
+    "continuous_colormaps": {
+      "sequential_recommended": [
+        "viridis",
+        "cividis",
+        "crameri:batlow",
+        "crameri:oslo"
+      ],
+      "diverging_recommended": [
+        "crameri:vik",
+        "crameri:berlin",
+        "colorbrewer:RdBu"
+      ],
+      "forbidden": [
+        "jet",
+        "rainbow",
+        "hsv"
+      ]
+    }
+  },
+  "diagram_palettes": {
+    "journal_pastel_blocks": {
+      "description": "Top-journal scientific architecture & pipeline diagram palette (Small / Nature / CVPR style): high-lightness pastel fills + crisp same-hue dark strokes + pure ink text.",
+      "canvas_bg": "#FFFFFF",
+      "ink": "#181C22",
+      "ink_muted": "#4F5864",
+      "phase_bar": {
+        "fill": "#C8DDEA",
+        "stroke": "#33475B",
+        "text": "#14202E"
+      },
+      "containers": {
+        "outer_cool": {
+          "fill": "#EEF5FA",
+          "stroke": "#8BA6BF",
+          "dash": "6,4"
+        },
+        "zoom_warm": {
+          "fill": "#FCEEEB",
+          "stroke": "#D68973",
+          "dash": "6,4"
+        },
+        "phase_frame": {
+          "fill": "#FFFFFF",
+          "stroke": "#2E3A47",
+          "dash": ""
+        }
+      },
+      "roles": {
+        "backbone": {
+          "fill": "#DDEBF3",
+          "fill_strong": "#96B2CA",
+          "stroke": "#3B5E7D",
+          "arrow": "#29557A"
+        },
+        "hero_tunable": {
+          "fill": "#F4D5D0",
+          "fill_strong": "#E4A993",
+          "stroke": "#B85C3C",
+          "arrow": "#C85A32"
+        },
+        "feature_mint": {
+          "fill": "#C6F0EC",
+          "fill_strong": "#DFF5DE",
+          "stroke": "#387D73",
+          "arrow": "#2E6E65"
+        },
+        "transform_lilac": {
+          "fill": "#F1CFED",
+          "fill_strong": "#D7E1F1",
+          "stroke": "#7A4F8A",
+          "arrow": "#683F78"
+        },
+        "compute_amber": {
+          "fill": "#FAF0B6",
+          "fill_strong": "#F5E273",
+          "stroke": "#9E8022",
+          "arrow": "#8F7118"
+        },
+        "neutral_white": {
+          "fill": "#FFFFFF",
+          "fill_strong": "#F4F6F8",
+          "stroke": "#2C3540",
+          "arrow": "#2C3540"
+        }
+      }
+    },
+    "biorender_pastel": {
+      "description": "Soft creamy BioRender-inspired scientific diagram palette for slides & PPT Bridge: low-saturation pastel fills + gentle medium borders + crisp slate ink.",
+      "ink": "#1E2D3D",
+      "slate_anchor": {
+        "fill": "#426384",
+        "text": "#FFFFFF",
+        "arrow": "#5C7894"
+      },
+      "containers": {
+        "dashed_cycle": {
+          "fill": "#FFFFFF",
+          "alpha_pct": 66,
+          "stroke": "#8BA6BF",
+          "label_fill": "#EFF5FA",
+          "label_ink": "#2E587D"
+        },
+        "mist_card": {
+          "fill": "#F3F7FB",
+          "stroke": "#94AFC7"
+        }
+      },
+      "roles": {
+        "sky_process": {
+          "fill": "#EAF3FA",
+          "stroke": "#78A5C8",
+          "ink": "#35688F",
+          "arrow": "#647F99"
+        },
+        "apricot_energy": {
+          "fill": "#FCF1E8",
+          "stroke": "#D49A73",
+          "ink": "#995831",
+          "arrow": "#C4845B"
+        },
+        "sage_accept": {
+          "fill": "#E8F4EE",
+          "stroke": "#6CAD92",
+          "badge": "#55967B",
+          "ink": "#235C46",
+          "arrow": "#6CAD92"
+        },
+        "rose_reject": {
+          "fill": "#FCEEED",
+          "stroke": "#D48B8E",
+          "badge": "#BF6F74",
+          "ink": "#8F3F45",
+          "arrow": "#C4777B"
+        },
+        "lavender_ion": {
+          "hi": "#DFC7FD",
+          "mid": "#A472EA",
+          "lo": "#7845BD",
+          "stroke": "#6B3CB0"
+        }
+      }
+    },
+    "biorender_molecular": {
+      "description": "Soft BioRender-style materials, catalysis & molecular-pathway diagram palette: airy translucent-feel fills + clean medium strokes + crisp slate ink.",
+      "ink": "#1E2D3D",
+      "slate_anchor": {
+        "fill": "#1D5668",
+        "text": "#FFFFFF",
+        "arrow": "#4A7787"
+      },
+      "containers": {
+        "dashed_cycle": {
+          "fill": "#FFFFFF",
+          "alpha_pct": 72,
+          "stroke": "#7BA8B5",
+          "label_fill": "#EBF6F8",
+          "label_ink": "#1D5668"
+        },
+        "mist_card": {
+          "fill": "#F5FAFB",
+          "stroke": "#9AC0CA"
+        }
+      },
+      "roles": {
+        "aqua_host": {
+          "fill": "#E5F3F5",
+          "stroke": "#5B9AA8",
+          "ink": "#195C70",
+          "arrow": "#3F7F90"
+        },
+        "coral_active": {
+          "fill": "#FCECEB",
+          "stroke": "#CF7873",
+          "ink": "#9A332D",
+          "arrow": "#AE433C"
+        },
+        "mint_pathway": {
+          "fill": "#E7F4EE",
+          "stroke": "#5B9E83",
+          "ink": "#205B45",
+          "arrow": "#2A735C"
+        },
+        "gold_energy": {
+          "fill": "#FAF2E2",
+          "stroke": "#C6954B",
+          "ink": "#7A5212",
+          "arrow": "#9E6414"
+        },
+        "lilac_ion": {
+          "fill": "#F1EDF8",
+          "stroke": "#8E78B8",
+          "ink": "#4E3875",
+          "arrow": "#6B5296"
+        },
+        "slate_frame": {
+          "fill": "#F2F5F8",
+          "stroke": "#7B8E9E",
+          "ink": "#2C3E4F",
+          "arrow": "#426384"
+        }
+      }
+    }
+  },
+  "themes": {
+    "T01_Cold_Dark_Tech": {
+      "case_id": "Case_B_Dark",
+      "name_zh": "冷冽深色科技風",
+      "name_en": "Midnight Steel-Ice Tech",
+      "pairing_formula": "同色系深淺光影：午夜深墨藍底 × 煙燻毛玻璃 × 清冽冰川鋼藍（零雜色干擾）",
+      "inspiration": "Pauline Stein Dark Keynote — Midnight Ink + Misty Steel-Ice Tonal Ramp",
+      "sibling_theme": "T04_Engineering_Slate",
+      "recommended_pages": [
+        "科技／AI 簡報封面",
+        "章節過場",
+        "系統與模擬架構",
+        "暗場演講主軸頁",
+        "與 T04 搭配之深色呼吸頁"
+      ],
+      "colors": {
+        "bg": "#0B121C",
+        "surface": "#121E2D",
+        "surface_elevated": "#1A2B40",
+        "hero_block": "#243B56",
+        "hero_block_text": "#F4F7FB",
+        "hero_block_text_secondary": "#B8CCE0",
+        "sub_block": "#162436",
+        "border": "#2B4058",
+        "text_primary": "#F4F7FB",
+        "text_secondary": "#A8BCD2",
+        "text_muted": "#829BB6",
+        "primary": "#7EB2DD",
+        "secondary": "#9BC3E6",
+        "accent": "#C8E1F7",
+        "white_figure_plate": "#EFF3F8"
+      },
+      "data_palette": [
+        "#7EB2DD",
+        "#E6A145",
+        "#5EC4B6",
+        "#CC79A7",
+        "#C8E1F7",
+        "#D55E00"
+      ],
+      "baseline_muted": "#55697E",
+      "archetype_role": "暗場深墨基準（與 T04 冰霧淺底互為明暗雙生）"
+    },
+    "T02_Morandi_Editorial": {
+      "case_id": "Case_A_Editorial",
+      "name_zh": "清新文青莫蘭迪風",
+      "name_en": "Sage & Terracotta Editorial",
+      "pairing_formula": "冷暖色塊互襯：奶油燕麥與清透鼠尾草薄荷色塊 × 溫潤焦糖赤陶主角塊 ＋ 濃縮咖啡深黑字",
+      "inspiration": "Anthropic / Sanzo Wada Editorial — Clean Pastel Sage Mint + Warm Terracotta Block + Crisp Espresso Ink",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "研究動機與故事線",
+        "個人特質與面試自我介紹",
+        "新創／產品概念提案",
+        "跨領域科普分享",
+        "反思與結語"
+      ],
+      "colors": {
+        "bg": "#F4F1EA",
+        "surface": "#FCFBF7",
+        "surface_tint": "#DCE6E0",
+        "hero_block": "#D28560",
+        "hero_block_text": "#1E1B18",
+        "hero_block_text_secondary": "#2F2721",
+        "sub_block": "#E2E1EC",
+        "border": "#C9C4B8",
+        "ink_hairline": "#2B2723",
+        "text_primary": "#1E1B18",
+        "text_secondary": "#49443E",
+        "text_muted": "#5C564F",
+        "primary": "#3D5A52",
+        "secondary": "#4A665E",
+        "accent": "#A14A28",
+        "white_figure_plate": "#FCFBF7"
+      },
+      "data_palette": [
+        "#B85630",
+        "#3D665C",
+        "#5B6B82",
+        "#C48B3F",
+        "#846A8A",
+        "#7A746B"
+      ],
+      "baseline_muted": "#9C968C",
+      "archetype_role": "暖紙人文基準（色塊與深墨分離、低彩度敘事）"
+    },
+    "T03_Swiss_Academic": {
+      "case_id": "Case_D_Academic",
+      "name_zh": "學術極簡純白風",
+      "name_en": "Swiss Academic Pure",
+      "pairing_formula": "版面退讓法：零補丁純白紙感 × 單一學院深海藍錨點，將鮮明冷暖對決色 100% 留給實驗數據曲線",
+      "inspiration": "Swiss Typographic Grid + Nature Methods Okabe-Ito Dual-Protagonist Data Focus",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": [
+        "碩博口試與研討會主體",
+        "大量白底期刊圖結果頁",
+        "公式與理論推導",
+        "多組機制權衡對照",
+        "明亮會議室投影"
+      ],
+      "colors": {
+        "bg": "#FFFFFF",
+        "surface": "#F6F8FA",
+        "surface_tint": "#EDF1F6",
+        "hero_block": "#163A5F",
+        "hero_block_text": "#FFFFFF",
+        "hero_block_text_secondary": "#C4D6E8",
+        "sub_block": "#EEF3F8",
+        "border": "#D0DAE5",
+        "text_primary": "#14202E",
+        "text_secondary": "#445568",
+        "text_muted": "#56687A",
+        "primary": "#163A5F",
+        "secondary": "#00669E",
+        "accent": "#B34116",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#0072B2",
+        "#D55E00",
+        "#009E73",
+        "#E69F00",
+        "#CC79A7",
+        "#56B4E9"
+      ],
+      "baseline_muted": "#9AA5B1",
+      "archetype_role": "純白學術基準（版面退場，色彩留給白底實驗圖與曲線）"
+    },
+    "T04_Engineering_Slate": {
+      "case_id": "Case_B_Light",
+      "name_zh": "工程結構冷灰風",
+      "name_en": "Ice-Mist & Charcoal Engineering",
+      "pairing_formula": "同色系極限明暗對撞：冰霧灰白底 × 純白資訊卡 × 唯一午夜炭黑重點卡（無生鏽暗濁色）",
+      "inspiration": "Pauline Stein Light Bento — Ice-Mist #EAEEF4 + Crisp White Cards + Deep Charcoal Anchor Block",
+      "sibling_theme": "T01_Cold_Dark_Tech",
+      "recommended_pages": [
+        "CAE／熱流／半導體工程彙報",
+        "系統規格與參數對照",
+        "研發面試技術拆解",
+        "與 T01 搭配之淺底內容頁"
+      ],
+      "colors": {
+        "bg": "#EAEEF4",
+        "surface": "#FFFFFF",
+        "surface_tint": "#DCE3EE",
+        "hero_block": "#0E1622",
+        "hero_block_text": "#F4F7FB",
+        "hero_block_text_secondary": "#B6C8DC",
+        "sub_block": "#E1E8F2",
+        "border": "#C6D1DF",
+        "text_primary": "#0F1722",
+        "text_secondary": "#3F4E60",
+        "text_muted": "#526275",
+        "primary": "#244E73",
+        "secondary": "#38678F",
+        "accent": "#1B3F60",
+        "white_figure_plate": "#FFFFFF"
+      },
+      "data_palette": [
+        "#244E73",
+        "#C85220",
+        "#2A8578",
+        "#6B5B95",
+        "#D9822B",
+        "#4F6378"
+      ],
+      "baseline_muted": "#94A3B4",
+      "archetype_role": "冰霧工程基準（冷灰底＋純白卡＋唯一深炭黑重點卡）"
+    },
+    "T05_Glassmorphic_Teal": {
+      "case_id": "Case_C_Atmospheric",
+      "name_zh": "深海毛玻璃風",
+      "name_en": "Misty Pine-Teal & Champagne",
+      "pairing_formula": "自然暗調微光法：深邃墨松青底 × 冰川薄霧青毛玻璃 × 發光奶油香檳白提亮（取代俗氣正黃）",
+      "inspiration": "BLXR Editorial Luxury — Abyssal Pine-Teal + Misty Seafoam + Luminous Champagne Cream",
+      "sibling_theme": "T03_Swiss_Academic",
+      "recommended_pages": [
+        "前沿能源／電池／材料科學主視覺",
+        "品牌願景開場",
+        "高質感毛玻璃步驟頁",
+        "大型演講廳主題報告"
+      ],
+      "colors": {
+        "bg": "#0D1E23",
+        "surface": "#152D34",
+        "surface_elevated": "#1C3A42",
+        "hero_block": "#2B5660",
+        "hero_block_text": "#F4F6F1",
+        "hero_block_text_secondary": "#C8DDDC",
+        "sub_block": "#18333B",
+        "border": "#335963",
+        "text_primary": "#F4F6F1",
+        "text_secondary": "#B2C8C9",
+        "text_muted": "#8FACAF",
+        "primary": "#88BFC0",
+        "secondary": "#A7D0CF",
+        "accent": "#EFE6CC",
+        "white_figure_plate": "#EFF4F4"
+      },
+      "data_palette": [
+        "#88BFC0",
+        "#EFE6CC",
+        "#E08B6B",
+        "#9AD1B3",
+        "#C5A8D4",
+        "#56B4E9"
+      ],
+      "baseline_muted": "#52727A",
+      "archetype_role": "暗場毛玻璃基準（半透明漸層卡＋微亮邊＋柔和深景）"
+    },
+    "T06_Hardcore_Tech": {
+      "case_id": "Case_E_Hardcore",
+      "name_zh": "硬核科技風",
+      "name_en": "Hardcore Tech Keynote",
+      "pairing_formula": "消光控場＋單一電光點睛：90% 消光深炭黑灰階 × 10% 唯一高明度電光色（嚴禁三亮色混用）",
+      "inspiration": "SpaceX Dark Focus Control + NVIDIA Asymmetric Bento Grid",
+      "sibling_theme": null,
+      "recommended_pages": [
+        "硬體／晶片／HPC 效能發表",
+        "非等分 Bento Grid 規格總覽",
+        "演算法管線 HUD 架構",
+        "關鍵倍數突破展示"
+      ],
+      "colors": {
+        "bg": "#0B0D10",
+        "surface": "#14171C",
+        "surface_elevated": "#1C2028",
+        "hero_block": "#16232E",
+        "hero_block_text": "#F5F7FA",
+        "hero_block_text_secondary": "#B0BAC8",
+        "sub_block": "#181C23",
+        "border": "#2A303B",
+        "text_primary": "#F5F7FA",
+        "text_secondary": "#A2ABB8",
+        "text_muted": "#7F8996",
+        "primary": "#00D2FF",
+        "secondary": "#E5E7EB",
+        "accent": "#00D2FF",
+        "alt_accents": [
+          "#00D2FF",
+          "#76B900",
+          "#FF5500"
+        ],
+        "white_figure_plate": "#F2F5F8"
+      },
+      "data_palette": [
+        "#00D2FF",
+        "#F59E0B",
+        "#E5E7EB",
+        "#38BDF8",
+        "#A2ABB8",
+        "#5A6370"
+      ],
+      "baseline_muted": "#525B68",
+      "archetype_role": "消光硬核基準（90% 炭黑 Bento＋單一 10% 高明度信號色）"
+    }
+  }
+}

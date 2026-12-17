@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日雜配色研究室 · 自由配色與編排實驗</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e7e0;color:#22211c;font:16px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1460px;margin:auto;padding:24px 4vw}
+header,nav,.row,footer,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+h1,h2,p,figure{margin:0}
+h1{font-size:24px;letter-spacing:.06em}h2{font-size:19px}
+nav{gap:6px}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0;border-radius:4px;padding:6px 12px;min-height:40px}
+button:hover{background:#d9d6cc}
+button[aria-pressed=true]{background:#24241e;color:#fff}
+button:focus-visible{outline:3px solid #38658a;outline-offset:3px}
+.row{border-top:1px solid #aaa99e;margin:14px 0;padding-top:12px}
+.controls{gap:3px}.aux{border:1px solid #aaa99e;margin-left:6px}
+#proof{display:grid;grid-template-columns:minmax(0,1fr);max-width:min(100%,118vh);margin:auto;gap:16px}
+#proof.many{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+figcaption{font-size:14px;font-weight:600;margin-bottom:5px}
+.sheet{position:relative;aspect-ratio:16/9;container-type:inline-size;background:var(--paper);color:var(--ink);overflow:hidden}
+.sheet>*{position:absolute;margin:0}
+.gray .sheet{filter:grayscale(1)}
+.pic{overflow:hidden}
+.pic img{position:absolute;max-width:none;display:block}
+.title,.body,.caption{white-space:pre;line-break:strict}
+.title{font:700 4.54cqw/1.24 "Songti TC","Noto Serif TC","PMingLiU",serif;letter-spacing:.022em}
+.rust{color:var(--accent)}
+.body{font-size:1.90cqw;line-height:1.57}
+.caption{font-size:1.76cqw;line-height:1.38}
+.folio{font:italic 1.42cqw Georgia,serif;bottom:3%;right:4.88%;font-variant-numeric:tabular-nums}
+.col{display:none;background:#138fbc22;box-shadow:inset 0 0 0 1px #136e9366;pointer-events:none}
+.grid .col{display:block}
+article{max-width:910px;margin:20px auto 12px}article p{margin-top:5px}
+footer{font-size:14px;color:#514d46;border-top:1px solid #b9b7ab;padding-top:12px}
+@media(max-width:850px){#proof.many{grid-template-columns:minmax(0,1fr)}main{padding:14px 3vw}button{padding:5px 8px;font-size:15px}nav{gap:1px}.row{gap:6px}.aux{margin-left:0}}
+@media print{header,.row,footer,article{display:none}main{padding:0}#proof{max-width:none}.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}figure{break-inside:avoid}}
+[hidden]{display:none!important}
+#studio{padding-bottom:10px}
+#studio .controls{gap:9px}
+#studio input,#studio select{font:inherit;cursor:pointer;color:inherit;border:1px solid #aaa99e;border-radius:4px;background:#faf9f4;padding:6px;height:40px}
+#studio #seed{padding:1px;width:54px}#studio #seedCode{cursor:text;font:15px monospace;width:95px}
+#tints button{background:var(--sw);width:28px;min-height:28px;border-radius:50%;padding:0}
+#tints button[aria-pressed=true]{outline:1px solid #34322a;outline-offset:3px}
+#workbench{display:grid;grid-template-columns: minmax(365px, 0.92fr) minmax(0,1.4fr);gap:4vw;margin:26px 0}
+#options button{display:block;width:100%;text-align:left;color:inherit;border-radius:0;padding:12px 0;background:transparent;border-bottom:1px solid #c5c2b8}
+#options button:hover{background:#dedcd3}
+#options button[aria-pressed=true] strong:after{content:" ✓"}
+#options small{float:right;padding-top:2px}
+#options strong{font-size:16px;font-weight:600}
+.band{margin:7px 0 0;display:flex;height:clamp(53px,5vw,74px)}
+.band span{flex:1;display:flex;align-items:end;justify-content:center;font:clamp(12px,1vw,15px) Menlo,monospace;padding:6px 0}
+#print{display:grid;grid-template-columns:54% 46%;container-type:inline-size;aspect-ratio:1.52;overflow:hidden}
+#scene{width:100%;height:100%;min-height:0;object-fit:cover}
+#copyArea{padding:5cqw;position:relative}
+#series{font:600 2.1cqw/1.4 "PingFang TC",sans-serif;letter-spacing:.09em}
+#story{font:700 7.2cqw/1.21 "Songti TC","Noto Serif TC","PMingLiU",serif;margin:6cqw 0 4cqw;white-space:pre}
+#desc{font:400 2.28cqw/1.7 "PingFang TC",sans-serif;white-space:pre}
+#seal{position:absolute;bottom:0;right:0;width:100%}
+#studio .fine,#studio #status{font-size:14px;line-height:1.65;color:#504d43;margin-top:12px}
+#status:empty{display:none}
+#studio .row{margin-top:12px}
+@media(max-width:920px){#workbench{grid-template-columns:1fr;gap:22px;margin:14px 0}.band{height:47px}#studio .controls{gap:6px}#options button{padding:6px 0}#tints{flex-wrap:wrap}}
+@media(max-width:455px){.band span{font-size:10.5px}#tints{width:100%;margin:6px 4px}#studio #tints{gap:14px}#studio button{font-size:14px}#studio select{font-size:14px}#options small{font-size:12px}}
+#toneGrid{display:grid;grid-template-columns:3em repeat(12,1fr);align-items:center;gap:4px;font-size:13px;line-height:22px}
+#toneGrid button{min-height:22px;padding:0;border-radius:2px}
+#toneGrid button:hover,#toneGrid button[aria-pressed=true]{outline:2px solid #333;outline-offset:1px}
+#gradArea{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,28%);gap:3vw;margin:20px 0}
+#gradient{width:100%;aspect-ratio:16/9;display:block}
+.rails label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.rails select,.rails input{width:63%}
+#studio input[type=range]{accent-color:#353830;padding:0;height:30px}
+#speed{width:105px;vertical-align:middle}
+#stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:15px 0;font:12px monospace}
+#stops label{display:block;text-align:center}
+#studio #stops input{width:100%;padding:0;border:none;display:block;margin-bottom:4px}
+#studio #png{color:white;background:#292a26}
+#studio #resetStops{margin:0}
+@media(max-width:920px){#gradArea{grid-template-columns:minmax(0,1fr);gap:10px}.rails select,.rails input{width:57%}#toneGrid{gap:3px}#toneGrid button{min-height:25px}}
+</style>
+<main>
+<header><h1>日雜配色研究室</h1><nav><button id="studioTab">自由配色</button><button id="gradTab">漸層背景</button><button id="layoutTab">編排實驗</button></nav></header>
+<section id="studio">
+  <div class="row">
+    <div class="controls">
+      <label for="seed">主題色</label>
+      <input type="color" id="seed" value="#A8D6BD" title="選主題色">
+      <input id="seedCode" aria-label="自訂六碼 HEX" maxlength="7" value="#A8D6BD" spellcheck="false">
+      <div id="tints" class="controls"></div>
+    </div>
+    <div class="controls">
+      <select id="stock" aria-label="底色"><option value="paper">暖紙白</option><option value="washi">冷霧白</option><option value="pure">純白</option><option value="dark">深墨</option></select>
+      <select id="intensity" aria-label="彩度"><option value="mineral">礦物低彩</option><option value="crisp">鮮明對比</option></select>
+      <button id="saveColors" class="aux">下載色票</button>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="toneGrid" aria-label="五種明度與十二種色相"></div>
+<section id="gradLab" hidden>
+  <div id="gradArea">
+    <div>
+      <canvas id="gradient" width="960" height="540" aria-label="十六比九漸層背景預覽"></canvas>
+      <div class="row">
+        <div class="controls"><button id="run" class="aux" aria-pressed="false">播放</button>
+        <label>速度 <input type="range" id="speed" min="1" max="8" value="3"></label></div>
+        <button id="png" class="aux">下載 PPT 背景 PNG</button>
+      </div>
+      <p class="fine" id="legibility"></p>
+    </div>
+    <div class="rails">
+      <label>漸層形狀<select id="shape">
+        <option value="silk">流動色帶</option><option value="mist">雲霧交融</option>
+        <option value="rise">水平暮光</option><option value="halo">弧形光暈</option>
+        <option value="linear">線性漸層</option></select></label>
+      <label>配色關係<select id="harmony"><option value="0">鄰近色</option><option value="1">互補色</option><option value="2">分裂互補</option><option value="3">低彩信號</option></select></label>
+      <label>明暗分布<select id="light"><option value="air">明亮</option><option value="soft">柔和</option><option value="contrast">深淺交錯</option><option value="night">夜色</option></select></label>
+      <label>方向 <output id="directionVal"></output><input type="range" id="direction" min="-180" max="180" value="-18"></label>
+      <label>柔化 <output id="blurVal"></output><input id="blur" type="range" min="0" max="100" value="55"></label>
+      <label>顆粒 <output id="grainVal"></output><input id="grain" type="range" min="0" max="100" value="32"></label>
+      <div id="stops"></div>
+      <button id="resetStops" class="aux">還原自動配色</button>
+      <p class="fine">點色塊可自訂各站顏色。切換主題色、配對或明暗會重新推導。下載的是當前畫面的 1920 × 1080 靜態無字底圖。</p>
+    </div>
+  </div>
+</section>
+  <div id="workbench">
+    <div>
+      <h2>同一個主題色，四種搭配</h2>
+      <div id="options"></div>
+      <p class="fine">色帶從左到右是紙色、墨色、主題色、焦點色。分裂互補多一個輔色。點選整列即可預覽。</p>
+    </div>
+    <div>
+      <div id="print">
+        <img id="scene" alt="">
+        <div id="copyArea"><span id="series"></span><div id="story"></div><div id="desc"></div><i id="seal"></i></div>
+      </div>
+      <div class="row">
+        <div class="controls" id="stories"></div>
+        <div class="controls"><select id="amt" aria-label="焦點色占整幅圖文面積"><option value="0">不加焦點色</option><option value="3" selected>焦點色 3%</option><option value="8">焦點色 8%</option></select>
+        <select id="paint" aria-label="主題色的用法"><option value="original">指定原色鋪底</option><option value="mist">淺霧鋪底</option><option value="pastel">粉彩鋪底</option><option value="sun">明亮鋪底</option><option value="mid">中調鋪底</option><option value="deep">深色鋪底</option><option value="paper">主色做標題</option><option value="field">標題色鋪底</option></select></div>
+      </div>
+      <p id="why"></p>
+      <p id="direct" class="fine"></p>
+    </div>
+  </div>
+  <p class="fine">直接點主題色色塊，或輸入六碼 HEX。引擎會依底色調整明度和彩度。示意照片由 AI 生成，換色時保留原圖。</p>
+</section>
+<section id="layoutLab" hidden>
+<nav aria-label="選擇觀察題目" id="topics"></nav>
+<div class="row">
+<div class="controls" id="modes" role="group" aria-label="比較模式"></div>
+<div class="controls"><button class="aux" id="grid" aria-pressed="false">格線</button><button class="aux" id="gray" aria-pressed="false">灰階</button></div>
+</div>
+<div id="proof"></div>
+<article aria-live="polite"><h2 id="heading"></h2><p id="note"></p></article>
+<footer><span>示意照片由 AI 生成。原稿與改稿使用相同素材。</span><span>用 ← → 換題，按空白鍵切換聚焦的按鈕。</span></footer>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const topics=[
+ ['紅燈','第一眼看見紅燈，還是紅字？','原稿把燈的紅色用在大標上。改稿只換了字色，讓紅燈成為唯一的紅。試著切到灰階，看看失去色相後，還有哪些明暗線索能帶你找到燈。'],
+ ['木櫃','取景往下移，才看得見藤籃的編紋。','原稿裡的陶瓶和書很清楚，唱片和藤籃卻只露出一角。上一張已經看過櫃面，這次把視線移到櫃子裡。兩版的照片大小相同。'],
+ ['藍襯衫','要比整套衣服的寬度，畫面就得留到鞋底。','原稿適合看肩線和袖口。改稿把上下的空間還給照片，兩雙鞋踩在同一條線上，觀眾能一路比到褲管。若題目只談袖口，近景反而更有用。'],
+ ['褲腳','圖說離照片多近，才會被一起讀到？','原稿的兩句話靠近頁尾，容易被看成附註。改稿把圖說移回各自的照片下方，保留相同的字級和左緣。打開格線，就能看見兩張圖和文字各自對齊的位置。']
+];
+const $=id=>document.getElementById(id);
+for(const [name,k] of [['paper','bg'],['ink','text_primary'],['accent','accent']])
+  document.documentElement.style.setProperty('--'+name,data.colors[k]);
+let index=0,mode=1;
+function put(parent,tag,cls,box,words){
+  const el=document.createElement(tag);el.className=cls;
+  if(box)box.forEach((v,i)=>el.style[['left','top','width','height'][i]]=v+'%');
+  if(words)el.textContent=words;
+  parent.append(el);return el;
+}
+function show(i,v,label){
+  const fig=put($('proof'),'figure','');
+  if(label)put(fig,'figcaption','',null,label);
+  const page=put(fig,'div','sheet');
+  for(const item of data.versions[v][i]){
+    if(item.src){
+      const img=put(put(page,'div','pic',item.box),'img','',item.image);
+      img.alt=item.alt;img.src=data.photos[item.src];
+    }else put(page,'p',item.kind,item.box,item.words);
+  }
+  put(page,'span','folio',null,String(i+1).padStart(2,'0'));
+  for(const box of data.grid)put(page,'i','col',box);
+}
+function render(){
+  $('proof').replaceChildren();
+  $('proof').classList.toggle('many',mode>=2);
+  if(mode===3)topics.forEach((t,i)=>show(i,1));
+  else if(mode===2){show(index,0,'原稿');show(index,1,'改稿')}
+  else show(index,mode);
+  $('heading').textContent=mode===3?'從房間走到街上':topics[index][1];
+  $('note').textContent=mode===3?'先看紅燈與木櫃，再靠近看收納。從直排的唱片換到並肩的藍襯衫，最後到街上看褲腳。四幅畫面共用紙色與頁碼，照片的距離跟著問題改變。':topics[index][2];
+  for(const [id,val] of [['modes',mode],['topics',mode===3?-1:index]])
+    [...$(id).children].forEach((el,i)=>el.setAttribute('aria-pressed',i===val));
+}
+function select(i){index=(i+topics.length)%topics.length;if(mode===3)mode=1;render()}
+topics.forEach(([name],i)=>put($('topics'),'button','',null,name).onclick=()=>select(i));
+['原稿','改稿','並排比較','全組縮圖'].forEach((s,i)=>put($('modes'),'button','',null,s).onclick=()=>{mode=i;render()});
+for(const id of ['grid','gray'])$(id).onclick=()=>$(id).setAttribute('aria-pressed',$('proof').classList.toggle(id));
+document.addEventListener('keydown',e=>{
+  if($('layoutLab').hidden||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(index+(e.key==='ArrowLeft'?-1:1))}
+});
+render();
+__PALETTE_CORE__
+__GRADIENT__
+__COLOR_STUDIO__
+</script>
+</html>
