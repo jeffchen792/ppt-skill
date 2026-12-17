@@ -97,6 +97,53 @@ function toneGrid(container,pick){
   }
 }
 
+function safePair(L, C, H) {
+  const raw = oklch2hex(L,C,H);
+  const inks = ['#151513','#FFFFFF'];
+  let fill = raw, ink = contrast(raw,inks[0]) >= contrast(raw,inks[1]) ? inks[0] : inks[1];
+  if (contrast(raw,ink) < 7) {
+    const options = inks.map(i => {
+      const color = calibrate(L,C,H,[i],7,i==='#FFFFFF');
+      return {fill:color, ink:i, distance:Math.abs(rgb2oklch(...hex2rgb(color))[0]-L)};
+    });
+    ({fill,ink} = options.sort((a,b)=>a.distance-b.distance)[0]);
+  }
+  return {fill, ink, contrast:+contrast(fill,ink).toFixed(2)};
+}
+
+function rolePaints(colors, profile, hues, surfaces, dark, tonal, split) {
+  const matrix = {};
+  for(const [role,h] of Object.entries(hues)) {
+    const muted = role==='secondary' && split && profile.display_min===3;
+    const scale = muted || (tonal && role!=='accent') ? .32 : 1;
+    const c = profile.paint_C*scale;
+    const lift = (profile.yellow_lift || 0)*Math.max(0,Math.cos((h-104)*Math.PI/180));
+    const light = muted ? .90 : profile.paint_L+lift;
+    colors[role+'_ink'] = role==='secondary'
+      ? calibrate(dark?.80:.46,Math.min(.12,c),h,surfaces,4.5,!dark) : colors[role];
+    colors[role+'_display'] = calibrate(dark?.82:light,profile.display_C*scale,h,surfaces,profile.display_min,!dark);
+    colors[role+'_decor'] = oklch2hex(light,c,h);
+    const levels = [.955,.875,.805,profile.mid_L,.345], weights=[.24,.55,.85,.90,.80];
+    matrix[role] = Object.fromEntries(Object.keys(fillTones).map((tone,i)=>
+      [tone,safePair(levels[i],c*weights[i],h)]));
+  }
+  return matrix;
+}
+
+function imageMood(px) {
+  const neutral = px.filter(([l,c])=>c<.02 && (l>.94 || l<.22)).length/px.length;
+  const fg = px.filter(([l,c])=>c>=.025 && l>=.16 && l<=.98);
+  if(fg.length < px.length*.005) return 'mineral';
+  if(neutral>.65 && fg.filter(p=>p[1]>.16).length>=fg.length*.10) return 'vivid';
+  const median = i => {
+    const v = fg.map(p=>p[i]).sort((a,b)=>a-b), n=v.length;
+    return (v[Math.floor(n/2)] + v[Math.floor((n-1)/2)])/2;
+  };
+  const chroma=median(1);
+  if(median(0)>.62 && chroma<.10) return 'pastel';
+  return chroma>.105 ? 'crisp' : 'mineral';
+}
+
 function derivePalette(st){
   const pH = ((st.hue % 360) + 360) % 360;
   let accH, thirdH, relText;
@@ -120,14 +167,17 @@ function derivePalette(st){
   }
   const isTonal = st.relation === 'tonal_signal', isDark = st.ground === 'dark';
   let priC = st.mood === 'mineral' ? (isTonal ? .036 : .072) : (isTonal ? .048 : .112);
-  if (st.seedHex && !isTonal) {
+  if (st.seedHex && !isTonal && ['mineral','crisp'].includes(st.mood)) {
     const [, seedChroma] = rgb2oklch(...hex2rgb(st.seedHex));
     const [minChroma, maxChroma] = st.mood === 'mineral' ? [.052, .092] : [.082, .132];
     priC = Math.max(minChroma, Math.min(maxChroma, seedChroma));
   }
-  const accC = st.mood === 'mineral' ? (isTonal ? .122 : .116) : .148;
-  const thirdC = st.mood === 'mineral' ? .088 : .118;
-  const solidHero = isDark || st.heroStyle === 'solid';
+  let accC = st.mood === 'mineral' ? (isTonal ? .122 : .116) : .148;
+  let thirdC = st.mood === 'mineral' ? .088 : .118;
+  if(st.mood==='vivid') [priC,accC,thirdC]=[isTonal?.05:.14,.185,.072];
+  if(st.mood==='pastel') [priC,accC,thirdC]=[isTonal?.034:.064,.095,.067];
+  const solidHero = isDark || st.heroStyle === 'solid' ||
+    ((!st.heroStyle || st.heroStyle==='auto') && st.mood==='crisp' && st.ground==='pure');
 
   let uH = pH, bg, surface, tint, sub, border, plate, gLabel;
   if(st.ground === 'pure'){
@@ -183,12 +233,26 @@ function derivePalette(st){
   const extras = extraSeriesHues(pH, accH, thirdH).map(eh => calibrate(isDark?.78:.46, st.mood==='mineral'?.085:.115, eh, [bg,surface], 4.55, !isDark));
   const colors = {bg,surface,hero_block,hero_block_text,hero_block_text_secondary,sub_block:sub,border,text_primary,text_secondary,text_muted,primary,secondary,accent,white_figure_plate:plate};
   if(isDark) colors.surface_elevated = tint; else colors.surface_tint = tint;
-  const moodZh = st.mood==='mineral'?'礦物低彩':'清晰對比';
+  const profile=moodProfiles[st.mood], moodZh=profile.label;
+  let secondaryH=isTonal ? pH : thirdH;
+  if(st.relation==='adjacent') secondaryH=(pH-hDiff(pH,accH)+360)%360;
+  const hues={primary:pH,secondary:secondaryH,accent:accH};
+  const matrix=rolePaints(colors,profile,hues,surfs,isDark,isTonal,st.relation==='split_triad');
+  const legacy=st.mood==='mineral'||st.mood==='crisp';
+  const fills=legacy ? deriveFills(pH,accH,isTonal,st.mood==='crisp') :
+    Object.fromEntries(Object.entries(matrix.primary).map(([k,v])=>[k,{...v,accent:matrix.accent[k].fill}]));
+  if(!legacy && !solidHero) {
+    const tile=matrix.primary[st.mood==='pastel'?'pastel':'sun'];
+    Object.assign(colors,{hero_block:tile.fill,hero_block_text:tile.ink,hero_block_text_secondary:tile.ink});
+  }
   return {
     name_zh: st.title || `${gLabel}｜${relText.split('（')[0]}（${moodZh}）`,
     pairing_formula: `${gLabel} × ${relText} × ${moodZh}護欄`,
     colors,
-    fills: deriveFills(pH,accH,isTonal,st.mood==='crisp'),
+    fills, fills_by_role:matrix,
+    derivation:{seed_hex:st.seedHex||undefined,ground:st.ground,relation:st.relation,mood:st.mood,surface_strategy:profile.surface,
+      hero_style:solidHero?'solid':'soft',display_min:profile.display_min,primary_hue_deg:pH,
+      accent_hue_deg:accH,secondary_hue_deg:secondaryH,third_hue_deg:thirdH},
     data_palette: [primary, accent, third, ...extras],
     baseline_muted,
     cli: `.venv/bin/python scripts/palette_engine.py --ground ${st.ground} --relation ${st.relation} --hue ${st.seedHex ? "'" + st.seedHex + "'" : pH}${st.accentOverride != null ? ' --accent-hue ' + accH : ''} --mood ${st.mood} --hero-style ${solidHero?'solid':'soft'}`

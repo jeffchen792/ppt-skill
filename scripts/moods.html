@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配色模式比較｜PPT Skill</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5f0;color:#21221f;margin:0 auto;padding:32px 4vw 60px;max-width:1520px;font:15px/1.55 system-ui,sans-serif}
+header,nav,footer,.bar,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.05em;margin:0}
+p{margin:6px 0 20px;color:#565953}
+nav{border-block:1px solid #c7c7bd;padding:14px 0;margin-bottom:25px}
+button,select{font:inherit;color:inherit;border:1px solid #bbbdb4;background:transparent;border-radius:4px;padding:5px 10px;cursor:pointer}
+button[aria-pressed=true],button:hover{color:white;background:#242722}
+input{width:48px;padding:0;border:none;background:none;height:34px;cursor:pointer}
+#presets{display:flex;gap:6px}
+#presets button{padding:0;width:28px;height:28px;border-radius:100%;border:0}
+#presets button[aria-pressed=true]{outline:1px solid black;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+article h2{font-size:18px;letter-spacing:-.02em;margin:0}
+article h2 span{font-weight:400;font-family:Georgia,serif;font-style:italic;margin-left:7px}
+svg{display:block;width:100%;margin:9px 0}
+article footer{gap:6px;justify-content:space-between}
+footer button{font-size:13px;border:0;padding:4px}
+i{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+code{font-size:12px}
+small{font-weight:500}
+#feedback{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#171717;color:white;padding:10px 20px;border-radius:4px}
+#feedback:empty{display:none}
+@media(max-width:840px){main{grid-template-columns:1fr}body{padding-top:20px}nav{gap:10px}footer button{font-size:12px}}
+</style>
+<header><h1>同一個主色，四種表情</h1>
+<div><button id="market" aria-pressed="true">柑橘市集</button> <button id="music" aria-pressed="false">黑膠夜</button> <button id="street" aria-pressed="false">街頭穿搭</button></div></header>
+<p>固定文案、構圖與配對，只改變用色。選一個色相，看看大面積的顏色與文字如何分工。</p>
+<nav>
+<label>主色<input id="seed" type="color" value="#A5DA15"><code id="hex"></code></label>
+<div id="presets"></div>
+<select id="relation" aria-label="色相關係"><option value="adjacent">鄰近色</option><option value="complement">互補色</option><option value="split_triad">分裂互補</option><option value="tonal_signal">同色與信號色</option></select>
+<select id="ground" aria-label="紙色"><option value="paper">暖紙白</option><option value="pure">純白</option><option value="washi">冷和紙</option><option value="dark">深墨</option></select>
+</nav>
+<main></main>
+<p>點色碼即可複製。裝飾色只用在插畫，文字另配深淺墨色。下載的 JSON 包含三組五階色票與每格建議字色。市集與黑膠夜為虛構活動，穿搭圖由 AI 生成。</p>
+<div id="feedback" role="status"></div>
+<script>
+__PALETTE_CORE__
+const el = id=>document.getElementById(id);
+const samples=[['萊姆綠','#A5DA15'],['向日葵','#FFCA09'],['朱紅','#EE482C'],['玫瑰','#D34885'],['靛藍','#4C5DEA'],['松青','#168781']];
+let subject='market', timer;
+function download(text,name,type){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function poster(t) {
+  const c=t.colors, ink=c.text_primary, main=c.primary_decor, accent=c.accent_decor;
+  const dark=c.primary_ink, bg=c.bg, light=t.fills_by_role.primary.mist.fill;
+  const root='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="Arial, PingFang TC, sans-serif" fill="'+ink+'"><rect width="720" height="420" fill="'+bg+'"/>';
+  if (subject==='street'){
+    const panel=t.fills_by_role.primary.mid;
+    return root+`
+      <image href="data:image/jpeg;base64,__STREET_PHOTO__" x="0" y="0" width="336" height="420" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="336" width="384" height="420" fill="${panel.fill}"/>
+      <g fill="${panel.ink}">
+        <text x="370" y="46" font-size="15" font-weight="bold" letter-spacing="2.2">街頭穿搭　 /　 07</text>
+        <text x="366" y="147" font-family="Georgia,serif" font-weight="bold" font-size="72" letter-spacing="-4">City Boy</text>
+        <text x="368" y="196" font-weight="bold" font-size="29">寬褲，留多少長度？</text>
+        <text x="370" y="277" font-size="19">讓褲腳在鞋面輕輕堆起，</text>
+        <text x="370" y="308" font-size="19">走起來，剛好露出鞋尖。</text>
+        <text x="370" y="386" font-size="14" letter-spacing="3">WEEKEND NOTES</text>
+      </g>
+      <rect x="625" y="368" width="60" height="18" fill="${accent}"/></svg>`;
+  }
+  if (subject==='music'){
+    const grooves=Array.from({length:30},(_,i)=>'<circle r="'+(94+4.5*i)+'"/>').join('');
+    return root+`
+    <g transform="translate(607 252)">
+      <circle r="240" fill="${main}"/>
+      <g stroke="${ink}" fill="none" opacity=".5" stroke-width="1.5">${grooves}</g>
+      <circle r="91" fill="${accent}"/>
+      <circle r="10" fill="${bg}"/>
+      <circle r="83" stroke="${bg}" stroke-width="1.4" fill="none"/>
+      <g fill="${bg}" transform="translate(-24 44)">
+      <rect width="48" height="3"/><rect x="10" y="7" width="28" height="3"/></g>
+      <path d="M0 -78 Q5 -50 30 -48 Q5 -46 0 -20 Q-5 -46 -30 -48 Q-5 -50 0 -78Z" fill="${bg}"/>
+    </g>
+    <text x="34" y="44" font-size="16" font-weight="bold" letter-spacing="2">夜間唱片室　 /　 VOL. 08</text>
+    <g font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="98" letter-spacing="-5">
+      <text x="40" y="155">After</text><text x="37" y="245">Hours</text>
+    </g>
+    <text x="37" y="332" font-size="22" font-weight="bold">黑膠夜　深夜爵士選曲</text>
+    <text x="37" y="372" font-size="18" letter-spacing="1">11.14　SAT　 20:00 — 23:00</text></svg>`;
+  }
+  const pulp=Array.from({length:9},(_,i)=>`<path transform="rotate(${i*40})" d="M-6 -11 Q0 -4 6 -11 L30 -91 Q36 -103 20 -106 Q0 -111 -20 -106 Q-36 -103 -30 -91Z"/>`).join('');
+  return root+`
+    <path fill="${main}" d="M439 128 C479 62 545 44 619 81 C680 111 721 189 682 257 C645 325 567 329 500 310 C416 286 380 206 439 128Z"/>
+    <path fill="${dark}" d="M513 86 Q511 34 423 23 Q440 92 513 86 M511 89 Q548 12 647 24 Q612 76 511 89"/>
+    <g transform="translate(484,260) rotate(-12)">
+      <circle r="134" fill="${accent}"/><circle r="119" fill="${light}"/>
+      <g fill="${accent}">${pulp}</g>
+      <g fill="${light}"><ellipse cx="-3" cy="-47" rx="3.6" ry="10"/><ellipse cx="44" cy="11" rx="8" ry="3" transform="rotate(22)"/><ellipse cx="-51" cy="-7" rx="9" ry="3.4"/></g>
+    </g>
+    <text x="35" y="46" font-size="16" font-weight="bold" letter-spacing="2.5">週日果物店　 /　 NO. 03</text>
+    <g font-family="Georgia,serif" font-weight="bold" font-size="80" letter-spacing="-3">
+       <text x="30" y="155">Citrus</text><text x="30" y="231">Sunday</text>
+    </g>
+    <text x="36" y="321" font-size="24" font-weight="bold">柑橘市集　春の果物</text>
+    <text x="36" y="367" font-size="18" letter-spacing="1">03.08　SUN　 10:00 — 16:00</text></svg>`;
+}
+function render(){
+  const seedHex=el('seed').value.toUpperCase();
+  const [,chroma,h]=rgb2oklch(...hex2rgb(seedHex));
+  el('hex').textContent=seedHex+(chroma<.004?'（中性，借用藍灰）':'');
+  Array.from(el('presets').children).forEach((b,i)=>b.setAttribute('aria-pressed',samples[i][1]===seedHex));
+  document.querySelector('main').replaceChildren();
+  for(const [mood,profile] of Object.entries(moodProfiles)){
+    const t=derivePalette({hue:chroma<.004?245:h,seedHex:chroma<.004?null:seedHex,mood,ground:el('ground').value,relation:el('relation').value,heroStyle:'soft'});
+    const a=document.createElement('article'),c=t.colors,svg=poster(t);
+    const name=subject;
+    const panel=subject==='street'?t.fills_by_role.primary.mid:{fill:c.bg,ink:c.text_primary};
+    a.innerHTML=`<div class="bar"><h2>${profile.label}<span>${mood[0].toUpperCase()+mood.slice(1)}</span></h2>
+      <small>正文 ${contrast(panel.fill,panel.ink).toFixed(1)}∶1</small></div>${svg}<footer></footer>`;
+    const add=(label,fn)=>{const b=document.createElement('button');b.innerHTML=label;b.onclick=fn;a.querySelector('footer').append(b)};
+    for(const [label,hex] of [['主色',subject==='street'?panel.fill:c.primary_decor],['焦點',c.accent_decor],['墨色',panel.ink]]){
+      add(`<i style="background:${hex}"></i>${label} <code>${hex}</code>`,async()=>{
+        try {await navigator.clipboard.writeText(hex);el('feedback').textContent='已複製 '+hex;
+          clearTimeout(timer);timer=setTimeout(()=>el('feedback').textContent='',1600);
+        } catch {prompt('複製色碼',hex)}
+      });
+    }
+    add('存圖',()=>download(svg,name+'-'+mood+'.svg','image/svg+xml'));
+    add('色票',()=>download(JSON.stringify({seed:seedHex,subject,panel,...t},null,2),name+'-'+mood+'.json','application/json'));
+    document.querySelector('main').append(a);
+  }
+}
+samples.forEach(([label,hex])=>{
+  const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);
+  b.style.background=hex;b.onclick=()=>{el('seed').value=hex;render()};el('presets').append(b);
+});
+for(const key of ['ground','seed','relation'])el(key).oninput=render;
+// Keep edits per example so switching subjects restores the last proof.
+const choices = {
+  market:['#A5DA15','adjacent','paper'],
+  music:['#4C5DEA','complement','dark'],
+  street:['#EE482C','split_triad','paper']
+};
+const subjects=Object.keys(choices);
+for(const key of subjects)el(key).onclick=()=>{
+  const controls=['seed','relation','ground'].map(el);
+  choices[subject]=controls.map(control=>control.value);
+  subject=key;
+  controls.forEach((control,i)=>control.value=choices[key][i]);
+  el('ground').hidden=key==='street';
+  subjects.forEach(k=>el(k).setAttribute('aria-pressed',k===key));
+  render();
+};
+render();
+</script>
+</html>

@@ -43,10 +43,10 @@
 ## 三、從參考照片或畫作現場推導的標準流程
 
 1. **直接丟進 `palette_engine.py --from-image <圖檔>`**（或拖進 [`labs/palette_preview.html`](../../../../labs/palette_preview.html)）：
-   - 程式會先看高明度低彩度像素（決定底色該走冷和紙 `washi` 還是暖紙 `paper`，或超過六成暗部時切 `dark`）；
+   - 程式會先分開中性底與前景，對亮色產品和粉彩主題保留原本的用色特質。再看高明度低彩度像素（決定底色該走冷和紙 `washi` 還是暖紙 `paper`，或超過六成暗部時切 `dark`）；
    - 再將有彩度像素於 OKLCH 色相環分群，根據各群的像素量與彩度估計主色和焦點色。選到牆面或背景路人時，指定要講的物件色相，最後二分搜尋校準明度 $L$ 到通過 WCAG `7:1` 與 `4.5:1`。
 2. **用同一頁內容做並排驗證**：
-   - 在互動實驗室按「鎖定現況作並排比較」，固定字級與數據不變，只切換 `mineral`（礦物低彩）與 `crisp`（清晰對比），先問「第一眼落在哪裡」，再選氣質對味的一版（可搭配「同色實驗」體驗 [Josef Albers](https://www.albersfoundation.org/learning/workshops/one-color-becomes-two) 底色如何改變同一色塊的觀感）。
+   - 在互動實驗室按「鎖定現況作並排比較」，固定字級與數據不變，切換 `mineral`、`crisp`、`vivid` 與 `pastel`，先問「第一眼落在哪裡」，再選氣質對味的一版（可搭配「同色實驗」體驗 [Josef Albers](https://www.albersfoundation.org/learning/workshops/one-color-becomes-two) 底色如何改變同一色塊的觀感）。
 3. **圖表用色依資料尺度（[ColorBrewer](https://colorbrewer2.org/learnmore/schemes.html) / [Datawrapper](https://www.datawrapper.de/blog/colors)）**：
    - **類別對決**：用不同色相＋不同點形／線尾直標（基準對照退回 `baseline_muted` 灰虛線）。
    - **單向數值高低**：用同一色相的明度階梯或 `viridis` / `batlow`，不用彩虹色。

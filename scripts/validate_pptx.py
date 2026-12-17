@@ -4,6 +4,9 @@ Automated Gate-4 QA validator for Presentation Design System (.pptx).
 Usage:
   .venv/bin/python scripts/validate_pptx.py path/to/deck.pptx [more.pptx ...]
 
+  Add --mood for strict text/ink/display checks. Optional --backgrounds accepts
+  aligned text-free PNGs and enables per-pixel checks and vivid-area advice.
+
 Hard checks (cause non-zero exit):
   1. Canvas must be standard 16:9 (13.333 x 7.500 in, +/-0.03 in).
   2. No shape may overflow slide bounds or collide with bottom page-number zone.
@@ -29,6 +32,7 @@ Soft warnings (reported, do not fail exit code):
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 import zipfile
@@ -243,7 +247,67 @@ def _is_decorative_mask_or_orb(sh, r: Rect, nat_w: int, nat_h: int, w_in: float,
     return False
 
 
-def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
+def _role_floor(mood, name, size, bold):
+    if name.lower().startswith("body:"):
+        return 7.
+    if name.lower().startswith(("secondary:", "ink:")):
+        return 4.5
+    if size >= 24 and bold:
+        return 3. if mood == "vivid" else 4.5
+    return 7.
+
+
+def _vivid_fraction(image):
+    """A sampled area hint, never a hard rejection of a photo or illustration."""
+    from palette_engine import rgb01_to_oklch
+    sample = image.copy()
+    sample.thumbnail((320, 180))
+    counts = sample.getcolors(sample.width * sample.height)
+    vivid = sum(n for n, rgb in counts if rgb01_to_oklch(*(v / 255 for v in rgb))[1] > .15)
+    return vivid / (sample.width * sample.height)
+
+
+def _worst_ratio(image, rect, width, height, fg):
+    """Use a registered render without text, not the pixels of the glyphs themselves."""
+    sx, sy = image.width / width, image.height / height
+    box = (max(0, int(rect.x*sx)), max(0, int(rect.y*sy)),
+           min(image.width, round(rect.right*sx)), min(image.height, round(rect.bottom*sy)))
+    if box[2] <= box[0] or box[3] <= box[1]:
+        return 0.
+    from palette_engine import relative_luminance, _srgb_to_linear
+    target = relative_luminance(fg) + .05
+    linear = [_srgb_to_linear(i/255) for i in range(256)]
+    worst = 21.
+    crop = image.crop(box)
+    pixels = crop.get_flattened_data() if hasattr(crop, "get_flattened_data") else crop.getdata()
+    for r, g, b in pixels:
+        lum = .2126*linear[r] + .7152*linear[g] + .0722*linear[b] + .05
+        worst = min(worst, max(target, lum) / min(target, lum))
+    return worst
+
+
+def _check_table(sh, s_idx, errors, warnings):
+    """Enforce body contrast when a cell has explicit RGB ink and fill."""
+    unresolved = False
+    for cell in sh.table.iter_cells():
+        if not cell.text.strip():
+            continue
+        bg, blended = _extract_fill_surface(cell.fill, cell._tc.tcPr)
+        for para in cell.text_frame.paragraphs:
+            for run in para.runs:
+                if not run.text.strip():
+                    continue
+                fg = next((str(f.color.rgb) for f in (run.font, para.font)
+                           if f.color.type == MSO_COLOR_TYPE.RGB), None)
+                if blended or not bg or not fg:
+                    unresolved = True
+                elif _wcag_contrast(fg, bg) < 7:
+                    errors.append(f"Slide {s_idx}: table text '{run.text[:24]}' below 7:1")
+    if unresolved:
+        warnings.append(f"Slide {s_idx}: verify inherited or blended table colors manually")
+
+
+def validate_file(pptx_path: Path, *, mood=None, backgrounds=None) -> tuple[list[str], list[str], float]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -270,6 +334,23 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
         slide_has_chart = False
         slide_has_table = False
         slide_bg_hex, slide_bg_blended = _resolve_slide_bg(slide)
+        backing = None
+        if backgrounds:
+            from PIL import Image
+            path = Path(backgrounds) / f"slide_{s_idx:02d}.png"
+            if not path.is_file():
+                errors.append(f"Missing text-free background {path.name}")
+            else:
+                with Image.open(path) as img:
+                    backing = img.convert("RGB")
+                if abs(backing.width / backing.height - w_in / h_in) > .01:
+                    errors.append(f"Slide {s_idx}: background aspect ratio mismatch")
+                if mood == "vivid":
+                    share = _vivid_fraction(backing)
+                    limit = .35 if s_idx == 1 else .25
+                    if share > limit:
+                        warnings.append(f"Slide {s_idx}: vivid area {share:.0%} exceeds {limit:.0%} "
+                                        "guide including photos. Review the visual focus.")
 
         for z_idx, sh in enumerate(slide.shapes):
             r = _shape_rect(sh)
@@ -297,6 +378,8 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                 chart_table_items.append(("chart", sh.name, r))
                 fg_rects.append(r)
             elif is_table:
+                if mood:
+                    _check_table(sh, s_idx, errors, warnings)
                 slide_has_table = True
                 chart_table_items.append(("table", sh.name, r))
                 fg_rects.append(r)
@@ -336,6 +419,8 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                         round(r.h * 2.0) / 2.0,
                     ))
             elif is_picture:
+                if mood:
+                    surface_containers.append((z_idx, sh.name, r, None, True))
                 # Exclude huge ambient glow orbs (bleeding off canvas or huge square orbs >= 2.0 in)
                 if r.x >= -0.02 and r.right <= w_in + 0.02 and r.y >= -0.02 and r.bottom <= h_in + 0.02:
                     if not (abs(r.w - r.h) < 0.05 and r.w >= 2.0):
@@ -397,7 +482,7 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                 # Actual-surface WCAG contrast check (two-tier: < 3.0 ERROR, 3.0-4.5 normal text WARN)
                 surf_hex: str | None = None
                 skip_contrast = False
-                if is_autoshape:
+                if is_autoshape or (mood and is_textbox):
                     own_hex, own_blended = _extract_fill_surface(sh.fill, sh._element)
                     if own_blended:
                         skip_contrast = True
@@ -410,7 +495,8 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                         if c[0] < z_idx and c[2].x <= cx <= c[2].right and c[2].y <= cy <= c[2].bottom
                     ]
                     if enclosing_surf:
-                        _, _, _, c_hex, c_blended = min(enclosing_surf, key=lambda c: c[2].area)
+                        _, _, _, c_hex, c_blended = (enclosing_surf[-1] if mood else
+                                                    min(enclosing_surf, key=lambda c: c[2].area))
                         if c_blended:
                             skip_contrast = True
                         else:
@@ -421,7 +507,9 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                         else:
                             surf_hex = slide_bg_hex
 
-                if not skip_contrast and surf_hex is not None:
+                if mood and backing is None and (skip_contrast or surf_hex is None):
+                    warnings.append(f"Slide {s_idx}: check blended background of '{sh.name}' with --backgrounds")
+                if backing is not None or (not skip_contrast and surf_hex is not None):
                     reported_pairs: set[tuple[str, str, str]] = set()
                     for p in sh.text_frame.paragraphs:
                         if not p.text.strip():
@@ -448,6 +536,8 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                                     pass
                             fg_hex = fg_hex or p_fg
                             if fg_hex is None:
+                                if mood:
+                                    warnings.append(f"Slide {s_idx}: unresolved ink in '{sh.name}'")
                                 continue
                             pt = (
                                 run.font.size.pt
@@ -456,8 +546,15 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
                             )
                             bold = bool((run is not None and run.font.bold) or p_bold)
                             is_large = (pt >= 24.0) or (bold and pt >= 18.7)
-                            cr = _wcag_contrast(fg_hex, surf_hex)
+                            cr = (_worst_ratio(backing, r, w_in, h_in, fg_hex) if backing is not None
+                                  else _wcag_contrast(fg_hex, surf_hex))
                             snippet = rtxt[:24]
+                            if mood:
+                                bold = run.font.bold if run is not None and run.font.bold is not None else p_bold
+                                floor = _role_floor(mood, sh.name, pt, bold)
+                                if cr < floor:
+                                    errors.append(f"Slide {s_idx}: '{snippet}' {cr:.2f}:1 below {floor:g}:1 ({mood})")
+                                continue
                             if cr < 3.0:
                                 key = ("err", fg_hex, surf_hex)
                                 if key not in reported_pairs:
@@ -623,14 +720,17 @@ def validate_file(pptx_path: Path) -> tuple[list[str], list[str], float]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
-        print("Usage: python scripts/validate_pptx.py <file1.pptx> [file2.pptx ...]")
-        return 2
-
+    from palette_engine import MOODS
+    parser = argparse.ArgumentParser()
+    parser.add_argument("files", type=Path, nargs="+")
+    parser.add_argument("--mood", choices=MOODS, help="Opt in to role-specific contrast checks")
+    parser.add_argument("--backgrounds", type=Path, help="Text-free slide_01.png etc. at the same aspect ratio")
+    args = parser.parse_args()
+    if args.backgrounds and (not args.mood or len(args.files) != 1):
+        parser.error("--backgrounds requires --mood and exactly one presentation")
     any_fail = False
-    for arg in sys.argv[1:]:
-        p = Path(arg)
-        errors, warnings, min_ws = validate_file(p)
+    for p in args.files:
+        errors, warnings, min_ws = validate_file(p, mood=args.mood, backgrounds=args.backgrounds)
         status = "FAIL" if errors else "PASS"
         print(f"[{status}] {p.name} (errors={len(errors)}, warnings={len(warnings)}, min_whitespace={min_ws:.1f}%)")
         for e in errors:

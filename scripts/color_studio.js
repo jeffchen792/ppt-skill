@@ -21,11 +21,12 @@
   const rawColor=()=>$('seed').value.toUpperCase();
   function paints(theme){
     const mode=$('paint').value;
-    if(theme.fills[mode])return theme.fills[mode];
+    if(theme.fills_by_role.primary[mode]){
+      const matrix=theme.fills_by_role;
+      return {...matrix.primary[mode],accent:matrix.accent[mode].fill};
+    }
     if(mode==='original'){
-      const L=rgb2oklch(...hex2rgb(rawColor()))[0];
-      const level=L>.91?'mist':L>.81?'pastel':L>.70?'sun':L>.53?'mid':'deep';
-      return {fill:rawColor(),accent:theme.fills[level].accent};
+      return {fill:rawColor(),accent:theme.colors.accent_decor};
     }
     return {fill:theme.colors.primary,accent:theme.colors.accent};
   }

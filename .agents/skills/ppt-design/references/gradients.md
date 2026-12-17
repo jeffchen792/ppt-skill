@@ -6,14 +6,14 @@
 
 - **原色**。使用者指定的 HEX、照片中的檸檬黃或淺綠可直接鋪底。需要精確色碼時選「指定原色鋪底」。背景與標題分開處理，保留品牌原色。
 - **大面積色**。想要明亮低彩，先提升 OKLCH 的 L，再調 C。對同一個 H 試淺霧、粉彩、明亮、中調、深色五個明度。粉彩和深色都可以低彩。選色盤以 30° 間隔取樣 12 個 H。還可輸入任意 HEX。這些單色起點可以和四種配對自由組合。
-- **文字與圖表**。淺紙底的 `colors.primary` 從 L=0.42 起算，深底從 0.77 起算。其用途是標題、細線和圖表。取大面積色請用 `fills`。引擎回傳的 `ink` 是兩種候選文字中對比較高的一種，中間明度可能仍達不到投影正文 7∶1，需移字到實底。
+- **文字與圖表**。淺紙底的 `colors.primary` 從 L=0.42 起算，深底從 0.77 起算。其用途是標題、細線和圖表。新稿用 `fills_by_role`，每格都有相配的 `ink`。指定原色和舊版 `fills` 可能仍達不到投影正文 7∶1，需移字到實底。
 - **照片有自己的顏色**。先拿掉外加焦點色，再比較 3% 和 8%。例如帽子已是亮黃，試讓紙面帶一點同色的淺黃，先看衣服和面孔是否仍清楚。若希望色塊主導，就把整塊做黃，標題換深墨。比較時固定相片、字和裁切。
 
 ```python
 from palette_engine import derive_palette, contrast_ratio
 
 theme = derive_palette("#A8D6BD", relation="adjacent", ground="paper")
-paint = theme["fills"]["pastel"]  # mist, pastel, sun, mid, deep
+paint = theme["fills_by_role"]["primary"]["pastel"]  # mist, pastel, sun, mid, deep
 bg, ink = paint["fill"], paint["ink"]
 if contrast_ratio(ink, bg) < 7:
     bg, ink = theme["colors"]["bg"], theme["colors"]["text_primary"]

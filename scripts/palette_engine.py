@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from statistics import median
 import sys
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_PATH = ROOT / "config" / "themes.json"
 LEGACY_ARCHIVE_PATH = ROOT / "config" / "archive" / "themes_v0.6_T01_T39.json"
+
+MOODS = json.loads(THEMES_PATH.read_text(encoding="utf-8"))["pairing_grammar"]["moods"]
 
 NAMED_HUES: dict[str, float] = {
     "crimson": 18.0,
@@ -316,6 +319,48 @@ def derive_fills(hue: float, partner: float, *, tonal=False, crisp=False):
     return fills
 
 
+def browser_core():
+    """Embed the same mood settings in each standalone offline tool."""
+    js = Path(__file__).with_name("palette_core.js").read_text(encoding="utf-8")
+    return "const moodProfiles = " + json.dumps(MOODS, ensure_ascii=False) + ";\n" + js
+
+
+def _safe_pair(light, chroma, hue):
+    """Fit text to the fill first. If neither ink passes, keep the nearest passing fill."""
+    raw = oklch_to_hex(light, chroma, hue)
+    inks = ("#151513", "#FFFFFF")
+    ink = max(inks, key=lambda v: contrast_ratio(raw, v))
+    color = raw
+    if contrast_ratio(raw, ink) < 7:
+        candidates = [(calibrate_lightness(light, chroma, hue, [i], 7, dark_ink=i == "#FFFFFF"), i)
+                      for i in inks]
+        color, ink = min(candidates, key=lambda pair: abs(hex_to_oklch(pair[0])[0] - light))
+    return dict(fill=color, ink=ink, contrast=round(contrast_ratio(color, ink), 2))
+
+
+def _role_paints(colors, profile, hues, surfaces, dark, tonal, split):
+    """Role-specific text, headline and paint tokens, plus a safe five-step ramp."""
+    matrix = {}
+    for role, h in hues.items():
+        muted = role == "secondary" and split and profile["display_min"] == 3
+        scale = .32 if muted or (tonal and role != "accent") else 1.
+        c = profile["paint_C"] * scale
+        # sRGB permits much brighter saturated yellows and greens than blues and reds.
+        lift = profile.get("yellow_lift", 0) * max(0, math.cos(math.radians(h - 104)))
+        light = .90 if muted else profile["paint_L"] + lift
+        # Legacy secondary is a lighter primary. The new secondary has its own hue.
+        colors[role + "_ink"] = (colors[role] if role != "secondary" else
+            calibrate_lightness(.8 if dark else .46, min(.12, c), h, surfaces, 4.5, not dark))
+        colors[role + "_display"] = calibrate_lightness(
+            .82 if dark else light, profile["display_C"] * scale, h, surfaces,
+            profile["display_min"], not dark)
+        colors[role + "_decor"] = oklch_to_hex(light, c, h)
+        levels = (.955, .875, .805, profile["mid_L"], .345)
+        matrix[role] = {key: _safe_pair(l, c * weight, h)
+                        for key, l, weight in zip(FILL_TONES, levels, (.24, .55, .85, .90, .80))}
+    return matrix
+
+
 def derive_palette(
     primary_hue: float | int | str = 252.0,
     *,
@@ -335,8 +380,9 @@ def derive_palette(
 
     g_mode = ground.lower().strip()
     m_mode = mood.lower().strip()
-    if m_mode not in ("mineral", "crisp"):
-        raise ValueError(f"Unknown mood {mood!r}. Expected 'mineral' or 'crisp'.")
+    if m_mode not in MOODS:
+        raise ValueError(f"Unknown mood {mood!r}. Expected one of {list(MOODS)}.")
+    profile = MOODS[m_mode]
 
     is_tonal = relation.lower().strip() in ("tonal", "signal", "tonal_signal", "monochrome_signal")
     is_dark = g_mode == "dark"
@@ -346,12 +392,16 @@ def derive_palette(
         pri_c = 0.036 if is_tonal else 0.072
         acc_c = 0.122 if is_tonal else 0.116
         third_c = 0.088
+    elif m_mode == "vivid":
+        pri_c, acc_c, third_c = (.05 if is_tonal else .14), .185, .072
+    elif m_mode == "pastel":
+        pri_c, acc_c, third_c = (.034 if is_tonal else .064), .095, .067
     else:
         pri_c = 0.048 if is_tonal else 0.112
         acc_c = 0.148
         third_c = 0.118
 
-    if p_seed_c is not None and not is_tonal:
+    if p_seed_c is not None and not is_tonal and m_mode in ("mineral", "crisp"):
         # Respect seed chroma subtle character while clamping strictly inside guardrail bounds
         lo_c, hi_c = (0.052, 0.092) if m_mode == "mineral" else (0.082, 0.132)
         pri_c = max(lo_c, min(hi_c, p_seed_c))
@@ -492,7 +542,21 @@ def derive_palette(
     else:
         colors["surface_tint"] = surface_tint
 
-    mood_zh = "礦物低彩" if m_mode == "mineral" else "清晰對比"
+    mood_zh = profile["label"]
+    secondary_h = p_h if is_tonal else third_h
+    if relation.lower().strip() in ("adjacent", "analogous", "analogous_warm_cool"):
+        secondary_h = (p_h - hue_diff(p_h, acc_h)) % 360
+    role_hues = dict(primary=p_h, secondary=secondary_h, accent=acc_h)
+    split = relation.lower().strip() in ("split_triad", "split", "triad")
+    matrix = _role_paints(colors, profile, role_hues, all_surfaces, is_dark, is_tonal, split)
+    if m_mode in ("mineral", "crisp"):
+        fills = derive_fills(p_h, acc_h, tonal=is_tonal, crisp=m_mode == "crisp")
+    else:
+        fills = {k: dict(v, accent=matrix["accent"][k]["fill"]) for k, v in matrix["primary"].items()}
+    if m_mode in ("pastel", "vivid") and not is_dark and not use_solid_hero:
+        tile = matrix["primary"]["pastel" if m_mode == "pastel" else "sun"]
+        colors.update(hero_block=tile["fill"], hero_block_text=tile["ink"],
+                      hero_block_text_secondary=tile["ink"])
     theme: dict[str, Any] = {
         "name_zh": name_zh or f"{g_label}｜{rel_label.split('（')[0]}（{mood_zh}）",
         "name_en": name_en or f"OKLCH {g_mode.title()} {relation.title()} ({m_mode.title()})",
@@ -500,19 +564,25 @@ def derive_palette(
         "sibling_theme": None,
         "recommended_pages": ["封面與章節定調", "雙組或單焦點數據比較", "三線表與機制拆解"],
         "colors": colors,
-        "fills": derive_fills(p_h, acc_h, tonal=is_tonal, crisp=m_mode == "crisp"),
+        "fills": fills,
+        "fills_by_role": matrix,
         "data_palette": data_palette,
         "baseline_muted": baseline_muted,
         "derivation": {
             "ground": g_mode,
             "relation": relation.lower().strip(),
             "mood": m_mode,
+            "surface_strategy": profile["surface"],
+            "secondary_hue_deg": round(secondary_h, 1),
+            "display_min": profile["display_min"],
             "hero_style": "solid" if use_solid_hero else "soft",
             "primary_hue_deg": round(p_h, 1),
             "accent_hue_deg": round(acc_h, 1),
             "third_hue_deg": round(third_h, 1),
         },
     }
+    if p_seed_c is not None:
+        theme["derivation"]["seed_hex"] = "#" + str(primary_hue).strip().lstrip("#").upper()
     verify_palette(theme)
     return theme
 
@@ -533,6 +603,13 @@ def verify_palette(theme: dict[str, Any]) -> None:
                     f"{ink_key} {c[ink_key]} on {surf} ({c[surf]}) < 4.5:1 "
                     f"({contrast_ratio(c[ink_key], c[surf]):.2f})"
                 )
+    for role, tones in theme.get("fills_by_role", {}).items():
+        for tone, pair in tones.items():
+            if contrast_ratio(pair["fill"], pair["ink"]) < 7:
+                raise ValueError(f"{role}/{tone} fill contrast below 7")
+        for suffix, floor in (("_ink", 4.5), ("_display", theme["derivation"]["display_min"])):
+            if min(contrast_ratio(c[role + suffix], c[s]) for s in ("bg", "surface", tint_key, "sub_block")) < floor:
+                raise ValueError(f"{role}{suffix} contrast below {floor}")
     if contrast_ratio(c["hero_block_text"], c["hero_block"]) < 7.0:
         raise ValueError("hero_block_text on hero_block < 7.0:1")
     if contrast_ratio(c["hero_block_text_secondary"], c["hero_block"]) < 4.5:
@@ -549,11 +626,24 @@ def verify_palette(theme: dict[str, Any]) -> None:
 # Image-Driven OKLCH Palette Extraction
 # ---------------------------------------------------------------------------
 
+def image_mood(pixels):
+    """Classify foreground separately so a large white canvas cannot wash out a vivid seed."""
+    neutral = sum(c < .02 and (l > .94 or l < .22) for l, c, _ in pixels) / len(pixels)
+    fg = [(l, c) for l, c, _ in pixels if c >= .025 and .16 <= l <= .98]
+    if len(fg) < len(pixels) * .005:
+        return "mineral"
+    if neutral > .65 and sum(c > .16 for _, c in fg) >= len(fg) * .10:
+        return "vivid"
+    if median(l for l, _ in fg) > .62 and median(c for _, c in fg) < .10:
+        return "pastel"
+    return "crisp" if median(c for _, c in fg) > .105 else "mineral"
+
+
 def derive_from_image(
     image_path: str | Path,
     *,
     ground: str = "auto",
-    mood: str = "mineral",
+    mood: str = "auto",
     hero_style: str = "soft",
     name_zh: str | None = None,
 ) -> dict[str, Any]:
@@ -562,13 +652,17 @@ def derive_from_image(
 
     path = Path(image_path)
     with Image.open(path) as source:
-        im = ImageOps.exif_transpose(source).convert("RGB").resize((96, 96), Image.Resampling.BILINEAR)
+        rgba = ImageOps.exif_transpose(source).convert("RGBA")
+        matte = Image.new("RGBA", rgba.size, "black" if ground == "dark" else "white")
+        im = Image.alpha_composite(matte, rgba).convert("RGB").resize((96, 96), Image.Resampling.BILINEAR)
     buf = im.tobytes()
     oklch_px = [
         rgb01_to_oklch(buf[i] / 255.0, buf[i + 1] / 255.0, buf[i + 2] / 255.0)
         for i in range(0, len(buf), 3)
     ]
     n_total = len(oklch_px)
+    if mood == "auto":
+        mood = image_mood(oklch_px)
 
     # 1. Detect Ground Undertone & Polarity
     undertone_h: float | None = None
@@ -576,6 +670,8 @@ def derive_from_image(
         dark_frac = sum(1 for L, _, _ in oklch_px if L < 0.33) / n_total
         if dark_frac > 0.62:
             chosen_ground = "dark"
+        elif mood == "vivid":
+            chosen_ground = "pure"
         else:
             crisp_neutrals = [(L, C, H) for L, C, H in oklch_px if L > 0.68 and C < 0.018]
             light_neutrals = [(L, C, H) for L, C, H in oklch_px if L > 0.72 and C < 0.042]
@@ -604,7 +700,7 @@ def derive_from_image(
     bin_pixels: list[list[tuple[float, float, float]]] = [[] for _ in range(n_bins)]
 
     for L, C, H in oklch_px:
-        if C >= 0.032 and 0.16 <= L <= 0.90:
+        if C >= (.025 if mood == "pastel" else .032) and .16 <= L <= (.98 if mood in ("pastel", "vivid") else .90):
             b_idx = int((H % 360.0) // bin_w) % n_bins
             # Weight balances area with moderate chroma preference
             weights[b_idx] += (C ** 0.75)
@@ -621,7 +717,7 @@ def derive_from_image(
             ground_undertone_hue=undertone_h,
             name_zh=name_zh or f"影像取色｜{path.stem}",
         )
-        theme["derivation"]["source_image"] = str(path)
+        theme["derivation"]["source_image"] = path.name
         return theme
 
     # Circular 3-tap smoothing so clusters straddling a bin boundary aren't split
@@ -657,7 +753,8 @@ def derive_from_image(
     if b2 is None or smoothed[b2] < 0.07 * smoothed[b1]:
         theme = derive_palette(
             h1,
-            relation="tonal_signal",
+            # A bright product on white is the actual subject, not a gray structural tint.
+            relation="adjacent" if mood in ("vivid", "pastel") else "tonal_signal",
             ground=chosen_ground,
             mood=mood,
             hero_style=hero_style,
@@ -698,7 +795,7 @@ def derive_from_image(
             name_zh=name_zh or f"影像推導｜{path.stem}",
         )
 
-    theme["derivation"]["source_image"] = str(path)
+    theme["derivation"]["source_image"] = path.name
     return theme
 
 
@@ -750,7 +847,7 @@ def resolve_theme(spec: str, themes_path: Path | None = None) -> dict[str, Any]:
 def run_self_test() -> None:
     grounds = ("pure", "paper", "washi", "dark")
     relations = ("complement", "adjacent", "split_triad", "tonal_signal")
-    moods = ("mineral", "crisp")
+    moods = tuple(MOODS)
     hues = (35.0, 99.0, 155.0, 205.0, 252.0, 325.0)
     tested = 0
     for g in grounds:
@@ -761,7 +858,7 @@ def run_self_test() -> None:
                     verify_palette(t)
                     for key, (target_l, _) in FILL_TONES.items():
                         fill = t["fills"][key]
-                        if abs(hex_to_oklch(fill["fill"])[0] - target_l) > .005:
+                        if m in ("mineral", "crisp") and abs(hex_to_oklch(fill["fill"])[0] - target_l) > .005:
                             raise ValueError(f"Fill lost its target lightness: {fill}")
                         if fill["contrast"] != round(contrast_ratio(fill["ink"], fill["fill"]), 2):
                             raise ValueError(f"Incorrect fill contrast: {fill}")
@@ -775,7 +872,7 @@ def run_self_test() -> None:
                         if abs(hue_diff(h, h_accent)) != 180.0:
                             raise ValueError(f"Expected opposing hues: {h}° and {h_accent}°")
                     tested += 1
-    print(f"[PASS] Verified {tested} generated OKLCH palettes across 4 grounds x 4 relations x 2 moods x 6 hues.")
+    print(f"[PASS] Verified {tested} generated OKLCH palettes across 4 grounds x 4 relations x 4 moods x 6 hues.")
 
 
 def _format_summary(theme: dict[str, Any]) -> str:
@@ -799,6 +896,10 @@ def _format_summary(theme: dict[str, Any]) -> str:
         f"accent={c['accent']} ({contrast_ratio(c['accent'], c['bg']):.1f}:1)",
         f"Series   : {' '.join(theme['data_palette'])}  (baseline {theme['baseline_muted']})",
     ])
+    if "fills_by_role" in theme:
+        for role, tones in theme["fills_by_role"].items():
+            lines.append(f"{role:9}: ink={c[role+'_ink']} display={c[role+'_display']} decor={c[role+'_decor']} "
+                         f"mid={tones['mid']['fill']} on-fill={tones['mid']['ink']}")
     return "\n".join(lines)
 
 
@@ -816,14 +917,14 @@ def main() -> None:
         "--ground",
         default="auto",
         choices=["auto", "paper", "washi", "pure", "dark"],
-        help="Canvas undertone & polarity ('auto' detects from image or defaults to 'paper')",
+        help="Canvas undertone & polarity ('auto' detects from image, else pure for vivid, paper for others)",
     )
-    ap.add_argument("--mood", default="mineral", choices=["mineral", "crisp"], help="Chroma guardrail profile")
+    ap.add_argument("--mood", default="auto", choices=["auto", *MOODS], help="Chroma guardrail profile")
     ap.add_argument("--hero-style", default="auto", choices=["auto", "soft", "solid"])
     ap.add_argument("--name", default=None, help="Optional Chinese display title")
     ap.add_argument("--from-image", type=Path, default=None, help="Derive palette from a reference image")
     ap.add_argument("--resolve", default=None, help="Resolve archetype, formula string, or legacy ID")
-    ap.add_argument("--self-test", action="store_true", help="Run exhaustive WCAG self-test across 192 combinations")
+    ap.add_argument("--self-test", action="store_true", help="Run exhaustive WCAG self-test across all modes")
     ap.add_argument("--json", action="store_true", help="Print full theme JSON")
     args = ap.parse_args()
 
@@ -842,12 +943,13 @@ def main() -> None:
             name_zh=args.name,
         )
     else:
-        g = "paper" if args.ground == "auto" else args.ground
+        mode = "mineral" if args.mood == "auto" else args.mood
+        g = ("pure" if mode == "vivid" else "paper") if args.ground == "auto" else args.ground
         theme = derive_palette(
             args.hue,
             relation=args.relation,
             ground=g,
-            mood=args.mood,
+            mood=mode,
             accent_hue=args.accent_hue,
             hero_style=args.hero_style,
             name_zh=args.name,

@@ -6,7 +6,7 @@ import json
 from PIL import Image
 from editorial_layout import Grid, crop_window, fit_picture
 from layout_engine import CANVAS_W as W, CANVAS_H as H, Rect, slide_safe_rect
-from palette_engine import derive_palette
+from palette_engine import browser_core, derive_palette
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / ".agents/skills/ppt-design/assets"
@@ -77,8 +77,8 @@ def build():
                    photos={k: "data:image/jpeg;base64," + base64.b64encode(
                        (ASSETS / (k + ".jpg")).read_bytes()).decode("ascii") for k in IMAGES})
     html = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
-    for marker, filename in [("__PALETTE_CORE__", "palette_core.js"),
-                             ("__GRADIENT__", "gradient_studio.js"),
+    html = html.replace("__PALETTE_CORE__", browser_core())
+    for marker, filename in [("__GRADIENT__", "gradient_studio.js"),
                              ("__COLOR_STUDIO__", "color_studio.js")]:
         html = html.replace(marker, Path(__file__).with_name(filename).read_text(encoding="utf-8"))
     dest = ROOT / "labs/editorial_preview.html"

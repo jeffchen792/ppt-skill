@@ -26,7 +26,13 @@
 
 ## 離線實驗室
 
-下載專案後，用瀏覽器開啟下列 HTML 即可操作。
+**[下載四種配色模式比較工具](labs/moods.html?raw=true)**，用瀏覽器開啟。挑一個主色，固定版面比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。點色碼可複製，選「存圖」下載 SVG，選「色票」下載 JSON。
+
+[<img src="docs/showcase/moods-citrus.png" width="49%" alt="柑橘市集，暖紙白與萊姆綠的四種配色">](docs/showcase/moods-citrus.png) [<img src="docs/showcase/moods-street.png" width="49%" alt="街頭穿搭，紅色底塊搭配自動調整的文字色">](docs/showcase/moods-street.png)
+
+[看深色版黑膠夜](docs/showcase/moods-music.png) · [配色方法與程式介面](.agents/skills/ppt-design/references/palette-engine.md)
+
+也可以下載以下 HTML，直接在瀏覽器操作。
 
 - [日雜編排與漸層](labs/editorial_preview.html) · 固定照片，比較不同裁切、標題位置與配色。[看編排預覽](labs/editorial_overview.png)
 - [配色與 Liquid Glass](labs/palette_preview.html) · 拖入照片取色，試配 OKLCH 色票與玻璃效果。
@@ -41,6 +47,8 @@ python3 -m venv .venv
 ```
 
 用你的 AI 工具開啟整個 `ppt-skill` 資料夾，讓它能讀取設計指南、程式與配色設定。可以這樣提問。
+
+> 固定照片與文案，主色用萊姆綠。先比較鮮明高彩與礦物低彩，再挑一版做活動海報。
 
 > 用 ppt-design skill，幫我把這份研究筆記做成 8 頁簡報，標題寫判斷句、配色從我附的照片取色。
 

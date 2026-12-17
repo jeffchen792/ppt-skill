@@ -21,7 +21,7 @@
 
 ## 僅在維護範例時重建
 
-- `.venv/bin/python scripts/generate_templates.py --preview-only` 只重建[配色實驗室](../../../../labs/palette_preview.html)。
+- `.venv/bin/python scripts/generate_templates.py --preview-only` 重建[配色實驗室](../../../../labs/palette_preview.html)與[四種模式比較](../../../../labs/moods.html)。
 - `.venv/bin/python scripts/generate_templates.py --palettes-only --no-pdf` 重建配色實驗室，將 OKLCH 教學簡報存入 `output/generated-templates/`。
 - `.venv/bin/python scripts/generate_templates.py --no-pdf` 會在同一個目錄額外產生六份配色測試稿，不會改動精選作品。
 - `.venv/bin/python scripts/editorial_preview.py` 重建[日雜配色研究室](../../../../labs/editorial_preview.html)，包含[編排比較](../../../../labs/editorial_preview.html#layout)和[漸層背景](../../../../labs/editorial_preview.html#gradients)。

@@ -66,7 +66,7 @@ article{min-width:0}
 .slide .desc{font-size:2cqw;margin:1.4cqw 0;color:var(--text_secondary)}
 .cover{position:absolute;inset:0;display:grid;grid-template-columns:64% 36%}
 .cover section{padding:5.6cqw;display:flex;flex-direction:column;justify-content:space-between;font-size:2.1cqw;color:var(--text_secondary)}
-.cover h3{font-size:6.1cqw;color:var(--primary);line-height:1.25}
+.cover h3{font-size:6.1cqw;color:var(--primary_display,var(--primary));line-height:1.25}
 .cover strong{font-size:1.95cqw;color:var(--accent);font-weight:600}
 .cover aside{display:flex;flex-direction:column;justify-content:end;background:var(--hero_block);color:var(--hero_block_text);padding:4cqw;font:italic 11.5cqw/1 Palatino,serif;border-radius:0;border:none}
 .cover aside div{font:2.6cqw/1.4 "PingFang TC",sans-serif;margin:1cqw 0 2cqw}
@@ -132,6 +132,9 @@ summary{cursor:pointer;font-weight:650;margin-bottom:10px}
   #glassStudy .file-lbl { display:block; margin-bottom:8px; }
 }
 @media(min-width:1041px){ #glassStudy .file-lbl { display:none; } }
+.ramps{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:4px;margin:10px 0}
+.ramps button{display:block;width:100%;padding:9px 0;font-size:12px;background:none;border:none;line-height:1.6}
+.ramps button:hover{text-decoration:underline}
 </style>
 <main>
 <header>
@@ -142,6 +145,7 @@ summary{cursor:pointer;font-weight:650;margin-bottom:10px}
   <aside>
     <div class="ctrl-group">
       <div class="ctrl-label"><span>從照片自動推導色組</span><code id="imgStatus">OKLCH 取色</code></div>
+      <label style="font-size:12px"><input type="checkbox" id="lockPhoto"> 取色時保留目前底色與模式</label>
       <label class="file-lbl">上傳或拖入參考照片…<input id="imgInput" type="file" accept="image/*" hidden></label>
     </div>
 
@@ -239,10 +243,11 @@ summary{cursor:pointer;font-weight:650;margin-bottom:10px}
 <script>
 const ARCHETYPES = {"T01_Cold_Dark_Tech": {"case_id": "Case_B_Dark", "name_zh": "冷冽深色科技風", "name_en": "Midnight Steel-Ice Tech", "pairing_formula": "同色系深淺光影：午夜深墨藍底 × 煙燻毛玻璃 × 清冽冰川鋼藍（零雜色干擾）", "inspiration": "Pauline Stein Dark Keynote — Midnight Ink + Misty Steel-Ice Tonal Ramp", "sibling_theme": "T04_Engineering_Slate", "recommended_pages": ["科技／AI 簡報封面", "章節過場", "系統與模擬架構", "暗場演講主軸頁", "與 T04 搭配之深色呼吸頁"], "colors": {"bg": "#0B121C", "surface": "#121E2D", "surface_elevated": "#1A2B40", "hero_block": "#243B56", "hero_block_text": "#F4F7FB", "hero_block_text_secondary": "#B8CCE0", "sub_block": "#162436", "border": "#2B4058", "text_primary": "#F4F7FB", "text_secondary": "#A8BCD2", "text_muted": "#829BB6", "primary": "#7EB2DD", "secondary": "#9BC3E6", "accent": "#C8E1F7", "white_figure_plate": "#EFF3F8"}, "data_palette": ["#7EB2DD", "#E6A145", "#5EC4B6", "#CC79A7", "#C8E1F7", "#D55E00"], "baseline_muted": "#55697E", "archetype_role": "暗場深墨基準（與 T04 冰霧淺底互為明暗雙生）"}, "T02_Morandi_Editorial": {"case_id": "Case_A_Editorial", "name_zh": "清新文青莫蘭迪風", "name_en": "Sage & Terracotta Editorial", "pairing_formula": "冷暖色塊互襯：奶油燕麥與清透鼠尾草薄荷色塊 × 溫潤焦糖赤陶主角塊 ＋ 濃縮咖啡深黑字", "inspiration": "Anthropic / Sanzo Wada Editorial — Clean Pastel Sage Mint + Warm Terracotta Block + Crisp Espresso Ink", "sibling_theme": null, "recommended_pages": ["研究動機與故事線", "個人特質與面試自我介紹", "新創／產品概念提案", "跨領域科普分享", "反思與結語"], "colors": {"bg": "#F4F1EA", "surface": "#FCFBF7", "surface_tint": "#DCE6E0", "hero_block": "#D28560", "hero_block_text": "#1E1B18", "hero_block_text_secondary": "#2F2721", "sub_block": "#E2E1EC", "border": "#C9C4B8", "ink_hairline": "#2B2723", "text_primary": "#1E1B18", "text_secondary": "#49443E", "text_muted": "#5C564F", "primary": "#3D5A52", "secondary": "#4A665E", "accent": "#A14A28", "white_figure_plate": "#FCFBF7"}, "data_palette": ["#B85630", "#3D665C", "#5B6B82", "#C48B3F", "#846A8A", "#7A746B"], "baseline_muted": "#9C968C", "archetype_role": "暖紙人文基準（色塊與深墨分離、低彩度敘事）"}, "T03_Swiss_Academic": {"case_id": "Case_D_Academic", "name_zh": "學術極簡純白風", "name_en": "Swiss Academic Pure", "pairing_formula": "版面退讓法：零補丁純白紙感 × 單一學院深海藍錨點，將鮮明冷暖對決色 100% 留給實驗數據曲線", "inspiration": "Swiss Typographic Grid + Nature Methods Okabe-Ito Dual-Protagonist Data Focus", "sibling_theme": "T01_Cold_Dark_Tech", "recommended_pages": ["碩博口試與研討會主體", "大量白底期刊圖結果頁", "公式與理論推導", "多組機制權衡對照", "明亮會議室投影"], "colors": {"bg": "#FFFFFF", "surface": "#F6F8FA", "surface_tint": "#EDF1F6", "hero_block": "#163A5F", "hero_block_text": "#FFFFFF", "hero_block_text_secondary": "#C4D6E8", "sub_block": "#EEF3F8", "border": "#D0DAE5", "text_primary": "#14202E", "text_secondary": "#445568", "text_muted": "#56687A", "primary": "#163A5F", "secondary": "#00669E", "accent": "#B34116", "white_figure_plate": "#FFFFFF"}, "data_palette": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#CC79A7", "#56B4E9"], "baseline_muted": "#9AA5B1", "archetype_role": "純白學術基準（版面退場，色彩留給白底實驗圖與曲線）"}, "T04_Engineering_Slate": {"case_id": "Case_B_Light", "name_zh": "工程結構冷灰風", "name_en": "Ice-Mist & Charcoal Engineering", "pairing_formula": "同色系極限明暗對撞：冰霧灰白底 × 純白資訊卡 × 唯一午夜炭黑重點卡（無生鏽暗濁色）", "inspiration": "Pauline Stein Light Bento — Ice-Mist #EAEEF4 + Crisp White Cards + Deep Charcoal Anchor Block", "sibling_theme": "T01_Cold_Dark_Tech", "recommended_pages": ["CAE／熱流／半導體工程彙報", "系統規格與參數對照", "研發面試技術拆解", "與 T01 搭配之淺底內容頁"], "colors": {"bg": "#EAEEF4", "surface": "#FFFFFF", "surface_tint": "#DCE3EE", "hero_block": "#0E1622", "hero_block_text": "#F4F7FB", "hero_block_text_secondary": "#B6C8DC", "sub_block": "#E1E8F2", "border": "#C6D1DF", "text_primary": "#0F1722", "text_secondary": "#3F4E60", "text_muted": "#526275", "primary": "#244E73", "secondary": "#38678F", "accent": "#1B3F60", "white_figure_plate": "#FFFFFF"}, "data_palette": ["#244E73", "#C85220", "#2A8578", "#6B5B95", "#D9822B", "#4F6378"], "baseline_muted": "#94A3B4", "archetype_role": "冰霧工程基準（冷灰底＋純白卡＋唯一深炭黑重點卡）"}, "T05_Glassmorphic_Teal": {"case_id": "Case_C_Atmospheric", "name_zh": "深海毛玻璃風", "name_en": "Misty Pine-Teal & Champagne", "pairing_formula": "自然暗調微光法：深邃墨松青底 × 冰川薄霧青毛玻璃 × 發光奶油香檳白提亮（取代俗氣正黃）", "inspiration": "BLXR Editorial Luxury — Abyssal Pine-Teal + Misty Seafoam + Luminous Champagne Cream", "sibling_theme": "T03_Swiss_Academic", "recommended_pages": ["前沿能源／電池／材料科學主視覺", "品牌願景開場", "高質感毛玻璃步驟頁", "大型演講廳主題報告"], "colors": {"bg": "#0D1E23", "surface": "#152D34", "surface_elevated": "#1C3A42", "hero_block": "#2B5660", "hero_block_text": "#F4F6F1", "hero_block_text_secondary": "#C8DDDC", "sub_block": "#18333B", "border": "#335963", "text_primary": "#F4F6F1", "text_secondary": "#B2C8C9", "text_muted": "#8FACAF", "primary": "#88BFC0", "secondary": "#A7D0CF", "accent": "#EFE6CC", "white_figure_plate": "#EFF4F4"}, "data_palette": ["#88BFC0", "#EFE6CC", "#E08B6B", "#9AD1B3", "#C5A8D4", "#56B4E9"], "baseline_muted": "#52727A", "archetype_role": "暗場毛玻璃基準（半透明漸層卡＋微亮邊＋柔和深景）"}, "T06_Hardcore_Tech": {"case_id": "Case_E_Hardcore", "name_zh": "硬核科技風", "name_en": "Hardcore Tech Keynote", "pairing_formula": "消光控場＋單一電光點睛：90% 消光深炭黑灰階 × 10% 唯一高明度電光色（嚴禁三亮色混用）", "inspiration": "SpaceX Dark Focus Control + NVIDIA Asymmetric Bento Grid", "sibling_theme": null, "recommended_pages": ["硬體／晶片／HPC 效能發表", "非等分 Bento Grid 規格總覽", "演算法管線 HUD 架構", "關鍵倍數突破展示"], "colors": {"bg": "#0B0D10", "surface": "#14171C", "surface_elevated": "#1C2028", "hero_block": "#16232E", "hero_block_text": "#F5F7FA", "hero_block_text_secondary": "#B0BAC8", "sub_block": "#181C23", "border": "#2A303B", "text_primary": "#F5F7FA", "text_secondary": "#A2ABB8", "text_muted": "#7F8996", "primary": "#00D2FF", "secondary": "#E5E7EB", "accent": "#00D2FF", "alt_accents": ["#00D2FF", "#76B900", "#FF5500"], "white_figure_plate": "#F2F5F8"}, "data_palette": ["#00D2FF", "#F59E0B", "#E5E7EB", "#38BDF8", "#A2ABB8", "#5A6370"], "baseline_muted": "#525B68", "archetype_role": "消光硬核基準（90% 炭黑 Bento＋單一 10% 高明度信號色）"}};
 const DIAGRAMS = {"journal_pastel_blocks": {"description": "Top-journal scientific architecture & pipeline diagram palette (Small / Nature / CVPR style): high-lightness pastel fills + crisp same-hue dark strokes + pure ink text.", "canvas_bg": "#FFFFFF", "ink": "#181C22", "ink_muted": "#4F5864", "phase_bar": {"fill": "#C8DDEA", "stroke": "#33475B", "text": "#14202E"}, "containers": {"outer_cool": {"fill": "#EEF5FA", "stroke": "#8BA6BF", "dash": "6,4"}, "zoom_warm": {"fill": "#FCEEEB", "stroke": "#D68973", "dash": "6,4"}, "phase_frame": {"fill": "#FFFFFF", "stroke": "#2E3A47", "dash": ""}}, "roles": {"backbone": {"fill": "#DDEBF3", "fill_strong": "#96B2CA", "stroke": "#3B5E7D", "arrow": "#29557A"}, "hero_tunable": {"fill": "#F4D5D0", "fill_strong": "#E4A993", "stroke": "#B85C3C", "arrow": "#C85A32"}, "feature_mint": {"fill": "#C6F0EC", "fill_strong": "#DFF5DE", "stroke": "#387D73", "arrow": "#2E6E65"}, "transform_lilac": {"fill": "#F1CFED", "fill_strong": "#D7E1F1", "stroke": "#7A4F8A", "arrow": "#683F78"}, "compute_amber": {"fill": "#FAF0B6", "fill_strong": "#F5E273", "stroke": "#9E8022", "arrow": "#8F7118"}, "neutral_white": {"fill": "#FFFFFF", "fill_strong": "#F4F6F8", "stroke": "#2C3540", "arrow": "#2C3540"}}}, "biorender_pastel": {"description": "Soft creamy BioRender-inspired scientific diagram palette for slides & PPT Bridge: low-saturation pastel fills + gentle medium borders + crisp slate ink.", "ink": "#1E2D3D", "slate_anchor": {"fill": "#426384", "text": "#FFFFFF", "arrow": "#5C7894"}, "containers": {"dashed_cycle": {"fill": "#FFFFFF", "alpha_pct": 66, "stroke": "#8BA6BF", "label_fill": "#EFF5FA", "label_ink": "#2E587D"}, "mist_card": {"fill": "#F3F7FB", "stroke": "#94AFC7"}}, "roles": {"sky_process": {"fill": "#EAF3FA", "stroke": "#78A5C8", "ink": "#35688F", "arrow": "#647F99"}, "apricot_energy": {"fill": "#FCF1E8", "stroke": "#D49A73", "ink": "#995831", "arrow": "#C4845B"}, "sage_accept": {"fill": "#E8F4EE", "stroke": "#6CAD92", "badge": "#55967B", "ink": "#235C46", "arrow": "#6CAD92"}, "rose_reject": {"fill": "#FCEEED", "stroke": "#D48B8E", "badge": "#BF6F74", "ink": "#8F3F45", "arrow": "#C4777B"}, "lavender_ion": {"hi": "#DFC7FD", "mid": "#A472EA", "lo": "#7845BD", "stroke": "#6B3CB0"}}}, "biorender_molecular": {"description": "Soft BioRender-style materials, catalysis & molecular-pathway diagram palette: airy translucent-feel fills + clean medium strokes + crisp slate ink.", "ink": "#1E2D3D", "slate_anchor": {"fill": "#1D5668", "text": "#FFFFFF", "arrow": "#4A7787"}, "containers": {"dashed_cycle": {"fill": "#FFFFFF", "alpha_pct": 72, "stroke": "#7BA8B5", "label_fill": "#EBF6F8", "label_ink": "#1D5668"}, "mist_card": {"fill": "#F5FAFB", "stroke": "#9AC0CA"}}, "roles": {"aqua_host": {"fill": "#E5F3F5", "stroke": "#5B9AA8", "ink": "#195C70", "arrow": "#3F7F90"}, "coral_active": {"fill": "#FCECEB", "stroke": "#CF7873", "ink": "#9A332D", "arrow": "#AE433C"}, "mint_pathway": {"fill": "#E7F4EE", "stroke": "#5B9E83", "ink": "#205B45", "arrow": "#2A735C"}, "gold_energy": {"fill": "#FAF2E2", "stroke": "#C6954B", "ink": "#7A5212", "arrow": "#9E6414"}, "lilac_ion": {"fill": "#F1EDF8", "stroke": "#8E78B8", "ink": "#4E3875", "arrow": "#6B5296"}, "slate_frame": {"fill": "#F2F5F8", "stroke": "#7B8E9E", "ink": "#2C3E4F", "arrow": "#426384"}}}};
-const GRAMMAR = {"generator": "scripts/palette_engine.py", "principle": "Derive palettes from 4 functional slots x 4 OKLCH hue relations x 3 perceptual guardrails rather than memorizing static Txx IDs.", "slots": {"canvas": "75–85% area: bg + subtle surface/tint (delta L ~ 3–5%, C \u003c= 0.015 on light, \u003c= 0.030 on dark)", "ink": "10–15% area: text_primary (>= 7.0:1) + text_secondary/muted (>= 4.5:1) carrying subtle ground undertone", "primary": "5–10% area: calm structural hue (mineral C ~ 0.055–0.090, crisp C ~ 0.085–0.130, >= 4.5:1)", "accent": "2–5% area: single focal anchor hue (mineral C ~ 0.095–0.130, crisp C ~ 0.125–0.160, >= 4.5:1)"}, "grounds": {"pure": "純白退場底 (#FFFFFF) — 白底論文圖 >= 30% 或明亮教室投影", "paper": "暖紙人文底 (L~0.968, C~0.011, H~82°) — 人文敘事、空間生活、溫暖閱讀感", "washi": "冷和紙／霧灰底 (L~0.956, C~0.007, H~116°/235°) — 建築工藝、工程拆解、冷靜俐落襯底", "dark": "暗場深墨底 (L~0.185, C~0.022, H=primary) — 大型演講廳、暗場發表、封面與章節呼吸頁"}, "relations": {"complement": {"delta_h_deg": "150–180", "when_to_use": "單一明確結論或雙極對比（如冷藍／松青 ↔ 赭石／赤陶，或苔綠 ↔ 酒紅）"}, "adjacent": {"delta_h_deg": "35–55", "when_to_use": "自然材質與空間連貫感，靠同象限冷暖微差拉出層次（如和室鶯茶黃綠 98° × 飴色漆木 50°）"}, "split_triad": {"delta_h_deg": "+150 / +210", "when_to_use": "兩組機制對決加一組基準，或三個並列類別同時上場"}, "tonal_signal": {"delta_h_deg": "monochrome + 1 signal", "when_to_use": "極簡工程與工藝肌理：主結構鎖同色深淺或無彩色，僅留 3% 單一信號色定錨"}}, "guardrails": {"chroma_asymmetry": "Never pit two high-chroma colors at large equal area; keep Canvas ultra-low C, Primary restrained, and Accent punchiest at smallest area.", "min_projected_text_contrast": 7.0, "min_ui_and_series_contrast": 4.5, "min_baseline_contrast": 3.0}};
+const GRAMMAR = {"generator": "scripts/palette_engine.py", "principle": "Derive palettes from 4 functional slots x 4 OKLCH hue relations x 3 perceptual guardrails rather than memorizing static Txx IDs.", "slots": {"canvas": "75–85% area: bg + subtle surface/tint (delta L ~ 3–5%, C \u003c= 0.015 on light, \u003c= 0.030 on dark)", "ink": "10–15% area: text_primary (>= 7.0:1) + text_secondary/muted (>= 4.5:1) carrying subtle ground undertone", "primary": "5–10% area: calm structural hue (mineral C ~ 0.055–0.090, crisp C ~ 0.085–0.130, >= 4.5:1)", "accent": "2–5% area: single focal anchor hue (mineral C ~ 0.095–0.130, crisp C ~ 0.125–0.160, >= 4.5:1)"}, "grounds": {"pure": "純白退場底 (#FFFFFF) — 白底論文圖 >= 30% 或明亮教室投影", "paper": "暖紙人文底 (L~0.968, C~0.011, H~82°) — 人文敘事、空間生活、溫暖閱讀感", "washi": "冷和紙／霧灰底 (L~0.956, C~0.007, H~116°/235°) — 建築工藝、工程拆解、冷靜俐落襯底", "dark": "暗場深墨底 (L~0.185, C~0.022, H=primary) — 大型演講廳、暗場發表、封面與章節呼吸頁"}, "relations": {"complement": {"delta_h_deg": "150–180", "when_to_use": "單一明確結論或雙極對比（如冷藍／松青 ↔ 赭石／赤陶，或苔綠 ↔ 酒紅）"}, "adjacent": {"delta_h_deg": "35–55", "when_to_use": "自然材質與空間連貫感，靠同象限冷暖微差拉出層次（如和室鶯茶黃綠 98° × 飴色漆木 50°）"}, "split_triad": {"delta_h_deg": "+150 / +210", "when_to_use": "兩組機制對決加一組基準，或三個並列類別同時上場"}, "tonal_signal": {"delta_h_deg": "monochrome + 1 signal", "when_to_use": "極簡工程與工藝肌理：主結構鎖同色深淺或無彩色，僅留 3% 單一信號色定錨"}}, "moods": {"mineral": {"label": "礦物低彩", "paint_L": 0.665, "paint_C": 0.071, "display_C": 0.08, "display_min": 4.5, "mid_L": 0.57, "surface": "tonal"}, "crisp": {"label": "清晰對比", "paint_L": 0.585, "paint_C": 0.145, "display_C": 0.13, "display_min": 4.5, "mid_L": 0.62, "surface": "neutral_cards"}, "vivid": {"label": "鮮明高彩", "paint_L": 0.665, "yellow_lift": 0.225, "paint_C": 0.235, "display_C": 0.22, "display_min": 3, "mid_L": 0.65, "surface": "neutral_cards"}, "pastel": {"label": "柔和粉彩", "paint_L": 0.874, "paint_C": 0.082, "display_C": 0.075, "display_min": 4.5, "mid_L": 0.733, "surface": "multi_hue_fills"}}, "guardrails": {"chroma_asymmetry": "Never pit two high-chroma colors at large equal area; keep Canvas ultra-low C, Primary restrained, and Accent punchiest at smallest area.", "min_projected_text_contrast": 7.0, "min_ui_and_series_contrast": 4.5, "min_baseline_contrast": 3.0}};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
+const moodProfiles = {"mineral": {"label": "礦物低彩", "paint_L": 0.665, "paint_C": 0.071, "display_C": 0.08, "display_min": 4.5, "mid_L": 0.57, "surface": "tonal"}, "crisp": {"label": "清晰對比", "paint_L": 0.585, "paint_C": 0.145, "display_C": 0.13, "display_min": 4.5, "mid_L": 0.62, "surface": "neutral_cards"}, "vivid": {"label": "鮮明高彩", "paint_L": 0.665, "yellow_lift": 0.225, "paint_C": 0.235, "display_C": 0.22, "display_min": 3, "mid_L": 0.65, "surface": "neutral_cards"}, "pastel": {"label": "柔和粉彩", "paint_L": 0.874, "paint_C": 0.082, "display_C": 0.075, "display_min": 4.5, "mid_L": 0.733, "surface": "multi_hue_fills"}};
 // --- Exact OKLCH <-> sRGB & WCAG Calibration (mirrors scripts/palette_engine.py) ---
 const s2l = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const l2s = c => { c = Math.max(0, Math.min(1, c)); return c <= .0031308 ? 12.92 * c : 1.055 * (c ** (1 / 2.4)) - .055; };
@@ -342,6 +347,53 @@ function toneGrid(container,pick){
   }
 }
 
+function safePair(L, C, H) {
+  const raw = oklch2hex(L,C,H);
+  const inks = ['#151513','#FFFFFF'];
+  let fill = raw, ink = contrast(raw,inks[0]) >= contrast(raw,inks[1]) ? inks[0] : inks[1];
+  if (contrast(raw,ink) < 7) {
+    const options = inks.map(i => {
+      const color = calibrate(L,C,H,[i],7,i==='#FFFFFF');
+      return {fill:color, ink:i, distance:Math.abs(rgb2oklch(...hex2rgb(color))[0]-L)};
+    });
+    ({fill,ink} = options.sort((a,b)=>a.distance-b.distance)[0]);
+  }
+  return {fill, ink, contrast:+contrast(fill,ink).toFixed(2)};
+}
+
+function rolePaints(colors, profile, hues, surfaces, dark, tonal, split) {
+  const matrix = {};
+  for(const [role,h] of Object.entries(hues)) {
+    const muted = role==='secondary' && split && profile.display_min===3;
+    const scale = muted || (tonal && role!=='accent') ? .32 : 1;
+    const c = profile.paint_C*scale;
+    const lift = (profile.yellow_lift || 0)*Math.max(0,Math.cos((h-104)*Math.PI/180));
+    const light = muted ? .90 : profile.paint_L+lift;
+    colors[role+'_ink'] = role==='secondary'
+      ? calibrate(dark?.80:.46,Math.min(.12,c),h,surfaces,4.5,!dark) : colors[role];
+    colors[role+'_display'] = calibrate(dark?.82:light,profile.display_C*scale,h,surfaces,profile.display_min,!dark);
+    colors[role+'_decor'] = oklch2hex(light,c,h);
+    const levels = [.955,.875,.805,profile.mid_L,.345], weights=[.24,.55,.85,.90,.80];
+    matrix[role] = Object.fromEntries(Object.keys(fillTones).map((tone,i)=>
+      [tone,safePair(levels[i],c*weights[i],h)]));
+  }
+  return matrix;
+}
+
+function imageMood(px) {
+  const neutral = px.filter(([l,c])=>c<.02 && (l>.94 || l<.22)).length/px.length;
+  const fg = px.filter(([l,c])=>c>=.025 && l>=.16 && l<=.98);
+  if(fg.length < px.length*.005) return 'mineral';
+  if(neutral>.65 && fg.filter(p=>p[1]>.16).length>=fg.length*.10) return 'vivid';
+  const median = i => {
+    const v = fg.map(p=>p[i]).sort((a,b)=>a-b), n=v.length;
+    return (v[Math.floor(n/2)] + v[Math.floor((n-1)/2)])/2;
+  };
+  const chroma=median(1);
+  if(median(0)>.62 && chroma<.10) return 'pastel';
+  return chroma>.105 ? 'crisp' : 'mineral';
+}
+
 function derivePalette(st){
   const pH = ((st.hue % 360) + 360) % 360;
   let accH, thirdH, relText;
@@ -365,14 +417,17 @@ function derivePalette(st){
   }
   const isTonal = st.relation === 'tonal_signal', isDark = st.ground === 'dark';
   let priC = st.mood === 'mineral' ? (isTonal ? .036 : .072) : (isTonal ? .048 : .112);
-  if (st.seedHex && !isTonal) {
+  if (st.seedHex && !isTonal && ['mineral','crisp'].includes(st.mood)) {
     const [, seedChroma] = rgb2oklch(...hex2rgb(st.seedHex));
     const [minChroma, maxChroma] = st.mood === 'mineral' ? [.052, .092] : [.082, .132];
     priC = Math.max(minChroma, Math.min(maxChroma, seedChroma));
   }
-  const accC = st.mood === 'mineral' ? (isTonal ? .122 : .116) : .148;
-  const thirdC = st.mood === 'mineral' ? .088 : .118;
-  const solidHero = isDark || st.heroStyle === 'solid';
+  let accC = st.mood === 'mineral' ? (isTonal ? .122 : .116) : .148;
+  let thirdC = st.mood === 'mineral' ? .088 : .118;
+  if(st.mood==='vivid') [priC,accC,thirdC]=[isTonal?.05:.14,.185,.072];
+  if(st.mood==='pastel') [priC,accC,thirdC]=[isTonal?.034:.064,.095,.067];
+  const solidHero = isDark || st.heroStyle === 'solid' ||
+    ((!st.heroStyle || st.heroStyle==='auto') && st.mood==='crisp' && st.ground==='pure');
 
   let uH = pH, bg, surface, tint, sub, border, plate, gLabel;
   if(st.ground === 'pure'){
@@ -428,12 +483,26 @@ function derivePalette(st){
   const extras = extraSeriesHues(pH, accH, thirdH).map(eh => calibrate(isDark?.78:.46, st.mood==='mineral'?.085:.115, eh, [bg,surface], 4.55, !isDark));
   const colors = {bg,surface,hero_block,hero_block_text,hero_block_text_secondary,sub_block:sub,border,text_primary,text_secondary,text_muted,primary,secondary,accent,white_figure_plate:plate};
   if(isDark) colors.surface_elevated = tint; else colors.surface_tint = tint;
-  const moodZh = st.mood==='mineral'?'礦物低彩':'清晰對比';
+  const profile=moodProfiles[st.mood], moodZh=profile.label;
+  let secondaryH=isTonal ? pH : thirdH;
+  if(st.relation==='adjacent') secondaryH=(pH-hDiff(pH,accH)+360)%360;
+  const hues={primary:pH,secondary:secondaryH,accent:accH};
+  const matrix=rolePaints(colors,profile,hues,surfs,isDark,isTonal,st.relation==='split_triad');
+  const legacy=st.mood==='mineral'||st.mood==='crisp';
+  const fills=legacy ? deriveFills(pH,accH,isTonal,st.mood==='crisp') :
+    Object.fromEntries(Object.entries(matrix.primary).map(([k,v])=>[k,{...v,accent:matrix.accent[k].fill}]));
+  if(!legacy && !solidHero) {
+    const tile=matrix.primary[st.mood==='pastel'?'pastel':'sun'];
+    Object.assign(colors,{hero_block:tile.fill,hero_block_text:tile.ink,hero_block_text_secondary:tile.ink});
+  }
   return {
     name_zh: st.title || `${gLabel}｜${relText.split('（')[0]}（${moodZh}）`,
     pairing_formula: `${gLabel} × ${relText} × ${moodZh}護欄`,
     colors,
-    fills: deriveFills(pH,accH,isTonal,st.mood==='crisp'),
+    fills, fills_by_role:matrix,
+    derivation:{seed_hex:st.seedHex||undefined,ground:st.ground,relation:st.relation,mood:st.mood,surface_strategy:profile.surface,
+      hero_style:solidHero?'solid':'soft',display_min:profile.display_min,primary_hue_deg:pH,
+      accent_hue_deg:accH,secondary_hue_deg:secondaryH,third_hue_deg:thirdH},
     data_palette: [primary, accent, third, ...extras],
     baseline_muted,
     cli: `.venv/bin/python scripts/palette_engine.py --ground ${st.ground} --relation ${st.relation} --hue ${st.seedHex ? "'" + st.seedHex + "'" : pH}${st.accentOverride != null ? ' --accent-hue ' + accH : ''} --mood ${st.mood} --hero-style ${solidHero?'solid':'soft'}`
@@ -495,6 +564,18 @@ function chipGrid(items){
   return '<div class="chips">' + items.map(([n,col])=>`<button data-copy="${col}"><i style="background:${col}"></i>${esc(n)}<code>${col}</code></button>`).join('') + '</div>';
 }
 
+function rolesPanel(t){
+  if(!t.fills_by_role) return '';
+  const labels={primary:'主色',secondary:'輔色',accent:'焦點'};
+  return '<details open><summary>三組配色 · 點色塊複製底色，點色碼複製文字色</summary>'+
+    Object.entries(t.fills_by_role).map(([role,ramp])=>{
+      const c=t.colors;
+      const titles=chipGrid([['小字',c[role+'_ink']],['大標',c[role+'_display']],['裝飾',c[role+'_decor']]]);
+      const chips=Object.entries(ramp).map(([k,v])=>
+        `<div><button style="background:${v.fill};color:${v.ink}" data-copy="${v.fill}">${toneNames[k]}<br>${v.fill}</button><button data-copy="${v.ink}">${v.ink}<br>${v.contrast}∶1</button></div>`).join('');
+      return `<h4>${labels[role]}</h4>${titles}<div class="ramps">${chips}</div>`;
+    }).join('')+'</details>';
+}
 function cardHtml(t, tagLabel){
   const c = t.colors;
   const roles = [['底色 bg',c.bg],['卡片 surface',c.surface],['主墨色 ink',c.text_primary],['結構主色',c.primary],['唯一焦點',c.accent],['重點色塊',c.hero_block],['色塊文字',c.hero_block_text]];
@@ -509,13 +590,13 @@ function cardHtml(t, tagLabel){
       <span class="badge">色塊字/色塊 ${contrast(c.hero_block_text,c.hero_block).toFixed(1)}:1</span>
     </div>
     ${chipGrid(roles)}
-    ${t.fills ? '<details open><summary>大面積用色 · 不用作白底文字</summary>'+chipGrid(Object.entries(t.fills).map(([k,v])=>[toneNames[k],v.fill]))+'</details>' : ''}
+    ${rolesPanel(t)}
     <details><summary>圖表 6 序列與輔助色</summary>${chipGrid(t.data_palette.map((col,i)=>['序列 '+(i+1),col]))}</details>
   </article>`;
 }
 
 function render(){
-  $('#metaCount').textContent = `4 種配對邏輯 × 4 種底色場域 · ${Object.keys(ARCHETYPES).length} 組底層版面基準 · ${Object.keys(DIAGRAMS).length} 組科研框圖色組`;
+  $('#metaCount').textContent = `4 種模式 × 4 種配對 × 4 種底色 · ${Object.keys(ARCHETYPES).length} 組底層版面基準 · ${Object.keys(DIAGRAMS).length} 組科研框圖色組`;
   $('#groundCode').textContent = state.ground;
   $('#hueCode').textContent = Math.round(state.hue) + '°' + (state.accentOverride!=null ? ` → ${Math.round(state.accentOverride)}°` : '');
   $('#relCode').textContent = state.relation;
@@ -526,7 +607,7 @@ function render(){
 
   renderSeg('#groundSeg', [['paper','暖紙人文'],['washi','冷和紙／霧'],['pure','純白退場'],['dark','暗場深墨']], state.ground, v=>{activeArchetype=null;state.ground=v;state.title=null;state.undertone=null;render();});
   renderSeg('#relSeg', [['complement','冷暖互補'],['adjacent','鄰近色溫'],['split_triad','分裂三角'],['tonal_signal','單一信號']], state.relation, v=>{activeArchetype=null;state.relation=v;state.accentOverride=null;state.title=null;render();});
-  renderSeg('#moodSeg', [['mineral','礦物低彩'],['crisp','清晰對比']], state.mood, v=>{activeArchetype=null;state.mood=v;state.title=null;render();});
+  renderSeg('#moodSeg', Object.entries(moodProfiles).map(([key,p])=>[key,p.label]), state.mood, v=>{activeArchetype=null;state.mood=v;state.title=null;render();});
   renderSeg('#heroSeg', [['soft','柔和襯塊'],['solid','深色重點塊']], state.heroStyle, v=>{activeArchetype=null;state.heroStyle=v;state.title=null;render();});
   renderSeg('#modes', [['0','封面'],['1','數據'],['2','表格'],['3','同色實驗'],['4','Liquid Glass']], String(slideMode), v=>{
     slideMode = Number(v);
@@ -581,7 +662,7 @@ $('#applyHex').onclick = () => {
   const hex = v.startsWith('#') ? v : '#'+v;
   const [,C,H] = rgb2oklch(...hex2rgb(hex));
   activeArchetype = null;
-  state.hue = H; state.seedHex = hex.toUpperCase(); state.accentOverride = null; state.mood = C > .105 ? 'crisp' : 'mineral'; state.title = `自訂種子 ${hex.toUpperCase()}`;
+  state.hue = H; state.seedHex = hex.toUpperCase(); state.accentOverride = null; state.title = `自訂種子 ${hex.toUpperCase()}`;
   render();
 };
 $('#grayPreview').onclick = () => {
@@ -592,7 +673,7 @@ $('#lockCompare').onclick = () => { lockedTheme = lockedTheme ? null : currentTh
 $('#copyCli').onclick = () => copyText(currentTheme().cli, 'Python 推導指令');
 $('#copyJson').onclick = () => {
   const t = currentTheme();
-  copyText(JSON.stringify({name_zh:t.name_zh,pairing_formula:t.pairing_formula,colors:t.colors,fills:t.fills,data_palette:t.data_palette,baseline_muted:t.baseline_muted}, null, 2), 'JSON 色票');
+  copyText(JSON.stringify({name_zh:t.name_zh,pairing_formula:t.pairing_formula,colors:t.colors,fills:t.fills,fills_by_role:t.fills_by_role,derivation:t.derivation,data_palette:t.data_palette,baseline_muted:t.baseline_muted}, null, 2), 'JSON 色票');
 };
 
 // Offline browser photo extraction in OKLCH
@@ -610,17 +691,31 @@ function readPhoto(file) {
   const url = URL.createObjectURL(file);
   const img = new Image();
   img.onload = () => {
-    const cv = document.createElement('canvas'); cv.width = 84; cv.height = 84;
-    const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0, 84, 84);
-    const d = ctx.getImageData(0,0,84,84).data;
+    const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
+    const ctx = cv.getContext('2d'); const lock=$('#lockPhoto').checked;
+    ctx.fillStyle=lock && state.ground==='dark'?'black':'white';
+    ctx.fillRect(0,0,96,96);ctx.drawImage(img,0,0,96,96);
+    const d = ctx.getImageData(0,0,96,96).data;
     const px = [];
     for(let i=0;i<d.length;i+=4) px.push(rgb2oklch(d[i]/255, d[i+1]/255, d[i+2]/255));
     const darkFrac = px.filter(p=>p[0]<.33).length / px.length;
     const crispN = px.filter(p=>p[0]>.68 && p[1]<.018);
-    let ground = darkFrac > .62 ? 'dark' : (crispN.length/px.length >= .045 ? 'washi' : 'paper');
+    const mood=lock ? state.mood : imageMood(px);
+    let ground=lock ? state.ground : darkFrac>.62 ? 'dark' : mood==='vivid' ? 'pure' : 'paper';
+    let undertone=null;
+    if(!lock && ground==='paper'){
+      const crisp=crispN.length/px.length>=.045;
+      const neutrals=crisp?crispN:px.filter(([l,c])=>l>.72 && c<.042);
+      if(neutrals.length){
+        let x=0,y=0,total=0;
+        for(const [,c,h] of neutrals){x+=c*Math.cos(h*Math.PI/180);y+=c*Math.sin(h*Math.PI/180);total+=c}
+        undertone=Math.hypot(x,y)>1e-5?(Math.atan2(y,x)*180/Math.PI+360)%360:(crisp?116:85);
+        if(crisp || total/neutrals.length<.014 || (undertone>=100 && undertone<=275))ground='washi';
+      }
+    }
     const bins = Array(24).fill(0), pts = Array.from({length:24},()=>[]);
     for(const p of px){
-      if(p[1]>=.032 && p[0]>=.16 && p[0]<=.90){
+      if(p[1]>=(mood==='pastel'?.025:.032) && p[0]>=.16 && p[0]<=(['pastel','vivid'].includes(mood)?.98:.90)){
         const bi = Math.floor((p[2]%360)/15)%24;
         bins[bi] += p[1]**.75; pts[bi].push(p);
       }
@@ -638,14 +733,15 @@ function readPhoto(file) {
     const cands = sm.map((w,i)=>[w,i]).filter(([,i])=>Math.abs(hDiff(h1,i*15+7.5))>=32).sort((a,b)=>b[0]-a[0]);
     activeArchetype = null;
     if(!cands.length || sm[b1] === 0 || cands[0][0] < .07*sm[b1]){
-      state = {title:`照片推導｜${file.name}`, ground, hue:sm[b1] === 0 ? 245 : h1, accentOverride:null, relation:'tonal_signal', mood:'mineral', heroStyle:ground==='dark'?'solid':'soft'};
+      state = {title:`照片推導｜${file.name}`, ground, hue:sm[b1] === 0 ? 245 : h1, accentOverride:null, relation:sm[b1] && ['vivid','pastel'].includes(mood)?'adjacent':'tonal_signal', mood, undertone, heroStyle:ground==='dark'?'solid':'soft'};
     } else {
       const [h2,cnt2,c2] = stats(cands[0][1]);
-      let pH=h1, aH=h2;
-      if((cnt2>cnt1*1.15 && c1>c2*1.15) || (c1>c2*1.35 && cnt2>=cnt1*.45)){ pH=h2; aH=h1; }
+      let pH=h1, aH=h2, chroma=c1;
+      if((cnt2>cnt1*1.15 && c1>c2*1.15) || (c1>c2*1.35 && cnt2>=cnt1*.45)){ pH=h2; aH=h1; chroma=c2; }
       const sep = Math.abs(hDiff(pH,aH));
       const rel = sep<=80 ? 'adjacent' : (sep>=135 ? 'complement' : 'split_triad');
-      state = {title:`照片推導｜${file.name}`, ground, hue:pH, accentOverride:aH, relation:rel, mood:'mineral', heroStyle:ground==='dark'?'solid':'soft'};
+      const seedHex=oklch2hex(.55,chroma,pH);
+      state = {title:`照片推導｜${file.name}`, ground, undertone, seedHex, hue:rgb2oklch(...hex2rgb(seedHex))[2], accentOverride:aH, relation:rel, mood, heroStyle:ground==='dark'?'solid':'soft'};
     }
     glassDemo.setPhoto(img);
     $('#imgStatus').textContent = file.name.slice(0,14);

@@ -17,7 +17,7 @@ from generate_templates import (
     set_slide_bg,
 )
 from layout_engine import VStack, content_rect, slide_safe_rect
-from palette_engine import contrast_ratio, derive_palette, hex_to_oklch
+from palette_engine import browser_core, contrast_ratio, derive_palette, hex_to_oklch
 from pptx_helpers import (
     MSO_ANCHOR,
     add_rule_in,
@@ -400,10 +400,16 @@ def write_preview(
     gram_json = json.dumps(pairing_grammar or {}, ensure_ascii=False).replace("<", r"\u003c")
     html = (
         source.read_text(encoding="utf-8")
-        .replace("__PALETTE_CORE__", source.with_name("palette_core.js").read_text(encoding="utf-8"))
+        .replace("__PALETTE_CORE__", browser_core())
         .replace("__GLASS_DEMO__", glass_js.replace("__GLASS_IMAGE__", room_data))
         .replace("__THEMES__", themes_json)
         .replace("__DIAGRAMS__", diag_json)
         .replace("__GRAMMAR__", gram_json)
     )
     (out_dir / source.name).write_text(html, encoding="utf-8")
+    gallery = source.with_name("moods.html")
+    (out_dir / gallery.name).write_text(
+        gallery.read_text(encoding="utf-8").replace("__PALETTE_CORE__", browser_core())
+        .replace("__STREET_PHOTO__", base64.b64encode(room.with_name("rugby.jpg").read_bytes()).decode("ascii")),
+        encoding="utf-8",
+    )
