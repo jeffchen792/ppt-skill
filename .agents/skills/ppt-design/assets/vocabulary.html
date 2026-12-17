@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>設計語彙選樣｜海報、日雜與品牌</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c2826;background:#f8f7f2;font:16px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}
+main,header,.toolbar>div{width:min(1180px,92%);margin:auto}
+header{padding:45px 0 19px}header span,.code{font:bold 12px Arial;letter-spacing:.12em}h1{font-size:clamp(30px,4vw,50px);letter-spacing:.05em;margin:5px 0 6px}p{margin:0}header p,.source{color:#4f5a57}
+.toolbar{position:sticky;top:0;background:#f8f7f2;z-index:2;border-block:1px solid #d1d3c9}.toolbar>div{display:flex;align-items:center;gap:10px;padding:11px 0;flex-wrap:wrap}
+button,a{color:inherit;cursor:pointer}button{font:inherit;font-size:14px;border:1px solid #adb4ab;background:transparent;border-radius:5px;padding:6px 12px}
+button:hover{border-color:#1c2826}button:focus-visible,a:focus-visible{outline:3px solid #2789cb;outline-offset:3px}article{scroll-margin-top:105px}.options button{min-width:6.55em;font-size:13px}
+#copy,.on{background:#17483e;color:white;border-color:#17483e}.off{background:#883220;color:white;border-color:#883220}
+#count{margin-right:auto;font-size:15px;font-weight:bold}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 3%;padding:28px 0}
+article{min-width:0}h2{font-size:19px;line-height:1.45;margin:14px 0 8px}.code{color:#a23b1c;padding-right:8px;font-size:15px}
+.options{display:flex;gap:6px;flex-wrap:wrap}.options button{padding:6px 8px;font-weight:500}
+.source{font-size:13px;display:block;margin-top:9px;text-underline-offset:3px}.hint{min-height:4.7em;margin-top:9px;font-size:14px;line-height:1.55}
+footer{padding:24px 0 44px;border-top:1px solid #bbb;font-size:14px}
+textarea{width:100%;font-size:16px;height:115px;margin-top:10px}
+.art{container-type:inline-size;position:relative;aspect-ratio:4/5;overflow:hidden;isolation:isolate;font:4cqw/1.15 Arial,"PingFang TC",sans-serif;user-select:none}
+.art>*{position:absolute;margin:0}.art svg{width:100%;height:100%;left:0;top:0}.art img{display:block;object-fit:cover}
+.serif{font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",Georgia,serif}
+.vertical{writing-mode:vertical-rl}.micro{font:bold 2.7cqw/1.32 Arial,"PingFang TC",sans-serif;letter-spacing:.045em}
+#A{background:#efece2;color:#36494b}
+#B{background:#f9cc45;color:#173044}
+#C{background:#102627;color:#ddf75a}
+#D{background:#efe9db;color:#382c23}
+#E{background:#efeabf;color:#183560}
+#F{background:repeating-conic-gradient(from 6deg at 47% 50%,#ed5133 0deg 10deg,#ffb2c7 10deg 20deg);color:#161c34}
+#G{background:#dbebbf;color:#0f4832}
+#H{background:#d4cec0;color:#0b3e9c}
+#I{background:#e7dfcb;color:#35392f}
+.proof #grid{gap:20px 2%;padding:10px 0}.proof .options,.proof .source,.proof .hint,.proof header,.proof .toolbar,.proof footer{display:none}.proof h2{font-size:19px;margin:7px 0 0}.proof main{max-width:1000px}
+@media(max-width:1030px){#grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:675px){#grid{grid-template-columns:1fr;gap:30px}header{padding-top:24px}.toolbar>div{gap:6px}#count{font-size:13px;flex-basis:100%}button{padding:6px 10px}}
+@media print{.toolbar,footer,.hint{display:none}#grid{grid-template-columns:repeat(3,1fr);gap:20px}article{break-inside:avoid}*{print-color-adjust:exact}}
+#type{scroll-margin-top:110px;margin:0 0 50px}#type h2{font-size:26px;margin-top:0}#type p{font-size:15px;margin:0 0 16px}
+.typegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.test{background:#eeeae0;display:grid;place-items:center;container-type:inline-size;aspect-ratio:1/1.08}
+.test span{font-size:16cqw;line-height:1.1}.typegrid section{text-align:center}.typegrid small,.typegrid button{display:inline-block;margin-top:10px;font-size:14px}
+.typegrid small{padding:7px 0}.typegrid button{min-width:7.5em}.test .light{font-weight:300;letter-spacing:.35em;text-indent:.35em}.test .bold{font-weight:900;letter-spacing:-.035em}.test .tate{writing-mode:vertical-rl;letter-spacing:.1em}
+@media(max-width:840px){.typegrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.typegrid{grid-template-columns:repeat(2,1fr)}.typegrid section:first-child{grid-column:1/-1}.typegrid section:first-child .test{aspect-ratio:4}.typegrid section:first-child span{font-size:7.8cqw}}
+</style>
+<header><span>FIELD NOTES　/　01 — 09</span><h1>設計語彙選樣</h1><p>只挑你有感覺的細節。點一下 <b>✓ 喜歡</b>，再點 <b>× 避開</b>，第三下取消。沒選就保留彈性。　<a href="#type">直接比較字體 ↓</a></p></header>
+<div class="toolbar"><div><span id="count" aria-live="polite"></span><button id="reset">還原</button><button id="save">下載選擇</button><button id="copy">複製給 AI</button></div></div>
+<main><textarea aria-label="選擇摘要，複製回對話" hidden readonly></textarea>
+<section id="grid">
+<article><div id="A" class="art">
+<svg viewBox="0 0 400 500" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e3e9e5"/><stop offset="1" stop-color="#fbf4df"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9aaea6"/><stop offset="1" stop-color="#c1cec2"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H400V353H0z"/><circle cx="294" cy="256" r="21" fill="#e58b64"/>
+<path fill="#c5cdc2" d="M0 313L35 304 67 313 105 319 151 341 205 353H0Z"/><path fill="#849890" d="M0 329Q49 334 121 353H0"/>
+<path fill="url(#sea)" d="M0 353H400V500H0z"/>
+<path stroke="#f8ecd2" stroke-width="1.5" d="M259 359h64m-47 5h38m-26 8h13m-24 11h51m-59 2h41m-27 11h19m-32 12h43m-57 20h55m-39 14h18m28-26h52m-339-33h71M0 365h52"/>
+<path d="M164 366h27l-6 4h-16z" fill="#374849"/><path d="M177 361v-26l-12 26zM179 363v-21l10 21z" fill="#fffef6"/>
+</svg>
+<span class="serif" style="top:14%;left:12%;letter-spacing:.48em;font-size:7.4cqw">潮間</span>
+<span style="top:24%;left:12.5%;font-size:2.6cqw;letter-spacing:.32em">LOW TIDE</span>
+<span style="bottom:5%;left:12%;font-size:2.7cqw;letter-spacing:.22em">瀨戶內海　　初秋</span></div></article>
+<article><div id="B" class="art">
+<svg viewBox="0 0 400 500">
+<path fill="#e86232" d="M0 346H400V500H0z"/><path fill="#faefcb" d="M0 346H142V118A142 142 0 0 0 0 260Z"/>
+<path fill="#244ba1" d="M109 346V233Q109 200 154 178V102H216V178Q260 200 260 233V346Z"/>
+<path fill="#1a5741" d="M184 100Q177 20 102 20Q106 91 184 100M184 100Q210 7 310 22Q285 95 184 100"/>
+<circle cx="308" cy="229" r="52" fill="#d64125"/><path fill="#f7eed3" d="M201 260H400a99.5 86 0 0 1-199 0"/>
+<path fill="#1b302c" d="M44 286h107a53.5 60 0 0 1-107 0"/>
+</svg>
+<b style="left:7%;top:73%;font-size:11.7cqw;letter-spacing:.035em;color:#241d17">餐桌風景</b>
+<span class="micro" style="left:8%;bottom:6%;color:#241d17">TABLE STUDIES　　器物展</span><b style="right:7%;bottom:6%;font-size:3.4cqw;color:#241d17">04.12 – 06.08</b></div></article>
+<article><div id="C" class="art">
+<svg viewBox="0 0 400 500"><g transform="rotate(-37 280 233)" fill="none" stroke="#d6f455" stroke-width="18">
+<rect x="-110" y="82" width="550" height="300" rx="150"/><rect x="-85" y="112" width="495" height="240" rx="120"/>
+<rect x="-55" y="142" width="435" height="180" rx="90"/><rect x="-25" y="172" width="375" height="120" rx="60"/>
+<rect x="5" y="202" width="315" height="60" rx="30"/></g><path d="M43 198l67-49" stroke="#f3eedd" stroke-width="18"/></svg>
+<b style="top:5%;left:6%;letter-spacing:-.08em;font-size:12.8cqw;line-height:.84">BANK<br>TURN</b><span class="micro" style="top:6%;right:6%;text-align:right;color:#f3eedd">夜間場地賽<br>07.18　20:00</span>
+<b style="bottom:4%;right:6%;font-size:5.2cqw;color:#f3eedd">彎道之夜</b></div></article>
+<article><div id="D" class="art">
+<span style="left:6%;top:5.4%;letter-spacing:.15em;font-size:3.1cqw">住居採集　　京都</span><span class="serif" style="right:6%;top:4%;font-size:6cqw;color:#983c22">04</span>
+<img src="@glass-room@" alt="木櫃與窗邊紅色檯燈" style="left:6%;top:14%;width:70%;height:69%;object-position:34% center">
+<span class="vertical serif" style="right:6%;top:14%;letter-spacing:.24em;font-size:8cqw">低處的光</span>
+<span style="color:#983c22;right:7%;bottom:17%;font-size:3cqw;letter-spacing:.08em;writing-mode:vertical-rl">午後三時</span>
+<span class="serif" style="left:6%;top:87%;font-size:3.65cqw;line-height:1.68;letter-spacing:.05em">一盞紅燈，一座矮櫃。<br>午後的樹影落在牆上，慢慢往右移。</span></div></article>
+<article><div id="E" class="art">
+<b style="top:1%;left:4%;font:900 17.3cqw/1 Georgia,serif;letter-spacing:-.045em;word-spacing:.04em">Off Duty</b>
+<span class="micro" style="top:5%;right:4%;text-align:right">VOL.<br>08</span>
+<img src="@rugby@" alt="寬鬆條紋球衣與卡其長褲穿搭" style="left:5%;top:19%;width:73%;height:73%;object-fit:contain">
+<span style="left:81%;top:24%;font-size:3.05cqw;line-height:1.5;font-weight:bold;color:#9e2a20">01<br>落肩<br>球衣</span>
+<span style="left:81%;top:55%;font-size:3.05cqw;line-height:1.5;font-weight:bold">02<br>打褶<br>寬褲</span>
+<span style="left:81%;top:80%;font-size:3.05cqw;line-height:1.5;font-weight:bold">03<br>白鞋</span>
+<b style="left:5%;bottom:2.3%;font-size:3.85cqw;letter-spacing:.06em">寬鬆的週末</b><span class="micro" style="right:6%;bottom:2.6%">SATURDAY IN TOWN</span></div></article>
+<article><div id="F" class="art">
+<svg viewBox="0 0 400 500"><circle cx="188" cy="250" r="144" fill="#1e1b35"/>
+<g stroke="#5c5278" fill="none" stroke-width="2"><circle cx="188" cy="250" r="135"/><circle cx="188" cy="250" r="129"/><circle cx="188" cy="250" r="119"/><circle cx="188" cy="250" r="100"/><circle cx="188" cy="250" r="95"/><circle cx="188" cy="250" r="84"/></g>
+<circle cx="188" cy="250" r="54" fill="#f9d249"/><circle cx="188" cy="250" r="8" fill="#221c34"/>
+<path fill="#ffecab" d="M318 126l12 56 47-34-31 51 48 17-53 6 29 46-46-29-22 52 5-59-56 8 48-29-35-39 45 19z"/></svg>
+<b style="top:7%;left:3%;background:#ffeb97;font-size:14.6cqw;padding:.05em .25em;transform:rotate(-8deg);letter-spacing:-.06em">唱片之夜</b>
+<b style="bottom:19%;right:-2%;color:#feefbc;background:#322480;transform:rotate(-8deg);font:italic 900 13cqw/1 Arial;letter-spacing:-.065em;padding:1cqw 5cqw">SIDE B</b>
+<span style="background:#1e1b35;color:#fff4d8;bottom:4%;left:5%;font-size:3.75cqw;padding:1.4cqw 3cqw;font-weight:bold">11.14　19:00　　南街唱片行</span></div></article>
+<article><div id="G" class="art">
+<span class="micro" style="left:6%;top:5%">SUNDAY MARKET　／　2027</span>
+<b style="left:5%;top:11%;font-size:10.2cqw;letter-spacing:.07em">週日市集</b>
+<svg viewBox="0 0 400 500"><g transform="translate(321 72)"><circle r="40" fill="#ff8339"/><path fill="#176947" d="M0-40Q0-76 43-56Q20-30 0-40M0-40Q-8-62-34-59Q-31-38 0-40"/></g></svg>
+<b style="left:4%;top:28%;font-size:37cqw;line-height:1;letter-spacing:-.095em">5.16</b>
+<div style="top:62%;left:7%;width:86%;display:grid;grid-template-columns:30% auto;font-size:3.9cqw;line-height:1.95"><span>時段</span><b>10:00 — 16:00</b><span>地點</span><b>南街小學・中庭</b><span>費用</span><b>自由入場</b></div>
+<b style="left:7%;bottom:5%;background:#0f4832;color:#eff6df;padding:2.1cqw 4cqw;font-size:3.65cqw">從東門入場　→</b></div></article>
+<article><div id="H" class="art">
+<svg viewBox="0 0 400 500">
+<defs><g id="window"><path fill="currentColor" d="M0 100V42A42 42 0 0 1 42 0V100ZM50 0A42 42 0 0 1 92 42V46H50ZM50 54H92V100H50Z"/></g></defs>
+<path fill="#12469d" d="M23 24H237V314H23z"/><path fill="#faf5e7" d="M253 131h124v183H253zM23 332h354v143H23z"/>
+<use href="#window" transform="translate(58 58) scale(1.55)" color="#faf5e7"/>
+<use href="#window" transform="translate(271 148) scale(.44)" color="#12469d"/>
+<use href="#window" transform="translate(46 361) scale(.84)" color="#12469d"/>
+<path stroke="#12469d" stroke-width="1.5" stroke-dasharray="3 4" d="M296 332V475"/>
+</svg>
+<b style="top:49%;left:12.5%;color:#faf5e7;font-size:5cqw;letter-spacing:.18em">窗邊書室</b><span class="micro" style="top:55%;left:12.5%;color:#faf5e7">WINDOW BOOKS</span>
+<b style="top:48%;left:68%;font-size:3.7cqw">窗邊書室</b><span class="micro" style="top:53%;left:68%">南街 16 號<br>12:00 – 20:00</span>
+<b style="top:73%;left:36%;font-size:5cqw">窗邊讀書會</b><span class="micro" style="top:81%;left:36%">READING CLUB<br>06.19　14:00</span>
+<b class="vertical" style="top:72%;right:11%;font-size:4cqw;letter-spacing:.24em">入場券</b></div></article>
+<article><div id="I" class="art">
+<span class="serif" style="font-size:8.1cqw;letter-spacing:.18em;left:7%;top:9%">山間製茶</span>
+<span style="left:8%;top:19%;letter-spacing:.25em;font-size:2.9cqw">TEA FROM THE HILLS</span>
+<div class="pack" style="left:6%;background:#adb388;color:#263b2e"><span>煎茶</span>01</div>
+<div class="pack" style="left:36.5%;background:#e7b966;color:#59391a"><span>玄米茶</span>02</div>
+<div class="pack" style="left:67%;background:#a45036;color:#fff3d6"><span>焙茶</span>03</div>
+<span class="serif" style="bottom:9%;left:7%;font-size:4cqw;letter-spacing:.12em">新茶三味</span><span class="micro" style="right:7%;bottom:9.6%">30 g　×　3</span>
+</div></article></section>
+<style>.pack{top:32%;height:45%;width:27%;border-block:1.5cqw double #45311635;font:3cqw Georgia;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:7cqw 0 4cqw}.pack span{writing-mode:vertical-rl;font:6cqw "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.22em}</style>
+<section id="type"><h2>同一句話，換個字感</h2>
+<p>以一般黑體為基準，看「週末散步」換了字重、間距、方向或字形之後的感覺。下方選項會和上面的案例同步。</p>
+<div class="typegrid">
+<section><div class="test"><span>週末散步</span></div><small>基準　一般黑體</small></section>
+<section><div class="test"><span class="light">週末散步</span></div><button data-word="細字寬距"></button></section>
+<section><div class="test"><span class="bold">週末散步</span></div><button data-word="粗體刊頭"></button></section>
+<section><div class="test"><span class="tate">週末散步</span></div><button data-word="直排短題"></button></section>
+<section><div class="test"><span class="serif">週末散步</span></div><button data-word="明體短標"></button></section>
+</div></section>
+<footer>這些是原創構圖練習，活動與品牌為虛構示例。D、E 使用專案已有的 AI 圖片。每張下方可連到相關作品，開啟外部作品需要網路。<br>選擇暫存在這個瀏覽器。請把摘要貼回對話，或將下載的 JSON 交給 AI Agent，才會更新 Skill。還原可回到這份頁面建立時的設定。<br>字體練習使用裝置現有字型。想保留某種字感時，可以加註喜歡的地方，例如「只要 E 的字距，刊頭縮小」。</footer></main>
+<script>
+const {cases,initial} = @catalog@;
+const $ = s=>document.querySelector(s);
+const key='design-vocabulary-1-'+JSON.stringify(initial);
+let chosen={...initial};
+const buttons=new Map(), states=['','prefer','avoid'], labels=['未選','喜歡','避開'];
+try {const cached=JSON.parse(localStorage.getItem(key));if(cached && typeof cached==='object') chosen=cached}catch{}
+function selection(){
+ const data={version:1,prefer:[],avoid:[],clear:[]};
+ for(const word of buttons.keys()){
+   if(['prefer','avoid'].includes(chosen[word]))data[chosen[word]].push(word);
+   else if(initial[word])data.clear.push(word);
+ }
+ return data
+}
+function render(){
+ const data=selection();
+ for(const [word,b] of buttons){
+   const idx=Math.max(0,states.indexOf(chosen[word]));
+   b.textContent=['','✓ ','× '][idx]+word;
+   b.className=['','on','off'][idx];
+   b.setAttribute('aria-label',word+'，'+labels[idx]+'。點選改成'+labels[(idx+1)%3]);
+ }
+ for(const copy of document.querySelectorAll('[data-word]')){
+   const b=buttons.get(copy.dataset.word);
+   copy.className=b.className;copy.textContent=b.textContent;copy.setAttribute('aria-label',b.getAttribute('aria-label'));
+   copy.onclick=()=>b.click()
+ }
+ $('#count').textContent='喜歡 '+data.prefer.length+'　 避開 '+data.avoid.length+(data.clear.length?'　取消 '+data.clear.length:'');
+ $('#copy').textContent='複製給 AI';$('textarea').hidden=true;
+ try{localStorage.setItem(key,JSON.stringify(chosen))}catch{}
+}
+for(const [id,item] of Object.entries(cases)){
+ const article=$('#'+id).parentNode;
+ const title=document.createElement('h2');
+ title.innerHTML='<span class="code">'+id+'</span>'+item.kind+'　'+item.title;
+ const row=document.createElement('div');row.className='options';
+ const hint=document.createElement('div');hint.className='hint';hint.setAttribute('aria-live','polite');
+ for(const [word,usage] of Object.entries(item.options)){
+   const b=document.createElement('button');
+   b.onclick=()=>{const next=states[(states.indexOf(chosen[word]||'')+1)%3];if(next)chosen[word]=next;else delete chosen[word];render();hint.textContent=usage};
+   b.onfocus=b.onmouseenter=()=>{hint.textContent=usage};
+   buttons.set(word,b);row.append(b);
+ }
+ const a=document.createElement('a');a.className='source';a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='看作品 ↗　'+item.source;
+ article.append(title,row,a,hint)
+}
+$('#reset').onclick=()=>{if(confirm('還原到這份選樣頁建立時的設定？')){chosen={...initial};render();document.querySelectorAll('.hint').forEach(el=>el.textContent='')}};
+function getData(){
+ const data=selection();
+ if(!data.prefer.length&&!data.avoid.length&&!data.clear.length){$('#count').textContent='請先挑一個細節';return}
+ return data
+}
+$('#save').onclick=()=>{
+ const data=getData();if(!data)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='design-vocabulary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+$('#copy').onclick=async()=>{
+ const data=getData();if(!data)return;
+ const t=$('textarea');
+ t.value=['請更新我的設計偏好，其他維持原樣。',...['prefer','avoid','clear'].map((k,i)=>data[k].length?['喜歡','避開','取消原偏好'][i]+'　'+data[k].join('、'):'').filter(Boolean)].join('\n');
+ try{await navigator.clipboard.writeText(t.value);$('#copy').textContent='已複製，貼回對話'}
+ catch{t.hidden=false;t.focus();t.select();t.scrollIntoView({block:"center"});$('#copy').textContent='請複製下方摘要'}
+};
+render()
+</script></html>

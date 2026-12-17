@@ -5,12 +5,15 @@ description: >-
   direction, visual tension and comparing layout variants (美術指導、視覺張力、選稿),
   scientific charts, Japanese magazine layouts (日雜、住宅、City Boy), typography,
   image-based OKLCH palettes, painting-inspired colour, gradients and Liquid Glass.
+  Also use for visual preference selection, posters, flyers and custom title lettering
+  (設計語彙、海報、DM、客製化標題字、手繪刊頭).
 ---
 
 # PPT Design｜簡報設計
 
 讓聽眾看懂這一頁要說的事，讓講者能據此說下去。先判斷任務範圍，按需要讀下方指南。
 
+- **設計選樣、海報或 DM**，讀[設計語彙](references/visual-vocabulary.md)，依實際媒介驗收，免走簡報產檔步驟。
 - **只問配色、構圖或評稿**，直接處理該問題。沒有渲染圖時，說明哪些判斷仍待看稿。
 - **只改文案或數值**，沿用已核准的風格與母片，檢查受影響的圖文及跨頁對照。
 - **製作或改版整份簡報**，依下列三步進行。遵守使用者指定的內容、品牌、格式與交付方式。
@@ -36,6 +39,7 @@ description: >-
 
 ## 2. 依內容設計，按需讀模組
 
+新設計先讀[使用者設計偏好](references/design-preferences.md)，未勾選的項目不推定喜惡。
 先用現有字體、字重、留白、對齊與裁切建立順序。第一版預設不用裝飾線、外框、陰影或光暈。
 線條用來分辨資料或關係，陰影只處理難辨的重疊層次。拿掉後同樣清楚，就採用較簡潔的版本。
 
@@ -47,6 +51,7 @@ description: >-
 | --- | --- |
 | 新專題定調、視覺張力、比較多稿 | [美術指導與選稿](references/art-direction.md) |
 | 字體、對齊、圖文比例、表格、圓角、視覺標竿 | [版面與字體](references/layout.md) |
+| 封面造字、刊頭、海報手繪字、同圖試字 | [客製化標題字](references/custom-lettering.md) |
 | 日雜、住宅、City Boy、品牌型錄、照片敘事與翻頁 | [日雜編輯設計](references/editorial-design.md) |
 | 主色推導、OKLCH 配對、底色、對比門檻或引擎 API | [配色引擎](references/palette-engine.md) |
 | 從畫家、照片、雜誌或「質感」要求找配色依據 | [參考圖與取色案例](references/color-study.md) |

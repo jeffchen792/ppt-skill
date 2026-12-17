@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>唱片之夜 ・ 聲波海報試字</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#20201d;font:16px/1.65 "PingFang TC","Microsoft Jhenghei",sans-serif}
+main{width:min(94%,1570px);margin:0 auto;padding:42px 0}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:27px}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.3vw,52px);letter-spacing:.025em}h2{font-size:21px;margin:12px 0 4px}header p,footer{color:#53524d}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}article{min-width:0}
+canvas{width:100%;display:block;aspect-ratio:5/7;cursor:zoom-in}button,a{color:inherit;font:inherit;cursor:pointer}button{background:transparent;padding:8px 15px;border:1px solid;border-radius:3px}button[aria-pressed=true]{background:#20201d;color:#fff}a{display:inline-block;margin-top:12px;text-underline-offset:4px;font-size:14px}
+footer{font-size:14px;margin-top:42px}dialog{padding:0;border:0;background:transparent;overflow:visible;max-width:95vw;max-height:95vh}dialog img{display:block;max-height:94vh;max-width:94vw;cursor:zoom-out}dialog::backdrop{background:#161618ee}
+@media(max-width:850px){section{grid-template-columns:1fr;gap:38px}main{width:min(92%,550px);padding:18px 0}header{gap:10px}h2{margin-top:10px}}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls label{cursor:pointer;margin-right:8px}
+#isolate{accent-color:#20201d;width:17px;height:17px;vertical-align:middle}
+</style>
+<main><header><div><h1>唱片之夜　試字</h1><p>勾選「只換標題」可固定副標、日期與地點的字體。點海報放大比較。</p></div>
+<div class="controls"><label><input id="isolate" type="checkbox"> 只換標題</label><button aria-pressed="true" id="ink">印刷質感</button> <button aria-pressed="false" id="clean">乾淨原稿</button></div></header>
+<section>
+<article><canvas></canvas><h2>A　原版斜體</h2><p>以 Times New Roman 斜體為基準，對照另外兩款自繪字。</p><a>下載海報 PNG</a></article>
+<article><canvas></canvas><h2>B　唱片標籤</h2><p>把五個字母畫成緊密的粗黑體，讓轉角和唱片溝槽互相呼應。</p><a>下載海報 PNG</a></article>
+<article><canvas></canvas><h2>C　乾筆手寫</h2><p>用寬筆畫出字母，讓收筆帶著墨痕，與細密的聲波形成反差。</p><a>下載海報 PNG</a></article></section>
+<footer>虛構活動的視覺練習　／　南街唱片行　11.14　19:00　／　點開大圖後，再點一次關閉。</footer></main><dialog aria-label="海報放大圖"><img alt="放大海報"></dialog>
+<script>
+const S=3,W=600,H=840,pi=Math.PI,tau=2*pi;
+let c,seed;
+function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const isolate=document.querySelector('#isolate')
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function shape(d,color,st=0){let path=new Path2D(d);if(st){c.strokeStyle=color;c.lineWidth=st;c.stroke(path)}else{c.fillStyle=color;c.fill(path)}}
+function turn(x,y,r,fn,sx=1,sy=1){c.save();c.translate(x,y);c.rotate(r);c.scale(sx,sy);fn();c.restore()}
+function words(str,x,y,size,col,font='800 1px "PingFang TC",sans-serif',width){
+ c.font=font.replace('1px',size+'px');c.fillStyle=col;const m=c.measureText(str);c.save();c.translate(x,y);c.scale(width?width/m.width:1,1);c.fillText(str,0,0);c.restore()
+}
+function star(x,y,r,color,angle=0){turn(x,y,angle,()=>shape('M0 -46 Q1 -5 30 0 Q1 2 0 46 Q-3 1 -30 0Q-3 -3 0 -46Z',color),r/46,r/46)}
+function label(col){
+ turn(30,65,0,()=>{
+ const cut=d=>{c.fillStyle=col;c.fill(new Path2D(d),'evenodd')}
+ cut('M91 44H54V33Q54 26 46 26Q38 26 38 35Q38 43 48 48L70 61Q93 74 93 100Q93 144 46 144Q0 144 0 107V93H38V105Q38 116 47 116Q55 116 55 106Q55 96 44 91L25 80Q0 65 0 42Q0 0 47 0Q91 0 91 36Z')
+ cut('M100 2H140V142H100Z')
+ cut('M148 2H195Q244 2 244 44V102Q244 142 196 142H148ZM187 32V112H193Q204 112 204 101V43Q204 32 193 32Z')
+ cut('M252 2H329V33H291V55H325V86H291V111H330V142H252Z')
+ cut('M385 2H468Q528 2 528 39Q528 63 501 69Q537 75 537 103Q537 142 477 142H385ZM438 29V56H459Q476 56 476 42Q476 29 459 29ZM438 84V114H461Q482 114 482 99Q482 84 461 84Z')
+ })
+}
+function hand(col){
+ // A dry marker is a set of independently tapered bristles.
+ function nib(w,...pts){
+   const len=pts.length-1;
+   for(let k=-46;k<=46;k++){
+     let f=k/46,edge=Math.abs(f)**4;
+     let dr=f*w*.5*(.95+rnd()*.08),end=len-edge*rnd()*.4;
+     c.lineWidth=.75+rnd()*.6;c.strokeStyle=col;c.globalAlpha=1-.55*edge;c.beginPath()
+     for(let u=.19*rnd()*edge;u<=end;u+=.032){
+       let j=Math.floor(u),v=u-j;
+       let a=pts[j],b=pts[j+1],amp=dr*(.87+.15*Math.cos(u*1.2)+.035*rnd())
+       let x=a[0]+(b[0]-a[0])*v+amp*.92,y=a[1]+(b[1]-a[1])*v+amp*.73;
+       if(rnd()<.04*edge)c.moveTo(x,y);else c.lineTo(x,y)
+     }c.stroke()
+   }c.globalAlpha=1
+ }
+ nib(27,[126,80],[108,77],[83,86],[50,112],[39,129],[53,135],[90,139],[100,148],[96,161],[78,181],[44,201],[18,205])
+ nib(33,[167,80],[146,125],[119,196])
+ nib(32,[218,84],[191,147],[175,197])
+ nib(26,[178,104],[220,81],[251,77],[264,87],[262,112],[243,145],[211,172],[161,198])
+ nib(30,[310,86],[285,132],[255,194],[288,185],[336,175])
+ nib(20,[273,105],[320,84],[378,67])
+ nib(23,[269,149],[298,135],[346,122])
+ nib(36,[485,83],[454,141],[429,200])
+ nib(29,[434,108],[474,82],[531,66],[552,75],[544,94],[514,114],[473,134],[523,128],[542,137],[539,150],[516,173],[474,194],[423,208])
+}
+function sound(variant){
+ rect(0,0,W,H,'#120d21')
+ const haze=c.createRadialGradient(352,418,10,351,417,411)
+ haze.addColorStop(0,'#24204f');haze.addColorStop(1,'#100c1a');rect(0,0,W,H,haze)
+ const frost='#efe9ff'
+ const originalText=variant===0 && !isolate.checked
+ if(originalText){
+ words('唱 片 之 夜',32,47,19,frost,'400 1px "Songti TC",serif',128)
+ words('N A N J I E     R E C O R D S',371,45,12,frost,'400 1px Arial',197)
+ }else{
+  words('唱片之夜',30,42,21,frost,undefined,96)
+  words('NANJIE RECORDS',397,41,17,frost,'bold 1px Arial',172)
+ }
+ if(variant===0){
+ words('Side',27,207,192,frost,'italic 1px "Times New Roman",serif',330)
+ words('B',420,208,194,frost,'italic 1px "Times New Roman",serif',144)
+ }else if(variant===1)label(frost);else hand(frost)
+ star(386,152,29,'#ffaf91',.22)
+ c.save();c.globalCompositeOperation='lighter'
+ // A continuous family of closed modulated orbits
+ for(let i=0;i<173;i++){
+   const v=i/172,phase=v*pi*1.24;
+   c.beginPath()
+   for(let j=0;j<=680;j++){
+    let t=j/680*tau,r=208+53*Math.cos(3*t+phase*1.6)+29*Math.sin(2*t-phase)+18*Math.sin(t*5+phase);
+    let a=1.32*r*Math.cos(t)+28*Math.sin(phase+t),b=.77*r*Math.sin(t)+70*Math.sin(phase+2*t)-58*(v-.5);
+    c.lineTo(300+a*.875+b*.485,458-(a*.485-b*.875)*.841)
+   }
+   let g=c.createLinearGradient(60+80*v,248,473,649-55*v)
+   for(let [u,k] of [[0,'#6f99ff'],[.22,'#9375eb'],[.40,'#5235c1'],[.54,'#ff8c69'],[.61,'#ffbee7'],[.76,'#492af6'],[1,'#61b9ff']])g.addColorStop(u,k)
+   c.strokeStyle=g;c.globalAlpha=.32+.4*Math.sin(v*pi)**2;c.lineWidth=i%9===0?1.5:.8;c.stroke()
+ }
+ c.restore()
+ star(301,462,23,frost,0);star(81,617,14,'#ffc9d2',.14);star(547,282,13,frost,.09)
+ if(originalText){
+ words('11.14',26,805,82,frost,'normal 1px "Times New Roman",serif',180)
+ words('南 街 唱 片 行',234,800,18,frost,'normal 1px "Songti TC",serif',148)
+ words('19:00',399,805,79,frost,'italic 1px "Times New Roman",serif',165)
+ }else{
+ words('11.14',27,810,67,frost,'900 1px Arial',164)
+ words('南街唱片行',229,803,24,frost,undefined,142)
+ words('19:00',407,810,67,frost,'900 1px Arial',164)
+ }
+}
+function grain(){
+ const w=W*S,h=H*S,frame=c.getImageData(0,0,w,h),a=frame.data,raw=a.slice();
+ const amt=13
+ for(let y=0;y<h;y++){
+   const band=(rnd()-.5)*3;
+   for(let x=0;x<w;x++){
+    const p=4*(x+y*w)
+    rnd();rnd() // Keep the same seeded paper texture as the poster study.
+    const n=amt*(rnd()+rnd()-1)+band,miss=rnd()<.0008;
+    for(let k=0;k<3;k++)a[p+k]=raw[p+k]+n+(miss?(.7*rnd()*(214-raw[p+k])):0);
+   }
+ }c.putImageData(frame,0,0)
+}
+const dialog=document.querySelector('dialog'),posters=[...document.querySelectorAll('canvas')];
+dialog.onclick=()=>dialog.close();
+function draw(ink){
+ document.querySelector('#clean').setAttribute('aria-pressed',!ink);document.querySelector('#ink').setAttribute('aria-pressed',ink);
+ posters.forEach((canvas,i)=>{
+ seed=27;canvas.width=S*W;canvas.height=S*H;c=canvas.getContext('2d',{willReadFrequently:true});c.scale(S,S);c.lineJoin='round';
+ sound(i);seed=27;if(ink)grain()
+ const title=canvas.nextElementSibling.textContent;
+ canvas.setAttribute('role','button');canvas.tabIndex=0;canvas.setAttribute('aria-label','放大 '+title+'，唱片之夜 Side B，11 月 14 日 19 時，南街唱片行')
+ canvas.onclick=()=>{dialog.querySelector('img').src=canvas.toDataURL();dialog.showModal()}
+ canvas.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();canvas.click()}}
+ const a=canvas.parentNode.querySelector('a');a.href='#';a.download=title+(isolate.checked?'－只換標題':'')+'.png';a.onclick=()=>{a.href=canvas.toDataURL()}
+ })
+}
+isolate.onchange=()=>draw(document.querySelector('#ink').getAttribute('aria-pressed')==='true')
+document.querySelector('#ink').onclick=()=>draw(true);document.querySelector('#clean').onclick=()=>draw(false);draw(true)
+</script></html>
