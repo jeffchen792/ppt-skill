@@ -390,7 +390,7 @@ def write_preview(
     diagram_palettes: dict[str, Any] | None = None,
     pairing_grammar: dict[str, Any] | None = None,
 ) -> None:
-    """Compile scripts/palette_preview.html -> templates/palette_preview.html."""
+    """Compile scripts/palette_preview.html -> labs/palette_preview.html."""
     source = Path(__file__).with_name("palette_preview.html")
     glass_js = source.with_name("glass_preview.js").read_text(encoding="utf-8")
     room = source.parents[1] / ".agents/skills/ppt-design/assets/glass-room.jpg"

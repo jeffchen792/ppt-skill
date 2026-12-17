@@ -1,6 +1,6 @@
 # 主題色明度與顆粒漸層
 
-[打開自由配色](../../../../templates/editorial_preview.html#colors)或[漸層背景](../../../../templates/editorial_preview.html#gradients)。需要瀏覽器開啟下載後的 HTML。這套離線工具從 [Vanta Supply Gradients](https://vanta.supply/vault/gradients) 公開展示的形狀、色彩、顆粒和動態控制得到靈感。專案以自己的函數計算色場並混色，沒有載入第三方程式或素材。
+[打開自由配色](../../../../labs/editorial_preview.html#colors)或[漸層背景](../../../../labs/editorial_preview.html#gradients)。需要瀏覽器開啟下載後的 HTML。這套離線工具從 [Vanta Supply Gradients](https://vanta.supply/vault/gradients) 公開展示的形狀、色彩、顆粒和動態控制得到靈感。專案以自己的函數計算色場並混色，沒有載入第三方程式或素材。
 
 ## 先分辨顏色的工作
 

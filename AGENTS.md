@@ -8,6 +8,7 @@
 
 ## 核心協作原則
 
+- **精選作品**：`templates/` 只收錄有獨立題材、能展示不同設計判斷且已確認可公開的可編輯成品。預覽 PDF 放 `docs/previews/`，互動工具放 `labs/`。換色測試、草稿與批次產出留在本機 `output/`。
 - **邏輯優於死背模板**：簡報配色不再靠背誦數十組 `Txx` 編號，而是由 `scripts/palette_engine.py` 依 `config/themes.json` 的 `pairing_grammar`（4 功能槽位 × 4 種 OKLCH 色相關係 × 3 條彩度／WCAG 對比護欄）從題目或參考照片現場推導；`themes.json` 僅保留 6 組底層版面物理基準（`T01–T06`）與科研／框圖色庫（舊版 39 組封存於 `config/archive/`）。
 - **先藍圖後寫程式**：製作或改版簡報前，必先完成 1 頁藍圖（母色系推導公式、結論或照片觀察、口說錨點、翻頁節奏與對照基準）。照片專題先讀[日雜編輯設計](.agents/skills/ppt-design/references/editorial-design.md)（直接比較時可沿用同一構圖）；海報、DM 或選樣先讀[設計語彙](.agents/skills/ppt-design/references/visual-vocabulary.md)與[使用者設計偏好](.agents/skills/ppt-design/references/design-preferences.md)。
 - **選樣與造字獨立驗證**：離線選樣工具位於 `.agents/skills/ppt-design/scripts/vocabulary.py`（`--build` / `--apply`），僅依賴 Python 標準函式庫；海報與造字依實際媒介（縮圖辨識、印刷規格或螢幕可編輯性）驗收，無須硬套簡報產檔步驟。

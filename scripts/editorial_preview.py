@@ -81,7 +81,8 @@ def build():
                              ("__GRADIENT__", "gradient_studio.js"),
                              ("__COLOR_STUDIO__", "color_studio.js")]:
         html = html.replace(marker, Path(__file__).with_name(filename).read_text(encoding="utf-8"))
-    dest = ROOT / "templates/editorial_preview.html"
+    dest = ROOT / "labs/editorial_preview.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html.replace("/*DATA*/", json.dumps(payload, ensure_ascii=False,
                     separators=(",", ":"))), encoding="utf-8")
     print(dest)

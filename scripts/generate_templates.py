@@ -1,6 +1,5 @@
 """
-Generate complementary theme samples, an offline preview and six original templates
-strictly following .agents/skills/ppt-visual-design and ppt-content-storytelling:
+Generate local theme samples and the offline palette lab. The curated gallery is never written here.
 
   1. Cover (Case-tailored: tonal dark glow for T01/T05/T06; crisp architectural blocks for T02/T03/T04)
   2. Single Focal Statement (86 pt hero number + 3 unified hairline insights, zero clutter)
@@ -9,7 +8,7 @@ strictly following .agents/skills/ppt-visual-design and ppt-content-storytelling
   5. Reusable Visual Assets Kit (Case-tailored copy-pasteable blocks/glass, concentric plate, feathered mask & table)
   6. Case Pairing Formula, True 60-30-10 Proportion & Block-vs-Ink Swatch Guide
 
-Source of truth: config/themes.json -> templates/ (--palettes-only preserves existing T01..T06 files)
+Source of truth: config/themes.json -> output/generated-templates/ and labs/ (--palettes-only preserves existing T01..T06 files)
 """
 
 import io
@@ -35,7 +34,8 @@ from pptx.util import Cm, Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES_PATH = ROOT / "config" / "themes.json"
-OUT_DIR = ROOT / "templates"
+OUT_DIR = ROOT / "output" / "generated-templates"
+LAB_DIR = ROOT / "labs"
 
 SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
@@ -1269,7 +1269,7 @@ def build_t06_deck(prs, t: dict):
 
 def main():
     export_pdf = "--no-pdf" not in sys.argv
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    LAB_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads(THEMES_PATH.read_text(encoding="utf-8"))
     themes = data["themes"]
 
@@ -1277,11 +1277,12 @@ def main():
     if "--preview-only" in sys.argv:
         write_preview(
             themes,
-            OUT_DIR,
+            LAB_DIR,
             diagram_palettes=data.get("diagram_palettes"),
             pairing_grammar=data.get("pairing_grammar"),
         )
         return
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     book = Presentation()
     book.slide_width, book.slide_height = SLIDE_W, SLIDE_H
     build_pairing_logic_book(book)
@@ -1292,7 +1293,7 @@ def main():
         print(f"Exported {export_pptx_to_pdf(sample).name}")
     write_preview(
         themes,
-        OUT_DIR,
+        LAB_DIR,
         diagram_palettes=data.get("diagram_palettes"),
         pairing_grammar=data.get("pairing_grammar"),
     )

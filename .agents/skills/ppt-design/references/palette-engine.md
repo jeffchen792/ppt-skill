@@ -53,7 +53,7 @@ photo_theme = derive_from_image("cover_photo.jpg")
 
 ## 六種備用基準
 
-若使用者未指定色相也無參考照片，才從 `config/themes.json` 內建的六種基準選起點。可在[配色實驗室](../../../../templates/palette_preview.html)試配。
+若使用者未指定色相也無參考照片，才從 `config/themes.json` 內建的六種基準選起點。可在[配色實驗室](../../../../labs/palette_preview.html)試配。
 
 - **`pure`（`T03_Swiss_Academic`）**。純白退場底，色彩 100% 讓給白底論文圖與 Okabe-Ito 曲線。
 - **`paper`（`T02_Morandi_Editorial`）**。暖紙人文底＋柔和色塊與濃縮咖啡深墨分離。

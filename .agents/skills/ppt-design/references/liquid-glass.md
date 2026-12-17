@@ -12,7 +12,7 @@
 
 ## PowerPoint 原生做法
 
-先讓照片的明暗交界穿過邊緣，文字區落在較均勻的一側。從[深海毛玻璃範例](../../../../templates/T05_深海毛玻璃風.pptx)第 5 頁可直接看到原生卡片。手動製作時可照以下順序。
+先讓照片的明暗交界穿過邊緣，文字區落在較均勻的一側。執行 `.venv/bin/python scripts/generate_templates.py --no-pdf` 後，可在 `output/generated-templates/T05_深海毛玻璃風.pptx` 第 5 頁查看原生卡片。手動製作時可照以下順序。
 
 1. 插入圓角矩形。一般卡片以 0.30 cm 為起點。若是短膠囊形按鈕，半徑最多為短邊的一半。用同一個光源方向控制所有亮邊。
 2. 設定線性漸層 135°。下表是 [add_frosted_glass_card](../../../../scripts/generate_templates.py) 的一般模式。表內數值是 PowerPoint 面板的**透明度**，程式的 alpha 則是不透明度，兩者相加為 100%。
@@ -44,7 +44,7 @@ theme = derive_palette("pine", ground="dark", relation="tonal_signal")
 
 ## 讓玻璃邊緣產生折射
 
-開啟[互動配色工具](../../../../templates/palette_preview.html#glass)，選「Liquid Glass」。內建範例為《房間與衣櫃》的 AI 情境圖。拖曳色票經過窗框和唱片脊，對照實底、霧面、邊緣折射。鍵盤可用方向鍵移動。換圖後優先重新選定放字區域。
+開啟[互動配色工具](../../../../labs/palette_preview.html#glass)，選「Liquid Glass」。內建範例為《房間與衣櫃》的 AI 情境圖。拖曳色票經過窗框和唱片脊，對照實底、霧面、邊緣折射。鍵盤可用方向鍵移動。換圖後優先重新選定放字區域。
 
 - 霧面將背景細節擴散。折射則依弧形邊緣的法線偏移背景取樣位置。從邊緣往中心逐漸減小偏移，保留中央文字區穩定。把文字放在取樣層上方。
 - [離線範例程式](../../../../scripts/glass_preview.js) 使用 Canvas 2D，在 960 × 540 畫布上示範 19 px 的邊緣過渡和最大 21 px 的取樣位移。這些是範例參數。放大時依元件短邊等比調整，先檢查窗格是否出現雙影。

@@ -4,29 +4,32 @@
 
 **AI 做的簡報，也可以有審美。** 一組給 AI Agent（Claude Code、Codex 等）用的簡報、海報與視覺設計 skills：把「什麼叫好看」寫成可執行的規則，讓 Agent 產出有重點、去罐頭感、原生可編輯的 PowerPoint 簡報、海報設計提案與科研圖表。
 
-## 12 頁能力導覽
+## 精選作品
 
-**[下載 12 頁能力導覽（PowerPoint）](templates/PPT-Skill.pptx?raw=true)**　｜　[線上翻閱 12 頁 PDF](templates/PPT-Skill.pdf)
+### PPT Skill 能力導覽 · 12 頁
 
-[<img src="docs/showcase/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](templates/PPT-Skill.pdf#page=7) [<img src="docs/showcase/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](templates/PPT-Skill.pdf#page=8)
-[<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](templates/PPT-Skill.pdf#page=9) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](templates/PPT-Skill.pdf#page=10)
-[<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](templates/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](templates/PPT-Skill.pdf#page=11)
+耳機廣告要看清材質，進度報告要一眼找到延誤。這份導覽用五種情境，示範怎麼靠配色、留白和文字層級引導視線。
 
-| 你想做什麼？ | 能力導覽示範的設計方法 | 頁次 |
-| --- | --- | --- |
-| 讓畫面讀起來舒服 | 從照片選色、決定用量、測試對比，再看同一段文字如何分出主次。 | 2–6 |
-| 商業產品介紹 | 讓產品特寫支持標題裡的賣點，用淺底襯出主體。 | 7 |
-| PM 進度報告 | 只強調有風險的那一列，方便追蹤負責人與期限。 | 8 |
-| 科研學術簡報 | 兩組材料共用刻度，保留單位與讀值（模擬資料）。 | 9 |
-| 日雜風專題 | 保留完整的穿搭輪廓，讓圖說跟著視線移動。 | 10 |
-| 活動海報 | 依照觀看距離，選擇插畫細節或手寫大字。 | 11 |
+[下載 PowerPoint](templates/PPT-Skill.pptx?raw=true)　｜　[翻閱 PDF](docs/previews/PPT-Skill.pdf)
 
-## 範本與離線實驗室
+[<img src="docs/showcase/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](docs/previews/PPT-Skill.pdf#page=7) [<img src="docs/showcase/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](docs/previews/PPT-Skill.pdf#page=8)
+[<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](docs/previews/PPT-Skill.pdf#page=9) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](docs/previews/PPT-Skill.pdf#page=10)
+[<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](docs/previews/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](docs/previews/PPT-Skill.pdf#page=11)
 
-![日雜編排改稿範例](templates/editorial_overview.png)
+### 生活配色課 · 建築、居家與穿搭 · 18 頁
 
-- `templates/` 內含 12 頁能力導覽（[`PPT-Skill.pptx`](templates/PPT-Skill.pptx) / [`PPT-Skill.pdf`](templates/PPT-Skill.pdf)）、6 組版面基準（`T01–T06`）、[OKLCH 配色邏輯與組合示範](templates/OKLCH_配色邏輯與組合示範.pdf)與三種風格樣稿，可直接打開看成品。
-- [`templates/editorial_preview.html`](templates/editorial_preview.html)（含自由配色、日雜編排比較與漸層工作室）與 [`templates/palette_preview.html`](templates/palette_preview.html)（含 OKLCH 即時推導、照片拖曳取色與 Liquid Glass 實驗）是離線互動實驗室，下載後用瀏覽器開啟即可使用。
+同一抹黃，放在門上會指向入口，縮成抱枕就成了客廳的焦點。從外牆、布料到服裝，觀察色彩的面積、材質和光線怎麼改變第一眼看到的東西。
+
+[下載 PowerPoint](templates/Living-Color.pptx?raw=true)　｜　[翻閱 PDF](docs/previews/Living-Color.pdf)
+
+[<img src="docs/showcase/room.jpg" width="49%" alt="同一間客廳，只換一個抱枕">](docs/previews/Living-Color.pdf#page=11) [<img src="docs/showcase/yellow.jpg" width="49%" alt="黃門、黃燈和黃包，焦點跟著位置移動">](docs/previews/Living-Color.pdf#page=17)
+
+## 離線實驗室
+
+下載專案後，用瀏覽器開啟下列 HTML 即可操作。
+
+- [日雜編排與漸層](labs/editorial_preview.html) · 固定照片，比較不同裁切、標題位置與配色。[看編排預覽](labs/editorial_overview.png)
+- [配色與 Liquid Glass](labs/palette_preview.html) · 拖入照片取色，試配 OKLCH 色票與玻璃效果。
 
 ## 快速開始
 
@@ -37,7 +40,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-把這個 repo 放進你的 Agent 工作區（或把 `.agents/skills/` 複製到專案裡），然後直接對 Agent 說：
+用你的 AI 工具開啟整個 `ppt-skill` 資料夾，讓它能讀取設計指南、程式與配色設定。可以這樣提問。
 
 > 用 ppt-design skill，幫我把這份研究筆記做成 8 頁簡報，標題寫判斷句、配色從我附的照片取色。
 
@@ -96,7 +99,8 @@ python3 .agents/skills/ppt-design/scripts/vocabulary.py --apply path/to/design-v
 - Skills 與 scripts 全部在本機執行，不收集遙測、不需要 API Key。
 - 唯一會把內容送出本機的，是你選用的 AI Agent 服務本身；請依該服務的隱私政策評估素材敏感度。
 - `.gitignore` 已排除 `output/`、`.env*` 與個人素材目錄（`references/source/`、`references/style_images/`），避免誤傳生成的簡報與憑證。
-- 專案內含的示意照片（`assets/*.jpg` 與導覽簡報中的色卡／耳機示意圖）皆為 AI 生成之無版權標記示意素材；海報與試字 HTML 範例為原創程式繪圖與虛構活動；設計詞典內的經典作品僅提供官方網站外部參考連結，未散布任何受版權保護之原圖或字型檔。
+- 《生活配色課》第 5 頁採用 Andreas 2309 的[施洛德住宅實景照片](https://commons.wikimedia.org/wiki/File:Rietveld_schr%C3%B6der_house.jpg)，依 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授權，僅等比例縮放。其餘教學情境圖由 AI 生成。
+- `assets/*.jpg` 與導覽的色卡、耳機示意圖由 AI 生成。海報與試字範例使用原創程式繪圖與虛構活動。
 - 安全問題回報方式見 [SECURITY.md](SECURITY.md)。
 
 ## 技術文件
@@ -114,4 +118,4 @@ python3 .agents/skills/ppt-design/scripts/vocabulary.py --apply path/to/design-v
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) · 另有標示的素材依各自授權使用。
