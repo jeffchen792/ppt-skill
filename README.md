@@ -14,8 +14,8 @@
 ## 快速開始
 
 ```bash
-git clone https://github.com/jeffchen792/ppt_skill.git
-cd ppt_skill
+git clone https://github.com/jeffchen792/ppt-skill.git
+cd ppt-skill
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
