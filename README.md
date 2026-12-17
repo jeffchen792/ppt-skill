@@ -6,15 +6,19 @@
 
 ## 精選作品
 
-### PPT Skill 能力導覽 · 13 頁
+### PPT Skill 能力導覽 · 16 頁
 
 耳機廣告要看清材質，進度報告要一眼找到延誤。這份導覽用五種情境，示範怎麼靠配色、留白和文字層級引導視線。[第 6 頁](docs/previews/PPT-Skill.pdf#page=6)用同一幅柑橘插圖比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。
 
 [下載 PowerPoint](templates/PPT-Skill.pptx?raw=true)　｜　[翻閱 PDF](docs/previews/PPT-Skill.pdf)
 
-[<img src="docs/showcase/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](docs/previews/PPT-Skill.pdf#page=8) [<img src="docs/showcase/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](docs/previews/PPT-Skill.pdf#page=9)
-[<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](docs/previews/PPT-Skill.pdf#page=10) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](docs/previews/PPT-Skill.pdf#page=11)
-[<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](docs/previews/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](docs/previews/PPT-Skill.pdf#page=12)
+[第 7–9 頁](docs/previews/PPT-Skill.pdf#page=7)示範高彩度的三種用法。相機廣告讓亮黃鋪滿背景，夜跑海報讓螢光綠串起距離和跑者，魚市插畫用朱紅和鈷藍模擬雙色套印。三頁的文字都能編輯，講者備忘稿裡有選色理由和色碼。
+
+[<img src="docs/showcase/vivid-camera.jpg" width="32%" alt="晴天號，黃底上的透明藍相機">](docs/previews/PPT-Skill.pdf#page=7) [<img src="docs/showcase/vivid-run.jpg" width="32%" alt="河岸夜跑，黑底上的螢光綠 5K">](docs/previews/PPT-Skill.pdf#page=8) [<img src="docs/showcase/vivid-market.jpg" width="32%" alt="港邊魚市，朱紅章魚舉起鈷藍色的魚">](docs/previews/PPT-Skill.pdf#page=9)
+
+[<img src="docs/showcase/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](docs/previews/PPT-Skill.pdf#page=11) [<img src="docs/showcase/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](docs/previews/PPT-Skill.pdf#page=12)
+[<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](docs/previews/PPT-Skill.pdf#page=13) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](docs/previews/PPT-Skill.pdf#page=14)
+[<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](docs/previews/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](docs/previews/PPT-Skill.pdf#page=15)
 
 ### 生活配色課 · 建築、居家與穿搭 · 18 頁
 
