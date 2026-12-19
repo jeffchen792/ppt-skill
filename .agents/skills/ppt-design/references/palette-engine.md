@@ -39,7 +39,7 @@
 
 選 `ground="dark"` 與 `mood="vivid"`，給一個起始色並選色相關係。想要深色本身帶彩度時，取 `fills_by_role["primary"]["deep"]` 的 `fill` 作深底，搭配同組 `ink`。用 `colors.accent_display` 試主數字或短標。這個焦點原先是對預設底色校準的，換成深色實底後要用 `contrast_ratio` 重算，正文以 7∶1、焦點以 4.5∶1 為目標。若要留更多閱讀空間，讓小字回到 `ink`，只在結論上用鮮亮搭配色。
 
-[深豔配色示範 PDF](../../../../docs/previews/Deep-Palettes.pdf)用深紫配黃綠、酒紅配青綠、鈷藍配琥珀，示範標題、進度和商業數字。逐頁附起始色、實底與焦點色碼。
+[深豔配色示範 PDF](../../../../examples/deep-palettes/Deep-Palettes.pdf)用深紫配黃綠、酒紅配青綠、鈷藍配琥珀，示範標題、進度和商業數字。逐頁附起始色、實底與焦點色碼。
 
 ### 角色與可讀性
 

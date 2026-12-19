@@ -8,41 +8,41 @@
 
 ### PPT Skill 能力導覽 · 16 頁
 
-耳機廣告要看清材質，進度報告要一眼找到延誤。這份導覽用五種情境，示範怎麼靠配色、留白和文字層級引導視線。[第 6 頁](docs/previews/PPT-Skill.pdf#page=6)用同一幅柑橘插圖比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。
+耳機廣告要看清材質，進度報告要一眼找到延誤。這份導覽用五種情境，示範怎麼靠配色、留白和文字層級引導視線。[第 6 頁](examples/ppt-skill-guide/PPT-Skill.pdf#page=6)用同一幅柑橘插圖比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。
 
-**[線上看 PDF](docs/previews/PPT-Skill.pdf)**　｜　[下載可編輯 PowerPoint](templates/PPT-Skill.pptx?raw=true)
+**[線上看 PDF](examples/ppt-skill-guide/PPT-Skill.pdf)**　｜　[下載可編輯 PowerPoint](examples/ppt-skill-guide/PPT-Skill.pptx?raw=true)
 
-[第 7–9 頁](docs/previews/PPT-Skill.pdf#page=7)示範高彩度的三種用法。相機廣告讓亮黃鋪滿背景，夜跑海報讓螢光綠串起距離和跑者，魚市插畫用朱紅和鈷藍模擬雙色套印。三頁的文字都能編輯，講者備忘稿裡有選色理由和色碼。
+[第 7–9 頁](examples/ppt-skill-guide/PPT-Skill.pdf#page=7)示範高彩度的三種用法。相機廣告讓亮黃鋪滿背景，夜跑海報讓螢光綠串起距離和跑者，魚市插畫用朱紅和鈷藍模擬雙色套印。三頁的文字都能編輯，講者備忘稿裡有選色理由和色碼。
 
-[<img src="docs/showcase/vivid-camera.jpg" width="32%" alt="晴天號，黃底上的透明藍相機">](docs/previews/PPT-Skill.pdf#page=7) [<img src="docs/showcase/vivid-run.jpg" width="32%" alt="河岸夜跑，黑底上的螢光綠 5K">](docs/previews/PPT-Skill.pdf#page=8) [<img src="docs/showcase/vivid-market.jpg" width="32%" alt="港邊魚市，朱紅章魚舉起鈷藍色的魚">](docs/previews/PPT-Skill.pdf#page=9)
+[<img src="examples/ppt-skill-guide/thumbnails/vivid-camera.jpg" width="32%" alt="晴天號，黃底上的透明藍相機">](examples/ppt-skill-guide/PPT-Skill.pdf#page=7) [<img src="examples/ppt-skill-guide/thumbnails/vivid-run.jpg" width="32%" alt="河岸夜跑，黑底上的螢光綠 5K">](examples/ppt-skill-guide/PPT-Skill.pdf#page=8) [<img src="examples/ppt-skill-guide/thumbnails/vivid-market.jpg" width="32%" alt="港邊魚市，朱紅章魚舉起鈷藍色的魚">](examples/ppt-skill-guide/PPT-Skill.pdf#page=9)
 
-[<img src="docs/showcase/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](docs/previews/PPT-Skill.pdf#page=11) [<img src="docs/showcase/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](docs/previews/PPT-Skill.pdf#page=12)
-[<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](docs/previews/PPT-Skill.pdf#page=13) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](docs/previews/PPT-Skill.pdf#page=14)
-[<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](docs/previews/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](docs/previews/PPT-Skill.pdf#page=15)
+[<img src="examples/ppt-skill-guide/thumbnails/product.png" width="49%" alt="商業產品介紹，放大耳墊的材質">](examples/ppt-skill-guide/PPT-Skill.pdf#page=11) [<img src="examples/ppt-skill-guide/thumbnails/progress.png" width="49%" alt="PM 進度報告，延誤項目與期限">](examples/ppt-skill-guide/PPT-Skill.pdf#page=12)
+[<img src="examples/ppt-skill-guide/thumbnails/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](examples/ppt-skill-guide/PPT-Skill.pdf#page=13) [<img src="examples/ppt-skill-guide/thumbnails/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](examples/ppt-skill-guide/PPT-Skill.pdf#page=14)
+[<img src="examples/ppt-skill-guide/thumbnails/pairing.png" width="49%" alt="固定青色，比較四種配法">](examples/ppt-skill-guide/PPT-Skill.pdf#page=4) [<img src="examples/ppt-skill-guide/thumbnails/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](examples/ppt-skill-guide/PPT-Skill.pdf#page=15)
 
 ### 深豔配色｜從一個起始色推導投影片
 
 先用同一張圖表比較暖紙低彩與深底高彩，再看三種深色實底如何搭配鮮亮焦點。深紫配黃綠用於活動開場，酒紅配青綠凸顯試行比例，鈷藍配琥珀帶出產品成效。每頁附起始色、底色與焦點色。
 
-**[線上看 PDF · 6 頁](docs/previews/Deep-Palettes.pdf)**
+**[線上看 PDF · 6 頁](examples/deep-palettes/Deep-Palettes.pdf)**
 
-[<img src="docs/showcase/deep-wine.png" width="49%" alt="酒紅底與青綠大字，凸顯首日開放比例 10%">](docs/previews/Deep-Palettes.pdf#page=5) [<img src="docs/showcase/deep-blue.png" width="49%" alt="鈷藍底與琥珀數字，凸顯新版註冊完成率 75%">](docs/previews/Deep-Palettes.pdf#page=6)
+[<img src="examples/deep-palettes/thumbnails/deep-wine.png" width="49%" alt="酒紅底與青綠大字，凸顯首日開放比例 10%">](examples/deep-palettes/Deep-Palettes.pdf#page=5) [<img src="examples/deep-palettes/thumbnails/deep-blue.png" width="49%" alt="鈷藍底與琥珀數字，凸顯新版註冊完成率 75%">](examples/deep-palettes/Deep-Palettes.pdf#page=6)
 
 ### 生活配色課 · 建築、居家與穿搭 · 18 頁
 
 同一抹黃，放在門上會指向入口，縮成抱枕就成了客廳的焦點。從外牆、布料到服裝，觀察色彩的面積、材質和光線怎麼改變第一眼看到的東西。
 
-**[線上看 PDF](docs/previews/Living-Color.pdf)**　｜　[下載可編輯 PowerPoint](templates/Living-Color.pptx?raw=true)
+**[線上看 PDF](examples/living-color/Living-Color.pdf)**　｜　[下載可編輯 PowerPoint](examples/living-color/Living-Color.pptx?raw=true)
 
-[<img src="docs/showcase/room.jpg" width="49%" alt="同一間客廳，只換一個抱枕">](docs/previews/Living-Color.pdf#page=11) [<img src="docs/showcase/yellow.jpg" width="49%" alt="黃門、黃燈和黃包，焦點跟著位置移動">](docs/previews/Living-Color.pdf#page=17)
+[<img src="examples/living-color/thumbnails/room.jpg" width="49%" alt="同一間客廳，只換一個抱枕">](examples/living-color/Living-Color.pdf#page=11) [<img src="examples/living-color/thumbnails/yellow.jpg" width="49%" alt="黃門、黃燈和黃包，焦點跟著位置移動">](examples/living-color/Living-Color.pdf#page=17)
 
 ## 離線實驗室
 
 **[下載四種配色模式比較工具](labs/moods.html?raw=true)**，用瀏覽器開啟。挑一個主色，固定版面比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。點色碼可複製，選「存圖」下載 SVG，選「色票」下載 JSON。
 
-[<img src="docs/showcase/moods-citrus.png" width="49%" alt="柑橘市集，暖紙白與萊姆綠的四種配色">](docs/showcase/moods-citrus.png) [<img src="docs/showcase/moods-street.png" width="49%" alt="街頭穿搭，紅色底塊搭配自動調整的文字色">](docs/showcase/moods-street.png)
+[<img src="labs/assets/moods-citrus.png" width="49%" alt="柑橘市集，暖紙白與萊姆綠的四種配色">](labs/assets/moods-citrus.png) [<img src="labs/assets/moods-street.png" width="49%" alt="街頭穿搭，紅色底塊搭配自動調整的文字色">](labs/assets/moods-street.png)
 
-[看深色版黑膠夜](docs/showcase/moods-music.png) · [配色方法與程式介面](.agents/skills/ppt-design/references/palette-engine.md)
+[看深色版黑膠夜](labs/assets/moods-music.png) · [配色方法與程式介面](.agents/skills/ppt-design/references/palette-engine.md)
 
 也可以下載以下 HTML，直接在瀏覽器操作。
 
