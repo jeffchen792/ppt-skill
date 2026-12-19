@@ -1,9 +1,9 @@
 """
 Export PowerPoint (.pptx) files to matching PDF (.pdf) files and optional per-slide PNGs.
 
-PDF engine priority:
-  1. macOS Keynote via AppleScript (best fidelity for PingFang TC / Palatino / Helvetica on macOS)
-  2. LibreOffice (`soffice --headless --convert-to pdf`) cross-platform fallback
+PPTX conversion is optional. Export to PDF from any presentation editor and pass
+that PDF straight to this script. For automated PPTX conversion, auto mode
+tries installed Keynote on macOS and LibreOffice when available.
 
 PNG engine priority (when `--pngs <out_dir>` is given):
   1. macOS native PDFKit via JXA (`osascript -l JavaScript`) — exact Apple Quartz fidelity, ~1.5s
@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def _escape_applescript_str(s: str) -> str:
@@ -69,24 +70,46 @@ def _export_via_soffice(pptx_path: Path, pdf_path: Path, timeout: int = 60) -> b
     return pdf_path.exists() and pdf_path.stat().st_size > 0
 
 
-def export_pptx_to_pdf(pptx_path: str | Path, pdf_path: str | Path | None = None) -> Path:
-    """Convert a .pptx file to a matching .pdf file (same directory & stem by default)."""
+def export_pptx_to_pdf(
+    pptx_path: str | Path, pdf_path: str | Path | None = None, *, backend: str = "auto"
+) -> Path:
+    """Convert PPTX with an installed backend and replace the destination only on success."""
     src = Path(pptx_path).resolve()
-    if not src.exists():
+    if not src.is_file():
         raise FileNotFoundError(f"PPTX not found: {src}")
     dst = Path(pdf_path).resolve() if pdf_path else src.with_suffix(".pdf")
+    if src == dst:
+        raise ValueError("PDF output must differ from the input PPTX")
     dst.parent.mkdir(parents=True, exist_ok=True)
 
-    # Prefer Keynote on macOS (preserves macOS system fonts cleanly); fallback to LibreOffice
-    if sys.platform == "darwin" and Path("/Applications/Keynote.app").exists():
-        if _export_via_keynote(src, dst):
-            return dst
-
-    if _export_via_soffice(src, dst):
-        return dst
+    converters = {"keynote": _export_via_keynote, "libreoffice": _export_via_soffice}
+    if backend != "auto" and backend not in converters:
+        raise ValueError(f"Unknown PDF backend: {backend}")
+    names = list(converters) if backend == "auto" else [backend]
+    failures = []
+    for name in names:
+        if name == "keynote" and sys.platform != "darwin":
+            failures.append("keynote: available only on macOS")
+            continue
+        # Separate temporary paths keep old PDFs and partial exports out of fallback attempts.
+        with TemporaryDirectory(prefix=".ppt-pdf-", dir=dst.parent) as tmp:
+            staged = Path(tmp) / (src.stem + ".pdf")
+            try:
+                if not converters[name](src, staged) or not staged.is_file():
+                    failures.append(f"{name}: unavailable or did not produce a PDF")
+                    continue
+                with staged.open("rb") as stream:
+                    if stream.read(5) != b"%PDF-":
+                        failures.append(f"{name}: output is not a PDF")
+                        continue
+                staged.replace(dst)
+                return dst
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                failures.append(f"{name}: {exc}")
 
     raise RuntimeError(
-        "No supported PPTX-to-PDF exporter found (requires macOS Keynote or LibreOffice `soffice`)."
+        "Automatic PDF export failed. Export to PDF in your presentation editor "
+        "and pass the PDF to this script for PNGs. " + " | ".join(failures)
     )
 
 
@@ -223,21 +246,28 @@ def export_pdf_to_pngs(pdf_path: str | Path, out_dir: str | Path, dpi: int = 150
         raise FileNotFoundError(f"PDF not found: {src}")
     dst_dir = Path(out_dir).resolve()
     dst_dir.mkdir(parents=True, exist_ok=True)
-    for stale in dst_dir.glob("slide_*.png"):
-        stale.unlink()
-
+    renderers = [_pdf_to_pngs_pdftoppm, _pdf_to_pngs_pypdfium2, _pdf_to_pngs_gs]
     if sys.platform == "darwin" and Path("/usr/bin/osascript").exists():
-        pngs = _pdf_to_pngs_jxa(src, dst_dir, dpi=dpi)
-        if pngs:
-            return pngs
+        renderers.insert(0, _pdf_to_pngs_jxa)
 
-    for fn in (_pdf_to_pngs_pdftoppm, _pdf_to_pngs_pypdfium2, _pdf_to_pngs_gs):
-        pngs = fn(src, dst_dir, dpi=dpi)
-        if pngs:
-            return pngs
+    failures = []
+    for renderer in renderers:
+        with TemporaryDirectory(prefix=".pdf-png-", dir=dst_dir) as tmp:
+            try:
+                pngs = renderer(src, Path(tmp), dpi=dpi)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                failures.append(str(exc))
+                continue
+            if pngs:
+                for stale in dst_dir.glob("slide_*.png"):
+                    stale.unlink()
+                for png in pngs:
+                    png.replace(dst_dir / png.name)
+                return sorted(dst_dir.glob("slide_*.png"))
 
+    detail = " | ".join(failures)
     raise RuntimeError(
-        "No supported PDF-to-PNG renderer found (requires macOS PDFKit, pdftoppm, pypdfium2, or gs)."
+        "PDF-to-PNG failed. Try PDFKit, Poppler, pypdfium2 or Ghostscript. " + detail
     )
 
 
@@ -248,7 +278,13 @@ def main() -> int:
     parser.add_argument("files", nargs="+", help="One or more .pptx (or .pdf) files")
     parser.add_argument("--pngs", metavar="OUT_DIR", help="Render per-slide PNGs (slide_01.png, ...) into OUT_DIR")
     parser.add_argument("--dpi", type=int, default=150, help="PNG rendering resolution in DPI (default: 150)")
+    parser.add_argument(
+        "--backend", choices=("auto", "keynote", "libreoffice"), default="auto",
+        help="Optional PPTX-to-PDF converter selection (ignored for PDF input)",
+    )
     args = parser.parse_args()
+    if args.dpi <= 0:
+        parser.error("--dpi must be positive")
 
     any_err = False
     multi = len(args.files) > 1
@@ -260,7 +296,7 @@ def main() -> int:
                 if not pdf.exists():
                     raise FileNotFoundError(f"PDF not found: {pdf}")
             else:
-                pdf = export_pptx_to_pdf(src)
+                pdf = export_pptx_to_pdf(src, backend=args.backend)
                 kb = pdf.stat().st_size / 1024.0
                 print(f"[PDF] {pdf.name} ({kb:.1f} KB)")
 

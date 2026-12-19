@@ -1,11 +1,11 @@
 """
-Deterministic geometric layout & collision-prevention engine for 16:9 PowerPoint (.pptx).
+Deterministic geometric layout & collision-prevention engine for PowerPoint (.pptx).
 
 Gives AI agents exact spatial primitives so they NEVER guess raw magic coordinates,
 never overlap sibling textboxes/charts/tables, never overflow text out of cards,
 and always preserve intentional whitespace & breathing padding.
 
-All coordinates are in inches (16:9 canvas = 13.333 x 7.500 in).
+All coordinates are in inches. For custom slides, pass the actual canvas size.
 """
 
 from __future__ import annotations
@@ -124,14 +124,31 @@ class Rect:
         )
 
 
-def slide_safe_rect() -> Rect:
-    """Full safe zone inside outer margins and above footer zone."""
-    return Rect(MARGIN_X, MARGIN_TOP, CANVAS_W - 2 * MARGIN_X, SAFE_BOTTOM - MARGIN_TOP)
+def slide_safe_rect(
+    *, canvas_w: float = CANVAS_W, canvas_h: float = CANVAS_H, reserve_footer: bool = True
+) -> Rect:
+    """Safe zone with margins proportional to the chosen canvas."""
+    if not all(math.isfinite(value) and value > 0 for value in (canvas_w, canvas_h)):
+        raise ValueError("Canvas dimensions must be positive, finite lengths in inches")
+    margin_x = canvas_w * MARGIN_X / CANVAS_W
+    margin_top = canvas_h * MARGIN_TOP / CANVAS_H
+    bottom = canvas_h * SAFE_BOTTOM / CANVAS_H if reserve_footer else canvas_h - margin_top
+    return Rect(margin_x, margin_top, canvas_w - 2 * margin_x, bottom - margin_top)
 
 
-def content_rect(header_bottom_in: float = 1.76) -> Rect:
-    """Standard content body zone below assertion title + hairline rule."""
-    return Rect(MARGIN_X, header_bottom_in, CANVAS_W - 2 * MARGIN_X, SAFE_BOTTOM - header_bottom_in)
+def content_rect(
+    header_bottom_in: float | None = None,
+    *,
+    canvas_w: float = CANVAS_W,
+    canvas_h: float = CANVAS_H,
+    reserve_footer: bool = True,
+) -> Rect:
+    """Content zone below the title, whose bottom can be given in actual inches."""
+    safe = slide_safe_rect(canvas_w=canvas_w, canvas_h=canvas_h, reserve_footer=reserve_footer)
+    top = canvas_h * 1.76 / CANVAS_H if header_bottom_in is None else header_bottom_in
+    if top >= safe.bottom:
+        raise LayoutOverflowError("Header leaves no space for content")
+    return Rect(safe.x, top, safe.w, safe.bottom - top)
 
 
 def estimate_line_width_in(line: str, font_pt: float, bold: bool = False) -> float:

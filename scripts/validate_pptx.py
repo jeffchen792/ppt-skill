@@ -8,11 +8,11 @@ Usage:
   aligned text-free PNGs and enables per-pixel checks and vivid-area advice.
 
 Hard checks (cause non-zero exit):
-  1. Canvas must be standard 16:9 (13.333 x 7.500 in, +/-0.03 in).
-  2. No shape may overflow slide bounds or collide with bottom page-number zone.
+  1. Canvas dimensions must be positive. Validate against the actual slide size.
+  2. No shape may overflow slide bounds or cross the reserved footer zone, if enabled.
   3. Zero geometric collision between sibling text boxes, tables, and charts.
   4. Zero text-wrap overflow (CJK/Latin estimated height exceeding box or parent card)
-     and zero table cell wrap height explosion (table.y + est_table_h > 6.95 in).
+     and no table cell wrap beyond the slide or reserved footer.
   5. Severe overcrowding block (true union whitespace < 15%).
   6. Every paragraph containing CJK characters in slides AND charts
      (ppt/slides/slide*.xml and ppt/charts/chart*.xml) must explicitly declare
@@ -307,7 +307,7 @@ def _check_table(sh, s_idx, errors, warnings):
         warnings.append(f"Slide {s_idx}: verify inherited or blended table colors manually")
 
 
-def validate_file(pptx_path: Path, *, mood=None, backgrounds=None) -> tuple[list[str], list[str], float]:
+def validate_file(pptx_path: Path, *, mood=None, backgrounds=None, reserve_footer: bool = True) -> tuple[list[str], list[str], float]:
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -317,8 +317,13 @@ def validate_file(pptx_path: Path, *, mood=None, backgrounds=None) -> tuple[list
     prs = Presentation(str(pptx_path))
     w_in = prs.slide_width / 914400.0
     h_in = prs.slide_height / 914400.0
-    if abs(w_in - 13.333) > 0.03 or abs(h_in - 7.5) > 0.03:
-        errors.append(f"Non-standard canvas {w_in:.3f}x{h_in:.3f} in (expected 13.333x7.500 in)")
+    if w_in <= 0 or h_in <= 0:
+        return [f"Invalid canvas dimensions: {w_in:.3f} x {h_in:.3f} in"], [], 0.0
+
+    # Preserve the widescreen defaults as proportions of the actual slide height.
+    footer_start = h_in * (6.90 / 7.5)
+    footer_end = h_in * (7.03 / 7.5)
+    table_limit = h_in * (6.95 / 7.5) if reserve_footer else h_in
 
     ws_samples: list[float] = []
     prev_layout_fp: tuple[int, tuple[tuple[float, float, float, float], ...], bool, bool] | None = None
@@ -367,7 +372,7 @@ def validate_file(pptx_path: Path, *, mood=None, backgrounds=None) -> tuple[list
                         f"Slide {s_idx}: shape '{sh.name}' out of bounds "
                         f"({r.x:.2f},{r.y:.2f} -> {r.right:.2f},{r.bottom:.2f})"
                     )
-                if r.y < 6.90 and r.bottom > 7.03:
+                if reserve_footer and r.y < footer_start and r.bottom > footer_end:
                     errors.append(
                         f"Slide {s_idx}: shape '{sh.name}' encroaches footer zone (bottom={r.bottom:.2f} in)"
                     )
@@ -385,10 +390,10 @@ def validate_file(pptx_path: Path, *, mood=None, backgrounds=None) -> tuple[list
                 fg_rects.append(r)
                 # Table cell wrap height explosion check
                 est_table_h = _estimate_table_height(sh)
-                if r.y + est_table_h > 6.95:
+                if r.y + est_table_h > table_limit:
                     errors.append(
                         f"Slide {s_idx}: table '{sh.name}' wrapped height overflow "
-                        f"(y={r.y:.2f} + est_h={est_table_h:.2f} = {r.y + est_table_h:.2f} in > 6.95 in)"
+                        f"(y={r.y:.2f} + est_h={est_table_h:.2f} = {r.y + est_table_h:.2f} in > {table_limit:.2f} in)"
                     )
             elif is_autoshape:
                 fill_hex, is_blended = _extract_fill_surface(sh.fill, sh._element)
@@ -725,12 +730,13 @@ def main() -> int:
     parser.add_argument("files", type=Path, nargs="+")
     parser.add_argument("--mood", choices=MOODS, help="Opt in to role-specific contrast checks")
     parser.add_argument("--backgrounds", type=Path, help="Text-free slide_01.png etc. at the same aspect ratio")
+    parser.add_argument("--no-footer", action="store_true", help="Use the full slide height for designs without a reserved footer")
     args = parser.parse_args()
     if args.backgrounds and (not args.mood or len(args.files) != 1):
         parser.error("--backgrounds requires --mood and exactly one presentation")
     any_fail = False
     for p in args.files:
-        errors, warnings, min_ws = validate_file(p, mood=args.mood, backgrounds=args.backgrounds)
+        errors, warnings, min_ws = validate_file(p, mood=args.mood, backgrounds=args.backgrounds, reserve_footer=not args.no_footer)
         status = "FAIL" if errors else "PASS"
         print(f"[{status}] {p.name} (errors={len(errors)}, warnings={len(warnings)}, min_whitespace={min_ws:.1f}%)")
         for e in errors:

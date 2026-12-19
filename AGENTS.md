@@ -12,7 +12,7 @@
 - **邏輯優於死背模板**：簡報配色不再靠背誦數十組 `Txx` 編號，而是由 `scripts/palette_engine.py` 依 `config/themes.json` 的 `pairing_grammar`（4 功能槽位 × 4 種 OKLCH 色相關係 × 3 條彩度／WCAG 對比護欄）從題目或參考照片現場推導；`themes.json` 僅保留 6 組底層版面物理基準（`T01–T06`）與科研／框圖色庫（舊版 39 組封存於 `config/archive/`）。
 - **先藍圖後寫程式**：製作或改版簡報前，必先完成 1 頁藍圖（母色系推導公式、結論或照片觀察、口說錨點、翻頁節奏與對照基準）。照片專題先讀[日雜編輯設計](.agents/skills/ppt-design/references/editorial-design.md)（直接比較時可沿用同一構圖）；海報、DM 或選樣先讀[設計語彙](.agents/skills/ppt-design/references/visual-vocabulary.md)與[使用者設計偏好](.agents/skills/ppt-design/references/design-preferences.md)。
 - **選樣與造字獨立驗證**：離線選樣工具位於 `.agents/skills/ppt-design/scripts/vocabulary.py`（`--build` / `--apply`），僅依賴 Python 標準函式庫；海報與造字依實際媒介（縮圖辨識、印刷規格或螢幕可編輯性）驗收，無須硬套簡報產檔步驟。
-- **原生可編輯優先**：用 `scripts/layout_engine.py` 與 `scripts/pptx_helpers.py` 產出原生形狀、表格、XY 圖表與連接箭頭（必寫 `a:ea="PingFang TC"`）；講稿預設寫入 `<deck>.notes.md`。
+- **原生可編輯優先**：用 `scripts/layout_engine.py` 與 `scripts/pptx_helpers.py` 產出原生形狀、表格、XY 圖表與連接箭頭（中文在 `a:ea` 指定交付環境有的字體）；講稿預設寫入 `<deck>.notes.md`。
 - **素材保護與唯讀**：使用者提供的原始素材保持唯讀；舊檔改版先完整保留 `ppt/media/*` 圖片與既有圖表色碼。
-- **驗證後才宣稱完成**：交付前必跑 `scripts/validate_pptx.py`（`[PASS]`）與 `scripts/export_pdf.py --pngs`，並完成零歷史視覺審查。
+- **驗證後才宣稱完成**：交付 PPTX 前執行 `scripts/validate_pptx.py`，按實際畫布檢查。用可用的簡報工具或 PDF 逐頁出圖，並完成零歷史視覺審查。
 - **以現行檔案與使用者指令為準**：跨 Agent 接手一律使用相對路徑。

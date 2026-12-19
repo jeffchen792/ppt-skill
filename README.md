@@ -10,7 +10,7 @@
 
 耳機廣告要看清材質，進度報告要一眼找到延誤。這份導覽用五種情境，示範怎麼靠配色、留白和文字層級引導視線。[第 6 頁](docs/previews/PPT-Skill.pdf#page=6)用同一幅柑橘插圖比較礦物低彩、清晰對比、鮮明高彩與柔和粉彩。
 
-[下載 PowerPoint](templates/PPT-Skill.pptx?raw=true)　｜　[翻閱 PDF](docs/previews/PPT-Skill.pdf)
+**[線上看 PDF](docs/previews/PPT-Skill.pdf)**　｜　[下載可編輯 PowerPoint](templates/PPT-Skill.pptx?raw=true)
 
 [第 7–9 頁](docs/previews/PPT-Skill.pdf#page=7)示範高彩度的三種用法。相機廣告讓亮黃鋪滿背景，夜跑海報讓螢光綠串起距離和跑者，魚市插畫用朱紅和鈷藍模擬雙色套印。三頁的文字都能編輯，講者備忘稿裡有選色理由和色碼。
 
@@ -20,11 +20,19 @@
 [<img src="docs/showcase/research.png" width="49%" alt="科研學術簡報，同一刻度比較模擬資料">](docs/previews/PPT-Skill.pdf#page=13) [<img src="docs/showcase/editorial.png" width="49%" alt="日雜穿搭專題，圖說對應服裝細節">](docs/previews/PPT-Skill.pdf#page=14)
 [<img src="docs/showcase/pairing.png" width="49%" alt="固定青色，比較四種配法">](docs/previews/PPT-Skill.pdf#page=4) [<img src="docs/showcase/posters.png" width="49%" alt="活動海報，店內插畫版與戶外手寫大字版">](docs/previews/PPT-Skill.pdf#page=15)
 
+### 深豔配色｜從一個起始色推導投影片
+
+先用同一張圖表比較暖紙低彩與深底高彩，再看三種深色實底如何搭配鮮亮焦點。深紫配黃綠用於活動開場，酒紅配青綠凸顯試行比例，鈷藍配琥珀帶出產品成效。每頁附起始色、底色與焦點色。
+
+**[線上看 PDF · 6 頁](docs/previews/Deep-Palettes.pdf)**
+
+[<img src="docs/showcase/deep-wine.png" width="49%" alt="酒紅底與青綠大字，凸顯首日開放比例 10%">](docs/previews/Deep-Palettes.pdf#page=5) [<img src="docs/showcase/deep-blue.png" width="49%" alt="鈷藍底與琥珀數字，凸顯新版註冊完成率 75%">](docs/previews/Deep-Palettes.pdf#page=6)
+
 ### 生活配色課 · 建築、居家與穿搭 · 18 頁
 
 同一抹黃，放在門上會指向入口，縮成抱枕就成了客廳的焦點。從外牆、布料到服裝，觀察色彩的面積、材質和光線怎麼改變第一眼看到的東西。
 
-[下載 PowerPoint](templates/Living-Color.pptx?raw=true)　｜　[翻閱 PDF](docs/previews/Living-Color.pdf)
+**[線上看 PDF](docs/previews/Living-Color.pdf)**　｜　[下載可編輯 PowerPoint](templates/Living-Color.pptx?raw=true)
 
 [<img src="docs/showcase/room.jpg" width="49%" alt="同一間客廳，只換一個抱枕">](docs/previews/Living-Color.pdf#page=11) [<img src="docs/showcase/yellow.jpg" width="49%" alt="黃門、黃燈和黃包，焦點跟著位置移動">](docs/previews/Living-Color.pdf#page=17)
 
@@ -49,6 +57,8 @@ cd ppt-skill
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
+
+可交付 16:9、4:3、正方形、直式或自訂尺寸。16:9 是新投影稿的預設，驗證會讀取檔案內的尺寸。可用手邊的簡報工具輸出 PDF，再用 `scripts/export_pdf.py` 對 PDF 出圖。Keynote 和 LibreOffice 是腳本可選的自動轉檔方式。
 
 用你的 AI 工具開啟整個 `ppt-skill` 資料夾，讓它能讀取設計指南、程式與配色設定。可以這樣提問。
 

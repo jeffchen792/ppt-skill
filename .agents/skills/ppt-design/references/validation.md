@@ -4,18 +4,18 @@
 
 ## PowerPoint
 
-在專案根目錄執行，將檔名與出圖目錄換為實際路徑。
+在專案根目錄執行。以下假設已啟用專案的 Python 虛擬環境。
 
 ```bash
-.venv/bin/python scripts/validate_pptx.py deck.pptx
-.venv/bin/python scripts/export_pdf.py deck.pptx --pngs png_dir
+python scripts/validate_pptx.py deck.pptx
+python scripts/export_pdf.py deck.pdf --pngs png_dir
 ```
 
-1. [驗證器](../../../../scripts/validate_pptx.py) 必須回報 `[PASS]`，錯誤數為零。逐項檢視警告，包括細線、連頁構圖、圖片比例、實底對比、碰撞與溢位。為逐頁核對而保持同構圖時保留設計意圖。
-2. 用[匯出工具](../../../../scripts/export_pdf.py)逐頁核對實際 PNG。舊檔先核對原圖與曲線色碼。Keynote 會略過隱藏頁，有隱藏頁時建立 PPTX 與 PDF 頁碼對應表，依[相容性指南](legacy-pptx.md)核對特殊物件。
+1. [驗證器](../../../../scripts/validate_pptx.py)以 PPTX 內的實際尺寸檢查邊界、碰撞、溢位、留白與對比。無預留頁尾的設計可以加 `--no-footer`。確認回報 `[PASS]` 並逐項檢視警告。固定版面做配色對照時，保留設計意圖。
+2. 用目標簡報工具逐頁查看，或匯出 PDF 後逐頁核對。PowerPoint、Google Slides、Keynote 或 LibreOffice 都可產生 PDF。傳入 PDF 可直接出圖。若已具備逐頁預覽，可直接看稿。沒有可用的渲染方式時，交代尚待目視的項目。
 3. 派全新零歷史 Subagent 做獨立視覺審查。只給使用者需求摘要與逐頁 PNG 目錄，不給程式、偏好結論或設計辯解。逐頁檢查可讀性、去噪、對比與美感。最多一輪針對性修正，之後重跑驗證並重看輸出。若仍有問題，明確交代未通過的項目。
 
-**指定驗收 Keynote 時**，確認 PDF 確實由 Keynote 匯出。腳本也支援 LibreOffice，僅看到匯出成功無法判斷所用軟體。必要時直接用 Keynote 匯出，再用 `export_pdf.export_pdf_to_pngs()` 渲染該 PDF。被略過的隱藏頁另在原生檔檢查。
+若想用腳本自動匯出，傳入 `deck.pptx`，腳本會嘗試本機可用的轉檔工具。使用者指定匯出軟體時，以指定軟體為準，例如加上 `--backend libreoffice`。舊檔先核對原圖與曲線色碼。匯出略過隱藏頁時，依[相容性指南](legacy-pptx.md)建立頁碼對照，另檢查 PPTX 中的隱藏頁。
 
 ## HTML
 
